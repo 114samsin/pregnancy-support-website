@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이페이지 - 삼신할매</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="home-logged-in.css">
+    <link rel="stylesheet" href="my-stage.css">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- 방문자 추적 스크립트 -->
+    <script src="visitor-tracking.js"></script>
+</head>
+<body class="gov-portal">
+    <!-- 상단 유틸리티 바 -->
+    <div class="utility-bar">
+        <div class="utility-container">
+            <div class="utility-left">
+                <span class="utility-text">임신·출산 지원 통합 안내 서비스</span>
+            </div>
+            <div class="utility-right" id="utilityRight">
+                <!-- 로그인 상태에 따라 JS로 동적 생성 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 메인 헤더 -->
+    <header class="gov-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <div class="logo-text">
+                        <h1>삼신할매</h1>
+                        <span class="logo-sub">임신출산 지원 포털</span>
+                    </div>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-item">홈</a>
+                <a href="my-stage.html" class="nav-item">지금 내 단계</a>
+                <a href="cycle-calendar.html" class="nav-item">할매의 기록장</a>
+                <a href="guide.html" class="nav-item">선택 가이드</a>
+                <a href="community.html" class="nav-item">할매의 사랑방</a>
+            </nav>
+            <div class="header-search">
+                <input type="text" placeholder="검색">
+                <button class="search-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="gov-main">
+        <div class="gov-container">
+            <!-- 상단 배너 -->
+            <section class="stage-banner">
+                <div class="banner-left">
+                    <p class="greeting-time">마이페이지</p>
+                    <h1 class="greeting-name"><span id="userNameDisplay">회원</span>님의 정보</h1>
+                </div>
+                <a href="index.html" class="write-post-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    홈으로
+                </a>
+            </section>
+
+            <!-- 마이페이지 레이아웃 -->
+            <div class="mypage-layout">
+                <!-- 프로필 카드 -->
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar" id="profileAvatar">
+                            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <div class="profile-info">
+                            <h2 class="profile-name" id="profileName">사용자</h2>
+                            <p class="profile-email" id="profileEmail">email@example.com</p>
+                            <span class="profile-status-badge" id="profileStatusBadge">임신 준비</span>
+                        </div>
+                    </div>
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-value" id="favoriteCount">0</span>
+                            <span class="stat-label">찜한 정책</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="joinDays">0</span>
+                            <span class="stat-label">가입일 수</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 정보 수정 폼 -->
+                <div class="info-edit-section">
+                    <div class="section-header">
+                        <h2>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                            </svg>
+                            기본 정보
+                        </h2>
+                        <button class="edit-toggle-btn" id="editToggleBtn" onclick="toggleEditMode()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                            </svg>
+                            수정하기
+                        </button>
+                    </div>
+
+                    <form id="profileEditForm" class="profile-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>이름</label>
+                                <input type="text" id="editName" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label>닉네임</label>
+                                <input type="text" id="editNickname" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label>이메일</label>
+                                <input type="email" id="editEmail" disabled class="readonly-field">
+                            </div>
+                            <div class="form-group">
+                                <label>휴대폰 번호</label>
+                                <input type="tel" id="editPhone" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label>거주 지역 (시/도)</label>
+                                <select id="editRegion" disabled onchange="updateEditDistricts()">
+                                    <option value="">선택하세요</option>
+                                    <option value="서울">서울특별시</option>
+                                    <option value="부산">부산광역시</option>
+                                    <option value="대구">대구광역시</option>
+                                    <option value="인천">인천광역시</option>
+                                    <option value="광주">광주광역시</option>
+                                    <option value="대전">대전광역시</option>
+                                    <option value="울산">울산광역시</option>
+                                    <option value="세종">세종특별자치시</option>
+                                    <option value="경기">경기도</option>
+                                    <option value="강원">강원도</option>
+                                    <option value="충북">충청북도</option>
+                                    <option value="충남">충청남도</option>
+                                    <option value="전북">전라북도</option>
+                                    <option value="전남">전라남도</option>
+                                    <option value="경북">경상북도</option>
+                                    <option value="경남">경상남도</option>
+                                    <option value="제주">제주특별자치도</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>구/군</label>
+                                <select id="editDistrict" disabled>
+                                    <option value="">선택하세요</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>생년월일</label>
+                                <input type="date" id="editBirthdate" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label>성별</label>
+                                <select id="editGender" disabled>
+                                    <option value="female">여성</option>
+                                    <option value="male">남성</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-actions" id="formActions" style="display: none;">
+                            <button type="button" class="cancel-btn" onclick="cancelEdit()">취소</button>
+                            <button type="button" class="save-btn" onclick="saveProfile()">저장하기</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 맞춤 정보 섹션 -->
+                <div class="info-edit-section">
+                    <div class="section-header">
+                        <h2>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                            맞춤 정보
+                        </h2>
+                        <button class="edit-toggle-btn" id="editStatusToggleBtn" onclick="toggleStatusEditMode()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                            </svg>
+                            수정하기
+                        </button>
+                    </div>
+
+                    <form id="statusEditForm" class="profile-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>현재 단계</label>
+                                <select id="editStatus" disabled onchange="onEditStatusChange(this.value)">
+                                    <option value="준비">임신 준비</option>
+                                    <option value="난임">난임</option>
+                                    <option value="임신">임신 중</option>
+                                    <option value="출산">출산</option>
+                                    <option value="육아">육아</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>혼인 여부</label>
+                                <select id="editMarriage" disabled>
+                                    <option value="기혼">기혼</option>
+                                    <option value="미혼">미혼</option>
+                                    <option value="예비부부">예비부부</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="editPregnancyWeekGroup" style="display: none;">
+                                <label>임신 주차</label>
+                                <input type="number" id="editPregnancyWeek" min="1" max="42" disabled>
+                            </div>
+                            <div class="form-group" id="editChildCountGroup" style="display: none;">
+                                <label>자녀 수</label>
+                                <input type="number" id="editChildCount" min="1" max="10" disabled>
+                            </div>
+                        </div>
+
+                        <div class="form-actions" id="statusFormActions" style="display: none;">
+                            <button type="button" class="cancel-btn" onclick="cancelStatusEdit()">취소</button>
+                            <button type="button" class="save-btn" onclick="saveStatus()">저장하기</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 계정 관리 섹션 -->
+                <div class="info-edit-section danger-section">
+                    <div class="section-header">
+                        <h2>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 8v4M12 16h.01"/>
+                            </svg>
+                            계정 관리
+                        </h2>
+                    </div>
+
+                    <div class="account-actions">
+                        <div class="account-action-item">
+                            <div class="action-info">
+                                <h3>비밀번호 변경</h3>
+                                <p>계정 보안을 위해 정기적으로 비밀번호를 변경하세요</p>
+                            </div>
+                            <button class="action-btn" onclick="openPasswordModal()">변경하기</button>
+                        </div>
+                        <div class="account-action-item danger">
+                            <div class="action-info">
+                                <h3>회원 탈퇴</h3>
+                                <p>탈퇴 시 모든 데이터가 삭제되며 복구할 수 없습니다</p>
+                            </div>
+                            <button class="action-btn danger-btn" onclick="openWithdrawModal()">탈퇴하기</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="gov-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-info">
+                    <h3>삼신할매</h3>
+                    <p>임신 준비부터 출산까지, 당신의 든든한 가이드</p>
+                    <p class="footer-contact">문의: 114samsin@gmail.com | 운영시간: 평일 09:00~18:00</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-link-group">
+                        <h4>서비스</h4>
+                        <a href="policies.html">지원금 찾기</a>
+                        <a href="hospitals.html">병원 찾기</a>
+                        <a href="guide.html">선택 가이드</a>
+                    </div>
+                    <div class="footer-link-group">
+                        <h4>할매의 사랑방</h4>
+                        <a href="community.html">게시판</a>
+                        <a href="news.html">소식</a>
+                    </div>
+                    <div class="footer-link-group">
+                        <h4>관련 사이트</h4>
+                        <a href="https://gov.kr" target="_blank">정부24</a>
+                        <a href="https://www.bokjiro.go.kr" target="_blank">복지로</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 삼신할매. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">이용약관</a>
+                    <a href="#">개인정보처리방침</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 하단 네비게이션 (모바일) -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="bottom-nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            </svg>
+            <span>홈</span>
+        </a>
+        <a href="policies.html" class="bottom-nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <line x1="3" y1="9" x2="21" y2="9"/>
+                <line x1="9" y1="21" x2="9" y2="9"/>
+            </svg>
+            <span>지원금</span>
+        </a>
+        <a href="hospitals.html" class="bottom-nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <path d="M9 22V12h6v10"/>
+            </svg>
+            <span>병원</span>
+        </a>
+        <a href="mypage.html" class="bottom-nav-item active">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>마이페이지</span>
+        </a>
+    </nav>
+
+    <!-- 비밀번호 변경 모달 -->
+    <div id="passwordModal" class="modal">
+        <div class="modal-content gov-modal">
+            <span class="modal-close" onclick="closeModal('passwordModal')">&times;</span>
+            <h2 class="modal-title">비밀번호 변경</h2>
+            <form id="passwordForm" class="gov-form">
+                <div class="form-group">
+                    <label>현재 비밀번호</label>
+                    <input type="password" id="currentPassword" placeholder="현재 비밀번호" required>
+                </div>
+                <div class="form-group">
+                    <label>새 비밀번호</label>
+                    <input type="password" id="newPassword" placeholder="새 비밀번호 (6자 이상)" required>
+                </div>
+                <div class="form-group">
+                    <label>새 비밀번호 확인</label>
+                    <input type="password" id="confirmNewPassword" placeholder="새 비밀번호 확인" required>
+                </div>
+                <button type="button" class="gov-submit-btn" onclick="changePassword()">변경하기</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 회원 탈퇴 모달 -->
+    <div id="withdrawModal" class="modal">
+        <div class="modal-content gov-modal withdraw-modal">
+            <span class="modal-close" onclick="closeModal('withdrawModal')">&times;</span>
+            <div class="withdraw-content">
+                <div class="withdraw-icon">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 8v4M12 16h.01"/>
+                    </svg>
+                </div>
+                <h2 class="modal-title">정말 탈퇴하시겠습니까?</h2>
+                <p class="withdraw-warning">
+                    탈퇴 시 다음 정보가 모두 삭제됩니다:
+                </p>
+                <ul class="withdraw-list">
+                    <li>회원 정보 및 프로필</li>
+                    <li>찜한 정책 목록</li>
+                    <li>작성한 게시글 및 댓글</li>
+                    <li>모든 활동 기록</li>
+                </ul>
+                <p class="withdraw-note">삭제된 데이터는 복구할 수 없습니다.</p>
+                <div class="form-group">
+                    <label>비밀번호 확인</label>
+                    <input type="password" id="withdrawPassword" placeholder="비밀번호를 입력하세요">
+                </div>
+                <div class="withdraw-actions">
+                    <button class="cancel-btn" onclick="closeModal('withdrawModal')">취소</button>
+                    <button class="danger-btn" onclick="withdrawAccount()">탈퇴하기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 스크립트 -->
+    <script src="modal.js"></script>
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="auth.js"></script>
+
+    <script>
+        // 구/군 데이터
+        const districtData = {
+            '서울': ['강남구', '강동구', '강북구', '강서구', '관악구', '광진구', '구로구', '금천구', '노원구', '도봉구', '동대문구', '동작구', '마포구', '서대문구', '서초구', '성동구', '성북구', '송파구', '양천구', '영등포구', '용산구', '은평구', '종로구', '중구', '중랑구'],
+            '부산': ['강서구', '금정구', '남구', '동구', '동래구', '부산진구', '북구', '사상구', '사하구', '서구', '수영구', '연제구', '영도구', '중구', '해운대구', '기장군'],
+            '대구': ['남구', '달서구', '동구', '북구', '서구', '수성구', '중구', '달성군'],
+            '인천': ['계양구', '남동구', '동구', '미추홀구', '부평구', '서구', '연수구', '중구', '강화군', '옹진군'],
+            '광주': ['광산구', '남구', '동구', '북구', '서구'],
+            '대전': ['대덕구', '동구', '서구', '유성구', '중구'],
+            '울산': ['남구', '동구', '북구', '중구', '울주군'],
+            '세종': ['세종시'],
+            '경기': ['수원시', '성남시', '고양시', '용인시', '부천시', '안산시', '안양시', '남양주시', '화성시', '평택시', '의정부시', '시흥시', '파주시', '광명시', '김포시', '군포시', '광주시', '이천시', '양주시', '오산시', '구리시', '안성시', '포천시', '의왕시', '하남시', '여주시', '양평군', '동두천시', '과천시', '가평군', '연천군'],
+            '강원': ['춘천시', '원주시', '강릉시', '동해시', '태백시', '속초시', '삼척시', '홍천군', '횡성군', '영월군', '평창군', '정선군', '철원군', '화천군', '양구군', '인제군', '고성군', '양양군'],
+            '충북': ['청주시', '충주시', '제천시', '보은군', '옥천군', '영동군', '진천군', '괴산군', '음성군', '단양군', '증평군'],
+            '충남': ['천안시', '공주시', '보령시', '아산시', '서산시', '논산시', '계룡시', '당진시', '금산군', '부여군', '서천군', '청양군', '홍성군', '예산군', '태안군'],
+            '전북': ['전주시', '군산시', '익산시', '정읍시', '남원시', '김제시', '완주군', '진안군', '무주군', '장수군', '임실군', '순창군', '고창군', '부안군'],
+            '전남': ['목포시', '여수시', '순천시', '나주시', '광양시', '담양군', '곡성군', '구례군', '고흥군', '보성군', '화순군', '장흥군', '강진군', '해남군', '영암군', '무안군', '함평군', '영광군', '장성군', '완도군', '진도군', '신안군'],
+            '경북': ['포항시', '경주시', '김천시', '안동시', '구미시', '영주시', '영천시', '상주시', '문경시', '경산시', '군위군', '의성군', '청송군', '영양군', '영덕군', '청도군', '고령군', '성주군', '칠곡군', '예천군', '봉화군', '울진군', '울릉군'],
+            '경남': ['창원시', '진주시', '통영시', '사천시', '김해시', '밀양시', '거제시', '양산시', '의령군', '함안군', '창녕군', '고성군', '남해군', '하동군', '산청군', '함양군', '거창군', '합천군'],
+            '제주': ['제주시', '서귀포시']
+        };
+
+        let isEditMode = false;
+        let isStatusEditMode = false;
+        let currentUserData = null;
+
+        // 페이지 초기화
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+
+            if (!isLoggedIn) {
+                alert('로그인이 필요합니다.');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            loadUserData();
+            updateUtilityBar(true);
+        });
+
+        // 유틸리티 바 업데이트
+        function updateUtilityBar(isLoggedIn) {
+            const utilityRight = document.getElementById('utilityRight');
+            if (!utilityRight) return;
+
+            if (isLoggedIn) {
+                utilityRight.innerHTML = `
+                    <a href="favorites.html" class="utility-link">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                        관심 지원금
+                    </a>
+                    <span class="utility-divider">|</span>
+                    <a href="mypage.html" class="utility-link active">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        내 정보
+                    </a>
+                    <span class="utility-divider">|</span>
+                    <button class="utility-link" onclick="logout()">로그아웃</button>
+                `;
+            }
+        }
+
+        // 사용자 데이터 로드
+        function loadUserData() {
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+            const authState = JSON.parse(localStorage.getItem('authState') || 'null');
+            const userStatus = JSON.parse(localStorage.getItem('userStatus') || 'null');
+
+            if (!user && !authState) {
+                alert('사용자 정보를 찾을 수 없습니다.');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            currentUserData = { ...user, ...authState, ...userStatus };
+
+            // 프로필 정보 표시
+            const displayName = currentUserData.nickname || currentUserData.name || currentUserData.displayName || '사용자';
+            document.getElementById('userNameDisplay').textContent = displayName;
+            document.getElementById('profileName').textContent = displayName;
+            document.getElementById('profileEmail').textContent = currentUserData.email || '';
+
+            // 프로필 아바타 (이니셜)
+            if (displayName) {
+                const initial = displayName.charAt(0).toUpperCase();
+                document.getElementById('profileAvatar').innerHTML = `<span class="avatar-initial">${initial}</span>`;
+            }
+
+            // 상태 뱃지
+            const status = currentUserData.status || '준비';
+            document.getElementById('profileStatusBadge').textContent = status === '준비' ? '임신 준비' : status;
+            document.getElementById('profileStatusBadge').className = 'profile-status-badge status-' + status;
+
+            // 찜한 정책 수
+            const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+            document.getElementById('favoriteCount').textContent = favorites.length;
+
+            // 가입일 수 계산
+            if (currentUserData.registeredAt) {
+                const registerDate = new Date(currentUserData.registeredAt);
+                const today = new Date();
+                const diffTime = Math.abs(today - registerDate);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                document.getElementById('joinDays').textContent = diffDays;
+            }
+
+            // 폼 필드 채우기
+            document.getElementById('editName').value = currentUserData.name || '';
+            document.getElementById('editNickname').value = currentUserData.nickname || '';
+            document.getElementById('editEmail').value = currentUserData.email || '';
+            document.getElementById('editPhone').value = currentUserData.phone || '';
+            document.getElementById('editRegion').value = currentUserData.region || '';
+            document.getElementById('editBirthdate').value = currentUserData.birthdate || '';
+            document.getElementById('editGender').value = currentUserData.gender || 'female';
+
+            // 구/군 업데이트
+            if (currentUserData.region) {
+                updateEditDistricts();
+                setTimeout(() => {
+                    document.getElementById('editDistrict').value = currentUserData.district || '';
+                }, 100);
+            }
+
+            // 맞춤 정보
+            document.getElementById('editStatus').value = currentUserData.status || '준비';
+            document.getElementById('editMarriage').value = currentUserData.marriage || '기혼';
+
+            // 조건부 필드 표시
+            onEditStatusChange(currentUserData.status || '준비');
+            document.getElementById('editPregnancyWeek').value = currentUserData.pregnancyWeek || '';
+            document.getElementById('editChildCount').value = currentUserData.childCount || 1;
+        }
+
+        // 구/군 업데이트
+        function updateEditDistricts() {
+            const region = document.getElementById('editRegion').value;
+            const districtSelect = document.getElementById('editDistrict');
+
+            districtSelect.innerHTML = '<option value="">선택하세요</option>';
+
+            if (region && districtData[region]) {
+                districtData[region].forEach(district => {
+                    const option = document.createElement('option');
+                    option.value = district;
+                    option.textContent = district;
+                    districtSelect.appendChild(option);
+                });
+            }
+        }
+
+        // 상태 변경 시 조건부 필드 표시
+        function onEditStatusChange(status) {
+            document.getElementById('editPregnancyWeekGroup').style.display = status === '임신' ? 'block' : 'none';
+            document.getElementById('editChildCountGroup').style.display = status === '육아' ? 'block' : 'none';
+        }
+
+        // 기본 정보 수정 모드 토글
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const fields = document.querySelectorAll('#profileEditForm input:not(.readonly-field), #profileEditForm select');
+            const actions = document.getElementById('formActions');
+            const btn = document.getElementById('editToggleBtn');
+
+            fields.forEach(field => field.disabled = !isEditMode);
+            actions.style.display = isEditMode ? 'flex' : 'none';
+            btn.innerHTML = isEditMode ?
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg> 취소' :
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> 수정하기';
+        }
+
+        // 기본 정보 수정 취소
+        function cancelEdit() {
+            toggleEditMode();
+            loadUserData();
+        }
+
+        // 기본 정보 저장
+        function saveProfile() {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userIndex = users.findIndex(u => u.email === currentUserData.email);
+
+            const updatedData = {
+                name: document.getElementById('editName').value,
+                nickname: document.getElementById('editNickname').value,
+                phone: document.getElementById('editPhone').value,
+                region: document.getElementById('editRegion').value,
+                district: document.getElementById('editDistrict').value,
+                birthdate: document.getElementById('editBirthdate').value,
+                gender: document.getElementById('editGender').value
+            };
+
+            if (userIndex !== -1) {
+                users[userIndex] = { ...users[userIndex], ...updatedData };
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+
+            // 현재 사용자 정보도 업데이트
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            localStorage.setItem('user', JSON.stringify({ ...user, ...updatedData }));
+
+            alert('정보가 저장되었습니다.');
+            toggleEditMode();
+            loadUserData();
+        }
+
+        // 맞춤 정보 수정 모드 토글
+        function toggleStatusEditMode() {
+            isStatusEditMode = !isStatusEditMode;
+            const fields = document.querySelectorAll('#statusEditForm select, #statusEditForm input');
+            const actions = document.getElementById('statusFormActions');
+            const btn = document.getElementById('editStatusToggleBtn');
+
+            fields.forEach(field => field.disabled = !isStatusEditMode);
+            actions.style.display = isStatusEditMode ? 'flex' : 'none';
+            btn.innerHTML = isStatusEditMode ?
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg> 취소' :
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> 수정하기';
+        }
+
+        // 맞춤 정보 수정 취소
+        function cancelStatusEdit() {
+            toggleStatusEditMode();
+            loadUserData();
+        }
+
+        // 맞춤 정보 저장
+        function saveStatus() {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userIndex = users.findIndex(u => u.email === currentUserData.email);
+
+            const status = document.getElementById('editStatus').value;
+            const updatedData = {
+                status: status,
+                marriage: document.getElementById('editMarriage').value,
+                pregnancyWeek: status === '임신' ? document.getElementById('editPregnancyWeek').value : null,
+                childCount: status === '육아' ? document.getElementById('editChildCount').value : null
+            };
+
+            if (userIndex !== -1) {
+                users[userIndex] = { ...users[userIndex], ...updatedData };
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+
+            // 현재 사용자 정보도 업데이트
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            localStorage.setItem('user', JSON.stringify({ ...user, ...updatedData }));
+            localStorage.setItem('userStatus', JSON.stringify({
+                status: updatedData.status,
+                region: user.region,
+                district: user.district
+            }));
+
+            alert('맞춤 정보가 저장되었습니다.');
+            toggleStatusEditMode();
+            loadUserData();
+        }
+
+        // 비밀번호 변경 모달
+        function openPasswordModal() {
+            openModal('passwordModal');
+        }
+
+        // 비밀번호 변경
+        function changePassword() {
+            const currentPw = document.getElementById('currentPassword').value;
+            const newPw = document.getElementById('newPassword').value;
+            const confirmPw = document.getElementById('confirmNewPassword').value;
+
+            if (!currentPw || !newPw || !confirmPw) {
+                alert('모든 필드를 입력해주세요.');
+                return;
+            }
+
+            if (newPw !== confirmPw) {
+                alert('새 비밀번호가 일치하지 않습니다.');
+                return;
+            }
+
+            if (newPw.length < 6) {
+                alert('비밀번호는 6자 이상이어야 합니다.');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userIndex = users.findIndex(u => u.email === currentUserData.email);
+
+            if (userIndex !== -1) {
+                if (users[userIndex].password !== currentPw) {
+                    alert('현재 비밀번호가 일치하지 않습니다.');
+                    return;
+                }
+
+                users[userIndex].password = newPw;
+                localStorage.setItem('users', JSON.stringify(users));
+
+                alert('비밀번호가 변경되었습니다.');
+                closeModal('passwordModal');
+                document.getElementById('passwordForm').reset();
+            } else {
+                alert('사용자 정보를 찾을 수 없습니다.');
+            }
+        }
+
+        // 회원 탈퇴 모달
+        function openWithdrawModal() {
+            openModal('withdrawModal');
+        }
+
+        // 회원 탈퇴
+        function withdrawAccount() {
+            const password = document.getElementById('withdrawPassword').value;
+
+            if (!password) {
+                alert('비밀번호를 입력해주세요.');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userIndex = users.findIndex(u => u.email === currentUserData.email);
+
+            if (userIndex !== -1) {
+                if (users[userIndex].password !== password) {
+                    alert('비밀번호가 일치하지 않습니다.');
+                    return;
+                }
+
+                if (!confirm('정말로 탈퇴하시겠습니까? 이 작업은 되돌릴 수 없습니다.')) {
+                    return;
+                }
+
+                // 탈퇴 처리 - 사용자를 삭제하지 않고 탈퇴 상태로 표시
+                users[userIndex].isWithdrawn = true;
+                users[userIndex].withdrawnAt = new Date().toISOString();
+                localStorage.setItem('users', JSON.stringify(users));
+
+                // 로그인 상태 제거
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('user');
+                localStorage.removeItem('authState');
+                localStorage.removeItem('userStatus');
+                localStorage.removeItem('favorites');
+
+                alert('회원 탈퇴가 완료되었습니다. 이용해 주셔서 감사합니다.');
+                window.location.href = 'index.html';
+            } else {
+                alert('사용자 정보를 찾을 수 없습니다.');
+            }
+        }
+
+        // 로그아웃
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('user');
+            localStorage.removeItem('authState');
+            // userStatus는 유지 (다음 로그인 시 설문 다시 안 받기 위해)
+            alert('로그아웃되었습니다.');
+            window.location.href = 'index.html';
+        }
+    </script>
+
+    <style>
+        /* 마이페이지 전용 스타일 */
+        .mypage-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--gov-border);
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gov-primary), var(--gov-accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .profile-avatar svg {
+            stroke: white;
+        }
+
+        .avatar-initial {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gov-text);
+            margin: 0 0 0.25rem;
+        }
+
+        .profile-email {
+            color: var(--gov-text-muted);
+            margin: 0 0 0.75rem;
+        }
+
+        .profile-status-badge {
+            display: inline-block;
+            padding: 0.375rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .status-준비, .status-난임 {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-임신 {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-출산 {
+            background: #fce7f3;
+            color: #9d174d;
+        }
+
+        .status-육아 {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 3rem;
+            padding-top: 1.5rem;
+        }
+
+        .profile-stats .stat-item {
+            text-align: center;
+        }
+
+        .profile-stats .stat-value {
+            display: block;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gov-primary);
+        }
+
+        .profile-stats .stat-label {
+            font-size: 0.875rem;
+            color: var(--gov-text-muted);
+        }
+
+        .info-edit-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gov-border);
+        }
+
+        .section-header h2 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gov-text);
+            margin: 0;
+        }
+
+        .section-header h2 svg {
+            color: var(--gov-primary);
+        }
+
+        .edit-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--gov-bg);
+            border: 1px solid var(--gov-border);
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gov-text);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .edit-toggle-btn:hover {
+            background: var(--gov-primary);
+            color: white;
+            border-color: var(--gov-primary);
+        }
+
+        .profile-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .profile-form .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .profile-form label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gov-text);
+        }
+
+        .profile-form input,
+        .profile-form select {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--gov-border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .profile-form input:not(:disabled):focus,
+        .profile-form select:not(:disabled):focus {
+            border-color: var(--gov-primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
+        }
+
+        .profile-form input:disabled,
+        .profile-form select:disabled {
+            background: var(--gov-bg);
+            color: var(--gov-text-muted);
+            cursor: not-allowed;
+        }
+
+        .readonly-field {
+            background: #f1f5f9 !important;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gov-border);
+        }
+
+        .cancel-btn {
+            padding: 0.75rem 1.5rem;
+            background: white;
+            border: 1px solid var(--gov-border);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gov-text);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .cancel-btn:hover {
+            background: var(--gov-bg);
+        }
+
+        .save-btn {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--gov-primary), var(--gov-accent));
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 157, 0.3);
+        }
+
+        /* 계정 관리 섹션 */
+        .danger-section .section-header h2 svg {
+            color: #dc2626;
+        }
+
+        .account-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .account-action-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 1.5rem;
+            background: var(--gov-bg);
+            border-radius: 12px;
+            border: 1px solid var(--gov-border);
+        }
+
+        .account-action-item.danger {
+            background: #fef2f2;
+            border-color: #fecaca;
+        }
+
+        .action-info h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gov-text);
+            margin: 0 0 0.25rem;
+        }
+
+        .account-action-item.danger .action-info h3 {
+            color: #dc2626;
+        }
+
+        .action-info p {
+            font-size: 0.875rem;
+            color: var(--gov-text-muted);
+            margin: 0;
+        }
+
+        .action-btn {
+            padding: 0.625rem 1.25rem;
+            background: white;
+            border: 1px solid var(--gov-border);
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gov-text);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background: var(--gov-primary);
+            color: white;
+            border-color: var(--gov-primary);
+        }
+
+        .danger-btn {
+            background: #dc2626;
+            color: white;
+            border-color: #dc2626;
+        }
+
+        .danger-btn:hover {
+            background: #b91c1c;
+            border-color: #b91c1c;
+        }
+
+        /* 탈퇴 모달 */
+        .withdraw-modal {
+            max-width: 480px;
+        }
+
+        .withdraw-content {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .withdraw-icon {
+            margin-bottom: 1rem;
+        }
+
+        .withdraw-warning {
+            color: var(--gov-text);
+            margin: 1rem 0 0.5rem;
+        }
+
+        .withdraw-list {
+            text-align: left;
+            background: #fef2f2;
+            padding: 1rem 1.5rem 1rem 2.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .withdraw-list li {
+            color: #dc2626;
+            margin: 0.5rem 0;
+        }
+
+        .withdraw-note {
+            font-size: 0.875rem;
+            color: #dc2626;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .withdraw-content .form-group {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .withdraw-content .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .withdraw-content .form-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--gov-border);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .withdraw-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .withdraw-actions button {
+            flex: 1;
+            padding: 0.875rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* 모바일 반응형 */
+        @media (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-stats {
+                justify-content: center;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .account-action-item {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .action-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,1014 @@
+/* ====================================
+   지금 내 단계 - 정부24 스타일
+   - 홈페이지와 통일된 디자인
+   - 전문적이고 깔끔한 UI
+==================================== */
+
+/* ====================================
+   상단 배너 섹션
+==================================== */
+.stage-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--gov-white);
+    border: 1px solid var(--gov-border);
+    border-radius: 6px;
+    padding: 2rem 2.5rem;
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.banner-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.write-post-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, var(--gov-primary) 0%, var(--gov-accent) 100%);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.write-post-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+.write-post-btn svg {
+    stroke: currentColor;
+}
+
+.greeting-time {
+    font-size: 0.875rem;
+    color: var(--gov-text-secondary);
+    margin: 0;
+}
+
+.greeting-name {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--gov-text);
+    margin: 0;
+    line-height: 1.3;
+}
+
+.greeting-name span {
+    color: var(--gov-accent);
+}
+
+.stage-badge-gov {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: var(--gov-bg);
+    border: 1px solid var(--gov-border);
+    border-radius: 4px;
+    width: fit-content;
+}
+
+.stage-badge-gov svg {
+    stroke: var(--gov-accent);
+}
+
+.stage-badge-gov span {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--gov-text);
+}
+
+/* 원형 프로그레스 */
+.banner-right {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.progress-ring-container {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+    width: 100%;
+    height: 100%;
+}
+
+.progress-bg {
+    fill: none;
+    stroke: var(--gov-bg);
+    stroke-width: 8;
+}
+
+.progress-bar {
+    fill: none;
+    stroke: var(--gov-accent);
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.5s ease;
+}
+
+.progress-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.progress-number {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gov-accent);
+    line-height: 1;
+}
+
+.progress-label {
+    font-size: 0.6875rem;
+    color: var(--gov-text-muted);
+    font-weight: 500;
+}
+
+/* 감성 문구 스타일 - 그래프 왼쪽 배치 */
+.emotional-message {
+    font-size: 0.9375rem;
+    color: var(--gov-accent);
+    font-weight: 600;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    background: linear-gradient(135deg, rgba(255, 123, 172, 0.1), rgba(168, 85, 247, 0.1));
+    border-left: 3px solid var(--gov-accent);
+    border-radius: 4px;
+    white-space: nowrap;
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* ====================================
+   단계 선택 탭
+==================================== */
+.stage-selector {
+    margin-bottom: 2rem;
+}
+
+/* ====================================
+   광고 배너
+==================================== */
+.ad-banner {
+    background: linear-gradient(135deg, var(--gov-primary) 0%, var(--gov-accent) 100%);
+    border-radius: 6px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+}
+
+.ad-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+
+.ad-text {
+    flex: 1;
+}
+
+.ad-label {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.ad-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: white;
+    margin: 0 0 0.5rem 0;
+}
+
+.ad-desc {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+}
+
+.ad-btn {
+    padding: 0.75rem 1.5rem;
+    background: white;
+    color: var(--gov-primary);
+    border-radius: 4px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+}
+
+.ad-btn:hover {
+    background: var(--gov-bg);
+    transform: translateY(-1px);
+}
+
+.stage-tabs-gov {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.stage-tab-gov {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--gov-white);
+    border: 1px solid var(--gov-border);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.stage-tab-gov:hover {
+    border-color: var(--gov-accent);
+}
+
+.stage-tab-gov.active {
+    border-color: var(--gov-accent);
+    background: rgba(59, 130, 246, 0.05);
+    border-width: 2px;
+}
+
+.tab-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.tab-icon svg {
+    stroke: var(--gov-text-secondary);
+}
+
+.stage-tab-gov.active .tab-icon svg {
+    stroke: var(--gov-accent);
+}
+
+.tab-icon.prepare {
+    background: #E8F5E9;
+}
+
+.tab-icon.pregnant {
+    background: #FFF8E1;
+}
+
+.tab-icon.birth {
+    background: #E3F2FD;
+}
+
+.tab-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    text-align: left;
+}
+
+.tab-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--gov-text);
+}
+
+.tab-subtitle {
+    font-size: 0.75rem;
+    color: var(--gov-text-muted);
+}
+
+.stage-tab-gov.active .tab-title {
+    color: var(--gov-accent);
+}
+
+/* ====================================
+   카드 카운터
+==================================== */
+.card-counter {
+    padding: 0.375rem 0.75rem;
+    background: var(--gov-bg);
+    border-radius: 4px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--gov-accent);
+}
+
+/* ====================================
+   풀 와이드 카드 섹션
+==================================== */
+.card-section.full-width {
+    margin-bottom: 1.5rem;
+}
+
+/* ====================================
+   섹션별 테마 색상
+==================================== */
+
+/* 오늘의 할 일 - 블루 테마 */
+.card-section.section-todo {
+    border-left: 4px solid #3B82F6;
+}
+
+.card-section.section-todo .card-header {
+    background: linear-gradient(90deg, #EFF6FF 0%, transparent 100%);
+    border-bottom: 1px solid #DBEAFE;
+}
+
+.card-section.section-todo .card-title {
+    color: #1E40AF;
+}
+
+.card-section.section-todo .card-title svg {
+    stroke: #3B82F6;
+}
+
+/* 맞춤 추천 정책 - 그린 테마 */
+.card-section.section-policy {
+    border-left: 4px solid #10B981;
+}
+
+.card-section.section-policy .card-header {
+    background: linear-gradient(90deg, #ECFDF5 0%, transparent 100%);
+    border-bottom: 1px solid #D1FAE5;
+}
+
+.card-section.section-policy .card-title {
+    color: #047857;
+}
+
+.card-section.section-policy .card-title svg {
+    stroke: #10B981;
+}
+
+/* 추천 병원 - 퍼플 테마 */
+.card-section.section-hospital {
+    border-left: 4px solid #8B5CF6;
+}
+
+.card-section.section-hospital .card-header {
+    background: linear-gradient(90deg, #F5F3FF 0%, transparent 100%);
+    border-bottom: 1px solid #E9D5FF;
+}
+
+.card-section.section-hospital .card-title {
+    color: #6D28D9;
+}
+
+.card-section.section-hospital .card-title svg {
+    stroke: #8B5CF6;
+}
+
+/* 빠른 이동 - 오렌지 테마 */
+.card-section.section-quick {
+    border-left: 4px solid #F59E0B;
+}
+
+.card-section.section-quick .card-header {
+    background: linear-gradient(90deg, #FFFBEB 0%, transparent 100%);
+    border-bottom: 1px solid #FDE68A;
+}
+
+.card-section.section-quick .card-title {
+    color: #B45309;
+}
+
+.card-section.section-quick .card-title svg {
+    stroke: #F59E0B;
+}
+
+/* ====================================
+   투두 리스트 (수평)
+==================================== */
+.todo-list-horizontal {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.todo-list-gov {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem;
+}
+
+.todo-item-gov {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    background: var(--gov-white);
+    border: 1px solid var(--gov-border);
+    border-radius: 6px;
+    transition: all 0.15s ease;
+}
+
+.todo-item-gov:hover {
+    border-color: var(--gov-accent);
+}
+
+.todo-item-gov.completed {
+    background: #F0FDF4;
+    border-color: #86EFAC;
+}
+
+.todo-item-gov.completed .todo-content-gov h4 {
+    color: var(--gov-text-muted);
+    text-decoration: line-through;
+}
+
+.todo-checkbox-gov {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--gov-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+    background: none;
+    color: transparent;
+    padding: 0;
+}
+
+.todo-checkbox-gov svg {
+    width: 14px;
+    height: 14px;
+}
+
+.todo-checkbox-gov:hover {
+    border-color: var(--gov-accent);
+    background: var(--gov-bg);
+}
+
+.todo-item-gov.completed .todo-checkbox-gov {
+    background: var(--gov-success);
+    border-color: var(--gov-success);
+    color: white;
+}
+
+.todo-content-gov {
+    flex: 1;
+    min-width: 0;
+}
+
+.todo-content-gov h4 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--gov-text);
+    margin: 0 0 0.25rem 0;
+}
+
+.todo-content-gov p {
+    font-size: 0.75rem;
+    color: var(--gov-text-secondary);
+    margin: 0;
+    line-height: 1.4;
+}
+
+.todo-action-gov {
+    padding: 0.375rem 0.75rem;
+    background: var(--gov-accent);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+}
+
+.todo-action-gov:hover {
+    background: var(--gov-primary);
+}
+
+/* 수평 투두 아이템 스타일 */
+.todo-list-horizontal .todo-item-gov {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    min-height: 140px;
+}
+
+.todo-list-horizontal .todo-item-gov:hover {
+    border-color: var(--gov-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+}
+
+.todo-list-horizontal .todo-checkbox-gov {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+
+.todo-list-horizontal .todo-item-gov {
+    position: relative;
+}
+
+.todo-list-horizontal .todo-content-gov {
+    padding-right: 2.5rem;
+}
+
+.todo-list-horizontal .todo-content-gov h4 {
+    font-size: 0.9375rem;
+    margin-bottom: 0.5rem;
+}
+
+.todo-list-horizontal .todo-content-gov p {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+}
+
+.todo-list-horizontal .todo-action-gov {
+    margin-top: auto;
+    padding: 0.5rem 1rem;
+}
+
+/* ====================================
+   정책 카드 (수평)
+==================================== */
+.policy-list-horizontal {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.policy-list-horizontal .policy-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+    background: var(--gov-white);
+    border: 1px solid var(--gov-border);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    min-height: 140px;
+}
+
+.policy-list-horizontal .policy-card:hover {
+    border-color: var(--gov-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+}
+
+.policy-list-horizontal .policy-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.policy-list-horizontal .policy-card-header h4 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--gov-text);
+    margin: 0;
+    line-height: 1.4;
+    flex: 1;
+}
+
+.policy-list-horizontal .policy-status {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.policy-list-horizontal .policy-status.available {
+    background: #E8F5E9;
+    color: #198754;
+}
+
+.policy-list-horizontal .policy-status.check {
+    background: #FFF8E1;
+    color: #D97706;
+}
+
+.policy-list-horizontal .policy-card-desc {
+    font-size: 0.8125rem;
+    color: var(--gov-text-secondary);
+    margin: 0 0 auto 0;
+    line-height: 1.5;
+    flex: 1;
+}
+
+.policy-list-horizontal .policy-card-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--gov-text-muted);
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--gov-border);
+}
+
+/* ====================================
+   병원 리스트 (수평)
+==================================== */
+.hospital-list-horizontal {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.hospital-card-horizontal {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+    background: var(--gov-white);
+    border: 1px solid var(--gov-border);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    min-height: 140px;
+}
+
+.hospital-card-horizontal:hover {
+    border-color: var(--gov-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+}
+
+.hospital-card-horizontal .hospital-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.hospital-card-horizontal .hospital-card-header h4 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--gov-text);
+    margin: 0;
+    line-height: 1.4;
+    flex: 1;
+}
+
+.hospital-card-horizontal .hospital-category-tag {
+    padding: 0.25rem 0.5rem;
+    background: #E8F5E9;
+    color: #198754;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.hospital-card-horizontal .hospital-card-address {
+    font-size: 0.8125rem;
+    color: var(--gov-text-secondary);
+    margin: 0 0 auto 0;
+    line-height: 1.5;
+    flex: 1;
+}
+
+.hospital-card-horizontal .hospital-card-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--gov-text-muted);
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--gov-border);
+}
+
+/* ====================================
+   빠른 이동 (수평)
+==================================== */
+.quick-links-horizontal {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    padding: 1rem;
+}
+
+/* ====================================
+   병원 리스트
+==================================== */
+.hospital-list-gov {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.hospital-item-gov {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.875rem 1rem;
+    border-bottom: 1px solid var(--gov-border);
+}
+
+.hospital-item-gov:last-child {
+    border-bottom: none;
+}
+
+.hospital-info h4 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--gov-text);
+    margin: 0 0 0.25rem 0;
+}
+
+.hospital-info p {
+    font-size: 0.75rem;
+    color: var(--gov-text-muted);
+    margin: 0;
+}
+
+.hospital-category-tag {
+    padding: 0.25rem 0.5rem;
+    background: #E8F5E9;
+    color: #198754;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    border-radius: 4px;
+}
+
+/* ====================================
+   빠른 이동 링크
+==================================== */
+.quick-links-gov {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    padding: 0.75rem;
+}
+
+.quick-link-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    background: var(--gov-bg);
+    border: 1px solid var(--gov-border);
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--gov-text);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    transition: all 0.15s ease;
+}
+
+.quick-link-item:hover {
+    border-color: var(--gov-accent);
+    background: var(--gov-white);
+}
+
+.quick-link-item svg {
+    stroke: var(--gov-accent);
+    flex-shrink: 0;
+}
+
+/* ====================================
+   빈 상태 메시지
+==================================== */
+.empty-message {
+    padding: 2rem;
+    text-align: center;
+    color: var(--gov-text-muted);
+    font-size: 0.875rem;
+}
+
+/* ====================================
+   반응형 디자인
+==================================== */
+@media (max-width: 1024px) {
+    .stage-tabs-gov {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .stage-tab-gov {
+        padding: 0.875rem 1rem;
+    }
+
+    .tab-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .todo-list-horizontal {
+        grid-template-columns: 1fr;
+    }
+
+    .policy-list-horizontal {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hospital-list-horizontal {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quick-links-horizontal {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    /* 가로 스크롤 컨테이너 - 카드를 옆으로 넘겨서 볼 수 있게 */
+    .policy-list-horizontal,
+    .hospital-list-horizontal,
+    .quick-links-horizontal {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 1rem;
+        padding-bottom: 0.5rem;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .policy-list-horizontal > *,
+    .hospital-list-horizontal > *,
+    .quick-links-horizontal > * {
+        flex: 0 0 280px;
+        scroll-snap-align: start;
+    }
+
+    /* 스크롤바 스타일링 */
+    .policy-list-horizontal::-webkit-scrollbar,
+    .hospital-list-horizontal::-webkit-scrollbar,
+    .quick-links-horizontal::-webkit-scrollbar {
+        height: 4px;
+    }
+
+    .policy-list-horizontal::-webkit-scrollbar-track,
+    .hospital-list-horizontal::-webkit-scrollbar-track,
+    .quick-links-horizontal::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 2px;
+    }
+
+    .policy-list-horizontal::-webkit-scrollbar-thumb,
+    .hospital-list-horizontal::-webkit-scrollbar-thumb,
+    .quick-links-horizontal::-webkit-scrollbar-thumb {
+        background: var(--gov-primary);
+        border-radius: 2px;
+    }
+
+    /* 오늘의 할 일 가로 스크롤 */
+    .todo-list-gov {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 1rem;
+        padding-bottom: 0.5rem;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .todo-item-gov {
+        flex: 0 0 280px;
+        scroll-snap-align: start;
+        flex-wrap: nowrap;
+    }
+
+    .todo-list-gov::-webkit-scrollbar {
+        height: 4px;
+    }
+
+    .todo-list-gov::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 2px;
+    }
+
+    .todo-list-gov::-webkit-scrollbar-thumb {
+        background: var(--gov-primary);
+        border-radius: 2px;
+    }
+
+    .stage-banner {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+        padding: 1.5rem;
+    }
+
+    .banner-left {
+        align-items: center;
+    }
+
+    .banner-right {
+        flex-direction: column;
+    }
+
+    .greeting-name {
+        font-size: 1.5rem;
+    }
+
+    .ad-banner {
+        padding: 1.25rem;
+    }
+
+    .ad-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .ad-title {
+        font-size: 1.125rem;
+    }
+
+    .ad-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .progress-ring-container {
+        width: 90px;
+        height: 90px;
+    }
+
+    .progress-number {
+        font-size: 1.25rem;
+    }
+
+    .todo-action-gov {
+        margin-top: 0;
+    }
+
+    .quick-links-gov {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 1rem;
+        scroll-snap-type: x mandatory;
+    }
+
+    .quick-links-gov > * {
+        flex: 0 0 140px;
+        scroll-snap-align: start;
+    }
+
+    /* 모바일 네비게이션 표시 */
+    .mobile-nav {
+        display: flex;
+    }
+
+    .gov-main {
+        padding-bottom: 6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .greeting-name {
+        font-size: 1.25rem;
+    }
+
+    .stage-badge-gov {
+        padding: 0.375rem 0.75rem;
+    }
+
+    .tab-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .tab-title {
+        font-size: 0.875rem;
+    }
+}

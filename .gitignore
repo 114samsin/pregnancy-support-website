@@ -1,0 +1,28 @@
+# 데이터 크롤링/수집 스크립트
+crawl_*.py
+fetch-*.js
+check-*.js
+clean-*.js
+convert-*.js
+update-*.py
+
+# Node.js
+node_modules/
+package.json
+package-lock.json
+
+# 임시 데이터 파일
+seoul_data.json
+*.backup
+*.tmp
+*.log
+
+# IDE/에디터
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS 파일
+.DS_Store
+Thumbs.db

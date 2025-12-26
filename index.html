@@ -1,0 +1,1705 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>홈 - 삼신할매</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="home-logged-in.css">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- 방문자 추적 스크립트 -->
+    <script src="visitor-tracking.js"></script>
+</head>
+<body class="gov-portal">
+    <!-- 상단 유틸리티 바 -->
+    <div class="utility-bar">
+        <div class="utility-container">
+            <div class="utility-left">
+                <span class="utility-text">임신·출산 지원 통합 안내 서비스</span>
+            </div>
+            <div class="utility-right" id="utilityRight">
+                <!-- 로그인 상태에 따라 JS로 동적 생성 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 메인 헤더 -->
+    <header class="gov-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <div class="logo-text">
+                        <h1>삼신할매</h1>
+                        <span class="logo-sub">임신출산 지원 포털</span>
+                    </div>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-item active">홈</a>
+                <a href="my-stage.html" class="nav-item" onclick="return checkLoginBeforeAction(event, 'my-stage.html')">지금 내 단계</a>
+                <a href="cycle-calendar.html" class="nav-item" onclick="return checkLoginBeforeAction(event, 'cycle-calendar.html')">할매의 기록장</a>
+                <a href="guide.html" class="nav-item" onclick="return checkLoginBeforeAction(event, 'guide.html')">선택 가이드</a>
+                <a href="community.html" class="nav-item" onclick="return checkLoginBeforeAction(event, 'community.html')">할매의 사랑방</a>
+            </nav>
+            <div class="header-search">
+                <input type="text" placeholder="검색어를 입력하세요" id="headerSearch">
+                <button class="search-btn" onclick="doSearch()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                    </svg>
+                </button>
+            </div>
+            <!-- 모바일 로그인 버튼 -->
+            <div class="mobile-auth-btn" id="mobileAuthBtn">
+                <button onclick="openModal('loginModal')">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="gov-main">
+        <!-- 사용자 정보 배너 -->
+        <section class="user-banner">
+            <div class="banner-container">
+                <div class="user-info-box">
+                    <div class="user-avatar">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <div class="user-details">
+                        <h2><span id="userName">사용자</span>님, 환영합니다</h2>
+                        <div class="user-tags">
+                            <span class="user-tag" id="userStatusTag">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                임신 준비
+                            </span>
+                            <span class="user-tag" id="userRegionTag">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                서울
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="banner-actions">
+                    <button class="banner-btn primary" onclick="checkLoginAndOpenSurvey(event)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                        </svg>
+                        정보 수정
+                    </button>
+                    <a href="my-stage.html" class="banner-btn secondary" onclick="return checkLoginBeforeAction(event, 'my-stage.html')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                            <rect x="9" y="3" width="6" height="4" rx="1"/>
+                        </svg>
+                        맞춤 체크리스트
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 인기 지원사업 배너 -->
+        <section class="hot-banner-section">
+            <div class="hot-banner-container">
+                <div class="hot-banner-header">
+                    <span class="hot-badge">HOT</span>
+                    <h3>지금 가장 인기있는 지원사업</h3>
+                </div>
+                <div class="hot-banner-track">
+                    <a href="policy-detail.html?id=HPV(자궁경부암) 국가예방접종 지원사업" class="hot-banner-item" onclick="return checkLoginBeforeAction(event, 'policy-detail.html?id=HPV(자궁경부암) 국가예방접종 지원사업')">
+                        <div class="hot-banner-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                            </svg>
+                        </div>
+                        <div class="hot-banner-text">
+                            <strong>HPV 자궁경부암 예방접종</strong>
+                            <span>만 12~26세 여성 무료</span>
+                        </div>
+                    </a>
+                    <a href="policy-detail.html?id=냉동난자 사용 보조생식술 지원사업" class="hot-banner-item" onclick="return checkLoginBeforeAction(event, 'policy-detail.html?id=냉동난자 사용 보조생식술 지원사업')">
+                        <div class="hot-banner-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                        </div>
+                        <div class="hot-banner-text">
+                            <strong>냉동난자 보조생식술</strong>
+                            <span>시술비 지원</span>
+                        </div>
+                    </a>
+                    <a href="policy-detail.html?id=2025 영구 불임예상 난자·정자 냉동 지원" class="hot-banner-item" onclick="return checkLoginBeforeAction(event, 'policy-detail.html?id=2025 영구 불임예상 난자·정자 냉동 지원')">
+                        <div class="hot-banner-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                        </div>
+                        <div class="hot-banner-text">
+                            <strong>난자·정자 냉동 지원</strong>
+                            <span>최대 200만원</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div class="gov-container">
+            <!-- 상단 영역: 내 정보 + 추천 지원금 -->
+            <div class="content-grid top-row">
+                <div class="content-left">
+                    <!-- 내 정보 요약 -->
+                    <section class="card-section profile-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                내 정보
+                            </h3>
+                            <button class="card-edit-btn" onclick="checkLoginAndOpenSurvey(event)">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="profile-summary">
+                            <div class="profile-row">
+                                <span class="profile-label">이름</span>
+                                <span class="profile-value" id="profileName">사용자</span>
+                            </div>
+                            <div class="profile-row">
+                                <span class="profile-label">상태</span>
+                                <span class="profile-value" id="profileStatus">-</span>
+                            </div>
+                            <div class="profile-row">
+                                <span class="profile-label">지역</span>
+                                <span class="profile-value" id="profileRegion">-</span>
+                            </div>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="stat-box">
+                                <span class="stat-num" id="checkedPolicies">0</span>
+                                <span class="stat-text">확인 지원금</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-num" id="savedPolicies">0</span>
+                                <span class="stat-text">관심 지원금</span>
+                            </div>
+                        </div>
+                        <a href="favorites.html" class="sidebar-link" onclick="return checkLoginBeforeAction(event, 'favorites.html')">관심 지원금 보기</a>
+                    </section>
+                </div>
+                <div class="content-right">
+                    <!-- 추천 지원금 -->
+                    <section class="card-section">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                </svg>
+                                추천 지원금
+                            </h3>
+                            <a href="policies.html" class="card-more" onclick="return checkLoginBeforeAction(event, 'policies.html')">전체 보기</a>
+                        </div>
+                        <div class="policy-list" id="policiesList">
+                            <!-- 동적 생성 -->
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- 메인 서비스 메뉴 -->
+            <section class="service-menu-section">
+                <h3 class="section-title">주요 서비스</h3>
+                <div class="service-grid">
+                    <a href="my-stage.html" class="service-card" onclick="return checkLoginBeforeAction(event, 'my-stage.html')">
+                        <div class="service-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                                <rect x="9" y="3" width="6" height="4" rx="1"/>
+                                <path d="m9 14 2 2 4-4"/>
+                            </svg>
+                        </div>
+                        <div class="service-text">
+                            <h4>지금 내 단계</h4>
+                            <p>맞춤 지원금 및 체크리스트</p>
+                        </div>
+                        <span class="service-badge" id="policyCount">0</span>
+                    </a>
+                    <a href="policies.html" class="service-card" onclick="return checkLoginBeforeAction(event, 'policies.html')">
+                        <div class="service-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                            </svg>
+                        </div>
+                        <div class="service-text">
+                            <h4>지원금 찾기</h4>
+                            <p>지원금 및 혜택 안내</p>
+                        </div>
+                        <span class="service-arrow">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </a>
+                    <a href="hospitals.html" class="service-card" onclick="return checkLoginBeforeAction(event, 'hospitals.html')">
+                        <div class="service-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16"/>
+                                <path d="M3 21h18"/>
+                                <path d="M9 7h1M9 11h1M9 15h1M14 7h1M14 11h1M14 15h1"/>
+                                <path d="M12 7v6M9 10h6"/>
+                            </svg>
+                        </div>
+                        <div class="service-text">
+                            <h4>병원 찾기</h4>
+                            <p>주변 의료기관 조회</p>
+                        </div>
+                        <span class="service-arrow">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </a>
+                    <a href="guide.html" class="service-card" onclick="return checkLoginBeforeAction(event, 'guide.html')">
+                        <div class="service-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                        </div>
+                        <div class="service-text">
+                            <h4>선택 가이드</h4>
+                            <p>단계별 안내 정보</p>
+                        </div>
+                        <span class="service-arrow">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </a>
+                    <a href="cycle-calendar.html" class="service-card" onclick="return checkLoginBeforeAction(event, 'cycle-calendar.html')">
+                        <div class="service-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                        </div>
+                        <div class="service-text">
+                            <h4>할매의 기록장</h4>
+                            <p>주기 기록 및 예측</p>
+                        </div>
+                        <span class="service-arrow">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </a>
+                    <a href="community.html" class="service-card" onclick="return checkLoginBeforeAction(event, 'community.html')">
+                        <div class="service-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <div class="service-text">
+                            <h4>할매의 사랑방</h4>
+                            <p>정보 공유 게시판</p>
+                        </div>
+                        <span class="service-arrow">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 하단 영역: 인기 게시글 + 오늘 확인하세요 -->
+            <div class="content-grid bottom-row">
+                <div class="content-left">
+                    <!-- 커뮤니티 인기글 -->
+                    <section class="card-section">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                </svg>
+                                인기 게시글
+                            </h3>
+                            <a href="community.html" class="card-more" onclick="return checkLoginBeforeAction(event, 'community.html')">더보기</a>
+                        </div>
+                        <ul class="community-list" id="communityList">
+                            <!-- 동적 생성 -->
+                        </ul>
+                    </section>
+                </div>
+                <div class="content-right">
+                    <!-- 오늘 확인하세요 -->
+                    <section class="card-section">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                    <polyline points="22 4 12 14.01 9 11.01"/>
+                                </svg>
+                                오늘 확인하세요
+                            </h3>
+                            <a href="my-stage.html" class="card-more" onclick="return checkLoginBeforeAction(event, 'my-stage.html')">전체 보기</a>
+                        </div>
+                        <ul class="task-list" id="todayList">
+                            <!-- 동적 생성 -->
+                        </ul>
+                    </section>
+                </div>
+            </div>
+
+            <!-- 주요 안내 (하단) -->
+            <section class="notice-section">
+                <div class="notice-header">
+                    <h3 class="notice-title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                        주요 안내
+                    </h3>
+                    <a href="news.html" class="notice-more" onclick="return checkLoginBeforeAction(event, 'news.html')">더보기</a>
+                </div>
+                <ul class="notice-list">
+                    <li class="notice-item">
+                        <span class="notice-badge">안내</span>
+                        <a href="policies.html" class="notice-link" onclick="return checkLoginBeforeAction(event, 'policies.html')">2025년 국민행복카드 바우처 지원금 120만원으로 인상</a>
+                        <span class="notice-date">2025.01.15</span>
+                    </li>
+                    <li class="notice-item">
+                        <span class="notice-badge new">새소식</span>
+                        <a href="policy-detail.html?id=%EB%B6%80%EB%AA%A8%EA%B8%89%EC%97%AC" class="notice-link" onclick="return checkLoginBeforeAction(event, 'policy-detail.html?id=%EB%B6%80%EB%AA%A8%EA%B8%89%EC%97%AC')">부모급여 0세 월 100만원, 1세 월 50만원 인상</a>
+                        <span class="notice-date">2025.01.10</span>
+                    </li>
+                    <li class="notice-item">
+                        <span class="notice-badge">가이드</span>
+                        <a href="guide.html" class="notice-link" onclick="return checkLoginBeforeAction(event, 'guide.html')">출산 전 필수 체크리스트 - 32주부터 준비하세요</a>
+                        <span class="notice-date">2025.01.05</span>
+                    </li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="gov-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-info">
+                    <h3>삼신할매</h3>
+                    <p>임신 준비부터 출산까지, 당신의 든든한 가이드</p>
+                    <p class="footer-contact">문의: 114samsin@gmail.com | 운영시간: 평일 09:00~18:00</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-link-group">
+                        <h4>서비스</h4>
+                        <a href="policies.html" onclick="return checkLoginBeforeAction(event, 'policies.html')">지원금 찾기</a>
+                        <a href="hospitals.html" onclick="return checkLoginBeforeAction(event, 'hospitals.html')">병원 찾기</a>
+                        <a href="guide.html" onclick="return checkLoginBeforeAction(event, 'guide.html')">선택 가이드</a>
+                    </div>
+                    <div class="footer-link-group">
+                        <h4>할매의 사랑방</h4>
+                        <a href="community.html" onclick="return checkLoginBeforeAction(event, 'community.html')">게시판</a>
+                        <a href="news.html" onclick="return checkLoginBeforeAction(event, 'news.html')">소식</a>
+                    </div>
+                    <div class="footer-link-group">
+                        <h4>관련 사이트</h4>
+                        <a href="https://gov.kr" target="_blank">정부24</a>
+                        <a href="https://www.bokjiro.go.kr" target="_blank">복지로</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 삼신할매. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">이용약관</a>
+                    <a href="#">개인정보처리방침</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 모바일 하단 네비게이션 -->
+    <nav class="mobile-nav">
+        <a href="index.html" class="mobile-nav-item active">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            </svg>
+            <span>홈</span>
+        </a>
+        <a href="my-stage.html" class="mobile-nav-item" onclick="return checkLoginBeforeAction(event, 'my-stage.html')">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                <rect x="9" y="3" width="6" height="4" rx="1"/>
+                <path d="m9 14 2 2 4-4"/>
+            </svg>
+            <span>내 단계</span>
+        </a>
+        <a href="cycle-calendar.html" class="mobile-nav-item" onclick="return checkLoginBeforeAction(event, 'cycle-calendar.html')">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span>기록장</span>
+        </a>
+        <a href="guide.html" class="mobile-nav-item" onclick="return checkLoginBeforeAction(event, 'guide.html')">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span>가이드</span>
+        </a>
+        <a href="community.html" class="mobile-nav-item" onclick="return checkLoginBeforeAction(event, 'community.html')">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span>사랑방</span>
+        </a>
+    </nav>
+
+    <!-- 로그인 모달 -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content gov-modal">
+            <span class="modal-close" onclick="closeModal('loginModal')">&times;</span>
+            <h2 class="modal-title">로그인</h2>
+            <form id="loginForm" class="gov-form">
+                <div class="form-group">
+                    <label>이메일</label>
+                    <input type="email" id="loginEmail" placeholder="이메일을 입력하세요" required>
+                </div>
+                <div class="form-group">
+                    <label>비밀번호</label>
+                    <input type="password" id="loginPassword" placeholder="비밀번호를 입력하세요" required>
+                </div>
+                <button type="submit" class="gov-submit-btn">로그인</button>
+                <div class="auth-divider"><span>또는</span></div>
+                <button type="button" class="google-btn" onclick="loginWithGoogle()">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+                    Google로 로그인
+                </button>
+                <p class="auth-footer">아직 계정이 없으신가요? <a href="#" onclick="switchToSignup()">회원가입</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- 회원가입 모달 (페이지화) -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content gov-modal signup-wizard-modal">
+            <span class="modal-close" onclick="closeModal('signupModal')">&times;</span>
+
+            <!-- 진행 상태 표시 -->
+            <div class="signup-progress">
+                <div class="progress-step active" data-step="1">
+                    <span class="step-num">1</span>
+                    <span class="step-label">기본 정보</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="2">
+                    <span class="step-num">2</span>
+                    <span class="step-label">맞춤 정보</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="3">
+                    <span class="step-num">3</span>
+                    <span class="step-label">완료</span>
+                </div>
+            </div>
+
+            <!-- Step 1: 기본 정보 -->
+            <div class="signup-step active" id="signupStep1">
+                <h2 class="modal-title">기본 정보</h2>
+                <p class="step-desc">서비스 이용을 위한 기본 정보를 입력해주세요</p>
+
+                <form class="gov-form signup-form">
+                    <!-- 프로필 사진 -->
+                    <div class="form-group profile-upload-group">
+                        <label>프로필 사진 <span class="optional">(선택)</span></label>
+                        <div class="profile-upload">
+                            <div class="profile-preview" id="profilePreview">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                            </div>
+                            <div class="upload-actions">
+                                <input type="file" id="profileImage" accept="image/*" hidden onchange="previewProfileImage(this)">
+                                <button type="button" class="upload-btn" onclick="document.getElementById('profileImage').click()">사진 선택</button>
+                                <button type="button" class="skip-btn" onclick="goToSignupStep(2)">건너뛰기</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>이름 <span class="required">*</span></label>
+                            <input type="text" id="signupName" placeholder="실명을 입력하세요" required>
+                        </div>
+                        <div class="form-group">
+                            <label>닉네임 <span class="required">*</span></label>
+                            <input type="text" id="signupNickname" placeholder="닉네임을 입력하세요" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>이메일 <span class="required">*</span></label>
+                        <input type="email" id="signupEmail" placeholder="이메일을 입력하세요" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>휴대폰 번호 <span class="required">*</span></label>
+                        <input type="tel" id="signupPhone" placeholder="010-0000-0000" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>거주 지역 (시/도) <span class="required">*</span></label>
+                            <select id="signupRegion" required onchange="updateDistricts()">
+                                <option value="">선택하세요</option>
+                                <option value="서울">서울특별시</option>
+                                <option value="부산">부산광역시</option>
+                                <option value="대구">대구광역시</option>
+                                <option value="인천">인천광역시</option>
+                                <option value="광주">광주광역시</option>
+                                <option value="대전">대전광역시</option>
+                                <option value="울산">울산광역시</option>
+                                <option value="세종">세종특별자치시</option>
+                                <option value="경기">경기도</option>
+                                <option value="강원">강원도</option>
+                                <option value="충북">충청북도</option>
+                                <option value="충남">충청남도</option>
+                                <option value="전북">전라북도</option>
+                                <option value="전남">전라남도</option>
+                                <option value="경북">경상북도</option>
+                                <option value="경남">경상남도</option>
+                                <option value="제주">제주특별자치도</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>구/군 <span class="required">*</span></label>
+                            <select id="signupDistrict" required>
+                                <option value="">시/도를 먼저 선택하세요</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>생년월일 <span class="required">*</span></label>
+                            <input type="date" id="signupBirthdate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>성별 <span class="required">*</span></label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="signupGender" value="female" checked> 여성
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="signupGender" value="male"> 남성
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>비밀번호 <span class="required">*</span></label>
+                        <input type="password" id="signupPassword" placeholder="비밀번호 (6자 이상)" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>비밀번호 확인 <span class="required">*</span></label>
+                        <input type="password" id="signupPasswordConfirm" placeholder="비밀번호 확인" required>
+                    </div>
+
+                    <div class="signup-actions">
+                        <button type="button" class="gov-submit-btn" onclick="validateStep1AndNext()">다음</button>
+                    </div>
+
+                    <div class="auth-divider"><span>또는</span></div>
+                    <button type="button" class="google-btn" onclick="loginWithGoogle()">
+                        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+                        Google로 회원가입
+                    </button>
+                    <p class="auth-footer">이미 계정이 있으신가요? <a href="#" onclick="switchToLogin()">로그인</a></p>
+                </form>
+            </div>
+
+            <!-- Step 2: 맞춤 정보 -->
+            <div class="signup-step" id="signupStep2">
+                <h2 class="modal-title">맞춤 정보</h2>
+                <p class="step-desc">더 정확한 맞춤 정보를 위해 입력해주세요</p>
+
+                <form class="gov-form signup-form">
+                    <div class="form-group">
+                        <label>현재 단계 <span class="required">*</span></label>
+                        <div class="status-select-grid">
+                            <label class="status-option">
+                                <input type="radio" name="signupStatus" value="준비" onchange="onStatusChange(this.value)">
+                                <span class="status-card">
+                                    <span class="status-icon">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                        </svg>
+                                    </span>
+                                    <span class="status-name">임신 준비</span>
+                                </span>
+                            </label>
+                            <label class="status-option">
+                                <input type="radio" name="signupStatus" value="난임" onchange="onStatusChange(this.value)">
+                                <span class="status-card">
+                                    <span class="status-icon">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                                        </svg>
+                                    </span>
+                                    <span class="status-name">난임</span>
+                                </span>
+                            </label>
+                            <label class="status-option">
+                                <input type="radio" name="signupStatus" value="임신" onchange="onStatusChange(this.value)">
+                                <span class="status-card">
+                                    <span class="status-icon">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10"/>
+                                            <path d="M12 8v8M8 12h8"/>
+                                        </svg>
+                                    </span>
+                                    <span class="status-name">임신 중</span>
+                                </span>
+                            </label>
+                            <label class="status-option">
+                                <input type="radio" name="signupStatus" value="출산" onchange="onStatusChange(this.value)">
+                                <span class="status-card">
+                                    <span class="status-icon">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M9 12h.01M15 12h.01M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/>
+                                            <path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/>
+                                        </svg>
+                                    </span>
+                                    <span class="status-name">출산</span>
+                                </span>
+                            </label>
+                            <label class="status-option">
+                                <input type="radio" name="signupStatus" value="육아" onchange="onStatusChange(this.value)">
+                                <span class="status-card">
+                                    <span class="status-icon">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                            <circle cx="9" cy="7" r="4"/>
+                                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                        </svg>
+                                    </span>
+                                    <span class="status-name">육아</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 임신 선택 시 표시 -->
+                    <div class="conditional-fields" id="pregnancyFields" style="display: none;">
+                        <div class="form-group">
+                            <label>임신 주차</label>
+                            <div class="range-input-group">
+                                <input type="range" id="pregnancyWeek" min="1" max="42" value="12" oninput="updateWeekDisplay(this.value)">
+                                <span class="range-value" id="weekDisplay">12주</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 육아 선택 시 표시 -->
+                    <div class="conditional-fields" id="childcareFields" style="display: none;">
+                        <div class="form-group">
+                            <label>자녀 수</label>
+                            <div class="number-input-group">
+                                <button type="button" class="num-btn" onclick="adjustChildCount(-1)">-</button>
+                                <input type="number" id="childCount" value="1" min="1" max="10" readonly>
+                                <button type="button" class="num-btn" onclick="adjustChildCount(1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 난임 선택 시 표시 -->
+                    <div class="conditional-fields" id="infertilityFields" style="display: none;">
+                        <div class="form-group">
+                            <label>병원 이용 여부</label>
+                            <div class="radio-group horizontal">
+                                <label class="radio-label">
+                                    <input type="radio" name="hospitalUse" value="yes" onchange="toggleHospitalDetails(true)"> 예
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="hospitalUse" value="no" onchange="toggleHospitalDetails(false)" checked> 아니오
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="hospitalDetails" style="display: none;">
+                            <div class="form-group">
+                                <label>치료 단계</label>
+                                <select id="treatmentStage">
+                                    <option value="">선택하세요</option>
+                                    <option value="검사">검사 단계</option>
+                                    <option value="약물">약물 치료</option>
+                                    <option value="인공수정">인공수정 (IUI)</option>
+                                    <option value="시험관">시험관 (IVF)</option>
+                                    <option value="기타">기타</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>검사 여부</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="testDone" value="여성검사"> 여성 검사 완료
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="testDone" value="남성검사"> 남성 검사 완료
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>난임 치료 횟수</label>
+                                <select id="treatmentCount">
+                                    <option value="0">없음</option>
+                                    <option value="1">1회</option>
+                                    <option value="2">2회</option>
+                                    <option value="3">3회</option>
+                                    <option value="4">4회</option>
+                                    <option value="5+">5회 이상</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>혼인 여부 <span class="required">*</span></label>
+                        <div class="radio-group horizontal">
+                            <label class="radio-label">
+                                <input type="radio" name="signupMarriage" value="기혼" checked> 기혼
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="signupMarriage" value="미혼"> 미혼
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="signupMarriage" value="예비부부"> 예비부부
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="signup-actions dual">
+                        <button type="button" class="gov-secondary-btn" onclick="goToSignupStep(1)">이전</button>
+                        <button type="button" class="gov-submit-btn" onclick="validateStep2AndNext()">다음</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Step 3: 완료 -->
+            <div class="signup-step" id="signupStep3">
+                <div class="signup-complete">
+                    <div class="complete-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <h2 class="modal-title">가입 완료!</h2>
+                    <p class="complete-desc">
+                        <span id="signupUserName">회원</span>님, 환영합니다!<br>
+                        맞춤 지원금 정보를 확인해보세요.
+                    </p>
+                    <div class="complete-summary">
+                        <div class="summary-item">
+                            <span class="summary-label">현재 단계</span>
+                            <span class="summary-value" id="summaryStatus">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">거주 지역</span>
+                            <span class="summary-value" id="summaryRegion">-</span>
+                        </div>
+                    </div>
+                    <button type="button" class="gov-submit-btn" onclick="completeSignup()">시작하기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 로그인 유도 모달 -->
+    <div id="loginPromptModal" class="modal">
+        <div class="modal-content gov-modal login-prompt-modal">
+            <span class="modal-close" onclick="closeModal('loginPromptModal')">&times;</span>
+            <div class="login-prompt-content">
+                <div class="login-prompt-icon">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                    </svg>
+                </div>
+                <h2 class="login-prompt-title">잠깐!</h2>
+                <p class="login-prompt-amount">
+                    내가 지금 받을 수 있는 평균지원금<br>
+                    <strong id="estimatedAmount">1,847,200원</strong>
+                </p>
+                <p class="login-prompt-desc">지금 당장 로그인하고 확인하세요!</p>
+                <div class="login-prompt-buttons">
+                    <button class="gov-submit-btn" onclick="closeModal('loginPromptModal'); openModal('loginModal');">
+                        로그인
+                    </button>
+                    <button class="gov-secondary-btn" onclick="closeModal('loginPromptModal'); openModal('signupModal');">
+                        회원가입
+                    </button>
+                </div>
+                <p class="login-prompt-note">* 평균지원금은 2025년 기준 예상 금액입니다</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 상태 설문 모달 -->
+    <div id="surveyModal" class="modal">
+        <div class="modal-content gov-modal survey-modal">
+            <span class="modal-close" onclick="closeModal('surveyModal')">&times;</span>
+
+            <div class="survey-step" id="surveyStep1">
+                <div class="survey-progress">
+                    <div class="progress-bar" style="width: 33%"></div>
+                </div>
+                <h2 class="modal-title">출생연도를 선택해주세요</h2>
+                <p class="modal-desc">맞춤 지원금 추천을 위해 필요합니다</p>
+                <div class="form-group">
+                    <select id="surveyBirthYear" class="gov-select">
+                        <option value="">선택해주세요</option>
+                    </select>
+                </div>
+                <button class="gov-submit-btn" onclick="goToSurveyStep(2)">다음</button>
+            </div>
+
+            <div class="survey-step" id="surveyStep2" style="display: none;">
+                <div class="survey-progress">
+                    <div class="progress-bar" style="width: 66%"></div>
+                </div>
+                <h2 class="modal-title">현재 상태를 선택해주세요</h2>
+                <p class="modal-desc">상태에 맞는 지원금을 추천해 드립니다</p>
+                <div class="status-options">
+                    <button class="status-option" onclick="selectSurveyStatus('준비', event)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                        <span>임신 준비</span>
+                    </button>
+                    <button class="status-option" onclick="selectSurveyStatus('임신', event)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="5" r="3"/>
+                            <path d="M12 8c-4 0-6 3-6 6v6h12v-6c0-3-2-6-6-6z"/>
+                        </svg>
+                        <span>임신 중</span>
+                    </button>
+                    <button class="status-option" onclick="selectSurveyStatus('출산', event)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M9 12h.01M15 12h.01M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/>
+                            <circle cx="12" cy="12" r="10"/>
+                        </svg>
+                        <span>출산 후</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="survey-step" id="surveyStep3" style="display: none;">
+                <div class="survey-progress">
+                    <div class="progress-bar" style="width: 100%"></div>
+                </div>
+                <h2 class="modal-title">거주 지역을 선택해주세요</h2>
+                <p class="modal-desc">지역별 지원금을 추천해 드립니다</p>
+                <div class="form-group">
+                    <select id="surveyRegion" class="gov-select">
+                        <option value="">선택해주세요</option>
+                        <option value="서울">서울</option>
+                        <option value="경기">경기</option>
+                        <option value="인천">인천</option>
+                        <option value="부산">부산</option>
+                        <option value="대구">대구</option>
+                        <option value="광주">광주</option>
+                        <option value="대전">대전</option>
+                        <option value="울산">울산</option>
+                        <option value="세종">세종</option>
+                        <option value="강원">강원</option>
+                        <option value="충북">충북</option>
+                        <option value="충남">충남</option>
+                        <option value="전북">전북</option>
+                        <option value="전남">전남</option>
+                        <option value="경북">경북</option>
+                        <option value="경남">경남</option>
+                        <option value="제주">제주</option>
+                    </select>
+                </div>
+                <button class="gov-submit-btn" onclick="completeSurvey()">완료</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 스크립트 -->
+    <script src="modal.js"></script>
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script src="data.js"></script>
+    <script src="community.js"></script>
+
+    <script>
+        let currentUser = null;
+        let surveyData = { birthYear: null, status: null, region: null };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // 방문자 수 집계 (관리자 페이지용)
+            trackVisitor();
+            checkLoginAndLoad();
+        });
+
+        // 방문자 수 추적 함수
+        function trackVisitor() {
+            const today = new Date().toLocaleDateString();
+            const lastVisit = localStorage.getItem('lastVisitDate');
+
+            // 오늘 방문자 수 증가
+            const todayKey = `visitors_${today}`;
+            const todayVisitors = parseInt(localStorage.getItem(todayKey) || '0');
+
+            // 같은 날 첫 방문인 경우만 카운트
+            if (lastVisit !== today) {
+                localStorage.setItem(todayKey, todayVisitors + 1);
+
+                // 총 방문자 수 증가
+                const totalVisitors = parseInt(localStorage.getItem('totalVisitors') || '0');
+                localStorage.setItem('totalVisitors', totalVisitors + 1);
+
+                localStorage.setItem('lastVisitDate', today);
+            }
+        }
+
+        function checkLoginAndLoad() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+            const authState = JSON.parse(localStorage.getItem('authState') || 'null');
+            const savedUserStatus = JSON.parse(localStorage.getItem('userStatus') || 'null');
+
+            console.log('[checkLoginAndLoad] isLoggedIn:', isLoggedIn);
+            console.log('[checkLoginAndLoad] savedUserStatus:', savedUserStatus);
+
+            // 유틸리티 바 업데이트 (로그인 상태에 따라)
+            updateUtilityBar(isLoggedIn);
+
+            if (!isLoggedIn) {
+                // 로그인 안 된 상태: 기본 UI 표시
+                currentUser = {};
+                updateUI();
+                loadTodayTasks();
+                loadRecommendedPolicies();
+                loadCommunityPosts();
+                return;
+            }
+
+            // 사용자 정보 병합 (savedUserStatus 우선)
+            currentUser = { ...(authState || {}), ...(user || {}) };
+
+            if (savedUserStatus) {
+                currentUser.status = savedUserStatus.status || currentUser.status;
+                currentUser.region = savedUserStatus.region || currentUser.region;
+                currentUser.district = savedUserStatus.district || currentUser.district;
+            }
+
+            console.log('[checkLoginAndLoad] currentUser after merge:', currentUser);
+            console.log('[checkLoginAndLoad] status:', currentUser.status, 'region:', currentUser.region);
+
+            // status가 있으면 userStatus에도 저장 (동기화)
+            if (currentUser.status && currentUser.region) {
+                localStorage.setItem('userStatus', JSON.stringify({
+                    status: currentUser.status,
+                    region: currentUser.region,
+                    district: currentUser.district || ''
+                }));
+            }
+
+            // 맞춤 정보가 전혀 없을 때만 설문 모달 표시
+            const hasUserInfo = currentUser.status || currentUser.region ||
+                               (savedUserStatus && (savedUserStatus.status || savedUserStatus.region));
+
+            console.log('[checkLoginAndLoad] hasUserInfo:', hasUserInfo);
+
+            if (!hasUserInfo) {
+                setTimeout(() => openSurveyModal(), 500);
+            }
+
+            updateUI();
+            loadTodayTasks();
+            loadRecommendedPolicies();
+            loadCommunityPosts();
+        }
+
+        function updateUtilityBar(isLoggedIn) {
+            const utilityRight = document.getElementById('utilityRight');
+            if (!utilityRight) return;
+
+            if (isLoggedIn) {
+                utilityRight.innerHTML = `
+                    <a href="favorites.html" class="utility-link">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                        관심 지원금
+                    </a>
+                    <span class="utility-divider">|</span>
+                    <a href="mypage.html" class="utility-link">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        내 정보
+                    </a>
+                    <span class="utility-divider">|</span>
+                    <button class="utility-link" onclick="logout()">로그아웃</button>
+                `;
+            } else {
+                utilityRight.innerHTML = `
+                    <button class="utility-link" onclick="openModal('loginModal')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                        로그인
+                    </button>
+                    <span class="utility-divider">|</span>
+                    <button class="utility-link" onclick="openModal('signupModal')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                        회원가입
+                    </button>
+                `;
+            }
+        }
+
+        function updateUI() {
+            const displayName = currentUser.nickname || currentUser.name || currentUser.displayName ||
+                               (currentUser.email ? currentUser.email.split('@')[0] : '사용자');
+
+            document.getElementById('userName').textContent = displayName;
+            document.getElementById('profileName').textContent = displayName;
+
+            const statusTexts = { '준비': '임신 준비', '임신': '임신 중', '출산': '출산 후' };
+            const status = statusTexts[currentUser.status] || '-';
+
+            document.getElementById('userStatusTag').innerHTML = `
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                ${status}
+            `;
+            document.getElementById('profileStatus').textContent = status;
+
+            const region = currentUser.region || '-';
+            document.getElementById('userRegionTag').innerHTML = `
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                ${region}
+            `;
+            document.getElementById('profileRegion').textContent = region;
+
+            const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+            document.getElementById('savedPolicies').textContent = favorites.length;
+        }
+
+        function loadTodayTasks() {
+            const container = document.getElementById('todayList');
+            const status = currentUser.status || '준비';
+
+            const tasks = {
+                '준비': [
+                    { text: '난임 지원금 신청 조건 확인하기', link: 'policies.html' },
+                    { text: '산부인과 검진 예약하기', link: 'hospitals.html' },
+                    { text: '생리 주기 기록하기', link: 'cycle-calendar.html' }
+                ],
+                '임신': [
+                    { text: '국민행복카드 신청하기', link: 'policies.html' },
+                    { text: '정기 검진 일정 확인하기', link: 'hospitals.html' },
+                    { text: '출산 준비물 체크하기', link: 'guide.html' }
+                ],
+                '출산': [
+                    { text: '부모급여 신청하기', link: 'policies.html' },
+                    { text: '출생신고 확인하기', link: 'guide.html' },
+                    { text: '예방접종 일정 확인하기', link: 'guide.html' }
+                ]
+            };
+
+            const todayTasks = tasks[status] || tasks['준비'];
+
+            container.innerHTML = todayTasks.map((task, i) => `
+                <li class="task-item">
+                    <a href="${task.link}" onclick="return checkLoginBeforeAction(event, '${task.link}')">
+                        <span class="task-num">${i + 1}</span>
+                        <span class="task-text">${task.text}</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                    </a>
+                </li>
+            `).join('');
+
+            document.getElementById('policyCount').textContent = todayTasks.length;
+        }
+
+        function loadRecommendedPolicies() {
+            const container = document.getElementById('policiesList');
+            const allPolicies = typeof supportPrograms !== 'undefined' ? supportPrograms : [];
+
+            if (!allPolicies || allPolicies.length === 0) {
+                container.innerHTML = '<p class="empty-msg">추천 지원금을 불러오는 중...</p>';
+                return;
+            }
+
+            const status = currentUser.status || '';
+            const region = currentUser.region || '';
+
+            // 상태와 카테고리 매핑
+            const statusToCategory = {
+                '준비': '난임',
+                '임신': '임신',
+                '출산': '출산',
+                '육아': '육아'
+            };
+
+            const targetCategory = statusToCategory[status] || '';
+
+            // 점수 기반 필터링
+            let scored = allPolicies.map(policy => {
+                let score = 0;
+                const category = policy.category || '';
+                const name = ((policy.name || policy.title) || '').toLowerCase();
+                const description = (policy.description || '').toLowerCase();
+                const eligibility = ((policy.target || policy.eligibility) || '').toLowerCase();
+                const combined = name + ' ' + description + ' ' + eligibility;
+
+                // ★ 1. 카테고리 정확 매칭 (10점)
+                if (targetCategory && category === targetCategory) {
+                    score += 10;
+                }
+
+                // ★ 2. 상태별 키워드 매칭 (5점)
+                if (status === '준비') {
+                    if (combined.includes('난임') || combined.includes('불임') ||
+                        combined.includes('시험관') || combined.includes('체외수정')) {
+                        score += 5;
+                    }
+                } else if (status === '임신') {
+                    if (combined.includes('임신') || combined.includes('임산부') ||
+                        combined.includes('산모') || combined.includes('산전') ||
+                        combined.includes('태아')) {
+                        score += 5;
+                    }
+                } else if (status === '출산') {
+                    if (combined.includes('출산') || combined.includes('신생아') ||
+                        combined.includes('산후') || combined.includes('분만')) {
+                        score += 5;
+                    }
+                } else if (status === '육아') {
+                    if (combined.includes('육아') || combined.includes('영유아') ||
+                        combined.includes('보육') || combined.includes('어린이집')) {
+                        score += 5;
+                    }
+                }
+
+                // 3. 지역 매칭 (3점)
+                if (region && policy.region) {
+                    if (policy.region.includes(region)) score += 3;
+                    else if (policy.region === '전국') score += 1;
+                }
+
+                return { ...policy, score };
+            });
+
+            // 점수 5점 이상, 점수순 정렬, 상위 3개
+            let filtered = scored
+                .filter(p => p.score >= 5)
+                .sort((a, b) => b.score - a.score)
+                .slice(0, 3);
+
+            // 필터 결과가 없으면 지역만 맞는 지원금 표시
+            if (filtered.length === 0) {
+                filtered = allPolicies.filter(policy => {
+                    return !region || !policy.region ||
+                           policy.region === '전국' ||
+                           policy.region.includes(region);
+                }).slice(0, 3);
+            }
+
+            // 그래도 없으면 전체에서 3개
+            if (filtered.length === 0) filtered = allPolicies.slice(0, 3);
+
+            container.innerHTML = filtered.map(policy => {
+                const displayName = policy.name || policy.title || '지원금명';
+                const policyUrl = 'policy-detail.html?id=' + encodeURIComponent(displayName);
+                return `
+                    <a href="${policyUrl}" class="policy-card" onclick="return checkLoginBeforeAction(event, '${policyUrl}')">
+                        <div class="policy-card-header">
+                            <h4>${displayName}</h4>
+                            <span class="policy-status ${getStatusClass(policy)}">${getStatusText(policy)}</span>
+                        </div>
+                        <p class="policy-card-desc">${(policy.description || '').substring(0, 50)}${(policy.description || '').length > 50 ? '...' : ''}</p>
+                        <div class="policy-card-footer">
+                            <span>${policy.region || '전국'}</span>
+                            <span>${policy.subcategory || policy.category || '지원금'}</span>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+
+            document.getElementById('checkedPolicies').textContent = filtered.length;
+        }
+
+        function getStatusClass(policy) {
+            const deadline = policy.deadline || '';
+            if (deadline.includes('상시')) return 'available';
+            return 'check';
+        }
+
+        function getStatusText(policy) {
+            const deadline = policy.deadline || '';
+            if (deadline.includes('상시')) return '신청가능';
+            return '확인필요';
+        }
+
+        function loadCommunityPosts() {
+            const container = document.getElementById('communityList');
+            const communityPosts = typeof posts !== 'undefined' ? posts : [];
+
+            if (!communityPosts || communityPosts.length === 0) {
+                container.innerHTML = '<li class="empty-msg">게시글이 없습니다</li>';
+                return;
+            }
+
+            const topPosts = communityPosts.sort((a, b) => (b.likes + b.views) - (a.likes + a.views)).slice(0, 4);
+
+            container.innerHTML = topPosts.map((post, i) => `
+                <li>
+                    <a href="community.html" onclick="return checkLoginBeforeAction(event, 'community.html')">
+                        <span class="post-num">${i + 1}</span>
+                        <span class="post-title">${post.title}</span>
+                    </a>
+                </li>
+            `).join('');
+        }
+
+        function openSurveyModal() {
+            const birthYearSelect = document.getElementById('surveyBirthYear');
+            birthYearSelect.innerHTML = '<option value="">선택해주세요</option>';
+            const currentYear = new Date().getFullYear();
+            for (let year = currentYear - 15; year >= currentYear - 60; year--) {
+                birthYearSelect.innerHTML += `<option value="${year}">${year}년</option>`;
+            }
+            if (currentUser.birthYear) birthYearSelect.value = currentUser.birthYear;
+            if (currentUser.region) document.getElementById('surveyRegion').value = currentUser.region;
+
+            openModal('surveyModal');
+            document.querySelectorAll('.survey-step').forEach(s => s.style.display = 'none');
+            document.getElementById('surveyStep1').style.display = 'block';
+        }
+
+        function goToSurveyStep(step) {
+            if (step === 2) {
+                surveyData.birthYear = document.getElementById('surveyBirthYear').value;
+                if (!surveyData.birthYear) { alert('출생연도를 선택해주세요.'); return; }
+            }
+            document.querySelectorAll('.survey-step').forEach(s => s.style.display = 'none');
+            document.getElementById('surveyStep' + step).style.display = 'block';
+        }
+
+        function selectSurveyStatus(status, event) {
+            surveyData.status = status;
+            document.querySelectorAll('.status-option').forEach(btn => btn.classList.remove('selected'));
+            if (event && event.target) {
+                event.target.closest('.status-option').classList.add('selected');
+            }
+            setTimeout(() => goToSurveyStep(3), 300);
+        }
+
+        function completeSurvey() {
+            surveyData.region = document.getElementById('surveyRegion').value;
+            if (!surveyData.region) { alert('거주 지역을 선택해주세요.'); return; }
+
+            console.log('[completeSurvey] surveyData:', surveyData);
+
+            // userStatus에 확실하게 저장
+            const userStatusData = {
+                status: surveyData.status,
+                region: surveyData.region,
+                birthYear: surveyData.birthYear,
+                district: surveyData.district || ''
+            };
+            localStorage.setItem('userStatus', JSON.stringify(userStatusData));
+            console.log('[completeSurvey] Saved userStatus:', userStatusData);
+
+            // user에도 저장
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            Object.assign(user, surveyData);
+            localStorage.setItem('user', JSON.stringify(user));
+
+            // authState에도 저장
+            const authState = JSON.parse(localStorage.getItem('authState') || '{}');
+            Object.assign(authState, surveyData);
+            localStorage.setItem('authState', JSON.stringify(authState));
+
+            currentUser = { ...currentUser, ...surveyData };
+
+            closeModal('surveyModal');
+            alert('정보가 업데이트되었습니다!');
+            updateUI();
+            loadTodayTasks();
+            loadRecommendedPolicies();
+        }
+
+        function doSearch() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const query = document.getElementById('headerSearch').value;
+
+            if (!isLoggedIn) {
+                // 평균 지원금 계산 (현실적인 금액 범위: 100만원 ~ 300만원)
+                const baseAmount = 1000000 + Math.floor(Math.random() * 2000000);
+                const formattedAmount = baseAmount.toLocaleString('ko-KR') + '원';
+                document.getElementById('estimatedAmount').textContent = formattedAmount;
+
+                if (query) localStorage.setItem('pendingRedirect', `policies.html?search=${encodeURIComponent(query)}`);
+                openModal('loginPromptModal');
+                return;
+            }
+
+            if (query) window.location.href = `policies.html?search=${encodeURIComponent(query)}`;
+        }
+
+        function logout() {
+            console.log('[index.logout] Before - userStatus:', localStorage.getItem('userStatus'));
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('user');
+            localStorage.removeItem('authState');
+            // userStatus는 유지 (다음 로그인 시 정보 입력 안 해도 됨)
+            console.log('[index.logout] After - userStatus:', localStorage.getItem('userStatus'));
+            window.location.reload();
+        }
+
+        function switchToSignup() { closeModal('loginModal'); openModal('signupModal'); }
+        function switchToLogin() { closeModal('signupModal'); openModal('loginModal'); }
+
+        // 로그인 체크 함수 - 비로그인 시 모달 표시
+        function checkLoginBeforeAction(event, targetUrl) {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+
+            if (!isLoggedIn) {
+                event.preventDefault();
+
+                // 평균 지원금 계산 (현실적인 금액 범위: 100만원 ~ 300만원)
+                const baseAmount = 1000000 + Math.floor(Math.random() * 2000000);
+                const formattedAmount = baseAmount.toLocaleString('ko-KR') + '원';
+                document.getElementById('estimatedAmount').textContent = formattedAmount;
+
+                // 클릭한 타겟 URL 저장 (로그인 후 이동용)
+                localStorage.setItem('pendingRedirect', targetUrl);
+
+                openModal('loginPromptModal');
+                return false;
+            }
+            return true;
+        }
+
+        // 정보 수정 버튼용 로그인 체크
+        function checkLoginAndOpenSurvey(event) {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+
+            if (!isLoggedIn) {
+                event.preventDefault();
+
+                // 평균 지원금 계산 (현실적인 금액 범위: 100만원 ~ 300만원)
+                const baseAmount = 1000000 + Math.floor(Math.random() * 2000000);
+                const formattedAmount = baseAmount.toLocaleString('ko-KR') + '원';
+                document.getElementById('estimatedAmount').textContent = formattedAmount;
+
+                openModal('loginPromptModal');
+                return false;
+            }
+
+            openSurveyModal();
+        }
+
+        window.checkLoginAndOpenSurvey = checkLoginAndOpenSurvey;
+        window.checkLoginBeforeAction = checkLoginBeforeAction;
+        window.openSurveyModal = openSurveyModal;
+        window.goToSurveyStep = goToSurveyStep;
+        window.selectSurveyStatus = selectSurveyStatus;
+        window.completeSurvey = completeSurvey;
+        window.switchToSignup = switchToSignup;
+        window.switchToLogin = switchToLogin;
+        window.logout = logout;
+        window.doSearch = doSearch;
+
+        // ====================================
+        // 회원가입 위저드 관련 함수
+        // ====================================
+
+        // 지역별 구/군 데이터 (즉시 전역 노출)
+        window.districtData = {
+            '서울': ['강남구', '강동구', '강북구', '강서구', '관악구', '광진구', '구로구', '금천구', '노원구', '도봉구', '동대문구', '동작구', '마포구', '서대문구', '서초구', '성동구', '성북구', '송파구', '양천구', '영등포구', '용산구', '은평구', '종로구', '중구', '중랑구'],
+            '부산': ['강서구', '금정구', '남구', '동구', '동래구', '부산진구', '북구', '사상구', '사하구', '서구', '수영구', '연제구', '영도구', '중구', '해운대구', '기장군'],
+            '대구': ['남구', '달서구', '동구', '북구', '서구', '수성구', '중구', '달성군'],
+            '인천': ['계양구', '남동구', '동구', '미추홀구', '부평구', '서구', '연수구', '중구', '강화군', '옹진군'],
+            '광주': ['광산구', '남구', '동구', '북구', '서구'],
+            '대전': ['대덕구', '동구', '서구', '유성구', '중구'],
+            '울산': ['남구', '동구', '북구', '중구', '울주군'],
+            '세종': ['세종시'],
+            '경기': ['수원시', '성남시', '고양시', '용인시', '부천시', '안산시', '안양시', '남양주시', '화성시', '평택시', '의정부시', '시흥시', '파주시', '광명시', '김포시', '군포시', '광주시', '이천시', '양주시', '오산시', '구리시', '안성시', '포천시', '의왕시', '하남시', '여주시', '양평군', '동두천시', '과천시', '가평군', '연천군'],
+            '강원': ['춘천시', '원주시', '강릉시', '동해시', '태백시', '속초시', '삼척시', '홍천군', '횡성군', '영월군', '평창군', '정선군', '철원군', '화천군', '양구군', '인제군', '고성군', '양양군'],
+            '충북': ['청주시', '충주시', '제천시', '보은군', '옥천군', '영동군', '증평군', '진천군', '괴산군', '음성군', '단양군'],
+            '충남': ['천안시', '공주시', '보령시', '아산시', '서산시', '논산시', '계룡시', '당진시', '금산군', '부여군', '서천군', '청양군', '홍성군', '예산군', '태안군'],
+            '전북': ['전주시', '군산시', '익산시', '정읍시', '남원시', '김제시', '완주군', '진안군', '무주군', '장수군', '임실군', '순창군', '고창군', '부안군'],
+            '전남': ['목포시', '여수시', '순천시', '나주시', '광양시', '담양군', '곡성군', '구례군', '고흥군', '보성군', '화순군', '장흥군', '강진군', '해남군', '영암군', '무안군', '함평군', '영광군', '장성군', '완도군', '진도군', '신안군'],
+            '경북': ['포항시', '경주시', '김천시', '안동시', '구미시', '영주시', '영천시', '상주시', '문경시', '경산시', '군위군', '의성군', '청송군', '영양군', '영덕군', '청도군', '고령군', '성주군', '칠곡군', '예천군', '봉화군', '울진군', '울릉군'],
+            '경남': ['창원시', '진주시', '통영시', '사천시', '김해시', '밀양시', '거제시', '양산시', '의령군', '함안군', '창녕군', '고성군', '남해군', '하동군', '산청군', '함양군', '거창군', '합천군'],
+            '제주': ['제주시', '서귀포시']
+        };
+
+        // 구/군 업데이트 (즉시 전역 노출)
+        window.updateDistricts = function() {
+            const region = document.getElementById('signupRegion').value;
+            const districtSelect = document.getElementById('signupDistrict');
+
+            districtSelect.innerHTML = '<option value="">선택하세요</option>';
+
+            if (region && window.districtData[region]) {
+                window.districtData[region].forEach(district => {
+                    const option = document.createElement('option');
+                    option.value = district;
+                    option.textContent = district;
+                    districtSelect.appendChild(option);
+                });
+            }
+        };
+
+        // 프로필 이미지 미리보기
+        function previewProfileImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('profilePreview');
+                    preview.innerHTML = `<img src="${e.target.result}" alt="프로필">`;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // 스텝 이동
+        function goToSignupStep(step) {
+            // 모든 스텝 비활성화
+            document.querySelectorAll('.signup-step').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.progress-step').forEach(s => {
+                s.classList.remove('active');
+                s.classList.remove('completed');
+            });
+
+            // 현재 스텝 활성화
+            document.getElementById(`signupStep${step}`).classList.add('active');
+
+            // 진행 상태 업데이트
+            for (let i = 1; i <= 3; i++) {
+                const progressStep = document.querySelector(`.progress-step[data-step="${i}"]`);
+                if (i < step) {
+                    progressStep.classList.add('completed');
+                } else if (i === step) {
+                    progressStep.classList.add('active');
+                }
+            }
+
+            // 모달 상단으로 스크롤
+            document.querySelector('.signup-wizard-modal').scrollTop = 0;
+        }
+
+        // Step 1 검증 후 다음으로
+        function validateStep1AndNext() {
+            const name = document.getElementById('signupName').value.trim();
+            const nickname = document.getElementById('signupNickname').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const phone = document.getElementById('signupPhone').value.trim();
+            const region = document.getElementById('signupRegion').value;
+            const district = document.getElementById('signupDistrict').value;
+            const birthdate = document.getElementById('signupBirthdate').value;
+            const password = document.getElementById('signupPassword').value;
+            const passwordConfirm = document.getElementById('signupPasswordConfirm').value;
+
+            if (!name) { alert('이름을 입력해주세요.'); return; }
+            if (!nickname) { alert('닉네임을 입력해주세요.'); return; }
+            if (!email) { alert('이메일을 입력해주세요.'); return; }
+            if (!phone) { alert('휴대폰 번호를 입력해주세요.'); return; }
+            if (!region) { alert('거주 지역을 선택해주세요.'); return; }
+            if (!district) { alert('구/군을 선택해주세요.'); return; }
+            if (!birthdate) { alert('생년월일을 입력해주세요.'); return; }
+            if (!password || password.length < 6) { alert('비밀번호는 6자 이상 입력해주세요.'); return; }
+            if (password !== passwordConfirm) { alert('비밀번호가 일치하지 않습니다.'); return; }
+
+            // 중복 이메일/전화번호 체크
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const emailExists = users.some(u => u.email === email);
+            if (emailExists) {
+                alert('이미 가입된 이메일입니다.\n다른 이메일을 사용해주세요.');
+                return;
+            }
+            const phoneExists = users.some(u => u.phone === phone);
+            if (phoneExists) {
+                alert('이미 가입된 전화번호입니다.\n다른 전화번호를 사용해주세요.');
+                return;
+            }
+
+            goToSignupStep(2);
+        }
+
+        // Step 2 검증 후 다음으로
+        function validateStep2AndNext() {
+            const status = document.querySelector('input[name="signupStatus"]:checked');
+            if (!status) { alert('현재 단계를 선택해주세요.'); return; }
+
+            // 완료 화면에 정보 표시
+            const name = document.getElementById('signupName').value.trim();
+            const region = document.getElementById('signupRegion').value;
+            const district = document.getElementById('signupDistrict').value;
+
+            document.getElementById('signupUserName').textContent = name;
+            document.getElementById('summaryStatus').textContent = status.value;
+            document.getElementById('summaryRegion').textContent = `${region} ${district}`;
+
+            goToSignupStep(3);
+        }
+
+        // 상태 변경 시 조건부 필드 표시
+        function onStatusChange(value) {
+            document.getElementById('pregnancyFields').style.display = 'none';
+            document.getElementById('childcareFields').style.display = 'none';
+            document.getElementById('infertilityFields').style.display = 'none';
+
+            if (value === '임신') {
+                document.getElementById('pregnancyFields').style.display = 'block';
+            } else if (value === '육아') {
+                document.getElementById('childcareFields').style.display = 'block';
+            } else if (value === '난임') {
+                document.getElementById('infertilityFields').style.display = 'block';
+            }
+        }
+
+        // 임신 주차 표시 업데이트
+        function updateWeekDisplay(value) {
+            document.getElementById('weekDisplay').textContent = `${value}주`;
+        }
+
+        // 자녀 수 조절
+        function adjustChildCount(delta) {
+            const input = document.getElementById('childCount');
+            let value = parseInt(input.value) + delta;
+            if (value < 1) value = 1;
+            if (value > 10) value = 10;
+            input.value = value;
+        }
+
+        // 병원 상세 정보 토글
+        function toggleHospitalDetails(show) {
+            document.getElementById('hospitalDetails').style.display = show ? 'block' : 'none';
+        }
+
+        // 회원가입 완료
+        function completeSignup() {
+            const name = document.getElementById('signupName').value.trim();
+            const nickname = document.getElementById('signupNickname').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const phone = document.getElementById('signupPhone').value.trim();
+            const region = document.getElementById('signupRegion').value;
+            const district = document.getElementById('signupDistrict').value;
+            const birthdate = document.getElementById('signupBirthdate').value;
+            const password = document.getElementById('signupPassword').value;
+            const gender = document.querySelector('input[name="signupGender"]:checked').value;
+            const status = document.querySelector('input[name="signupStatus"]:checked').value;
+            const marriage = document.querySelector('input[name="signupMarriage"]:checked').value;
+
+            // 추가 정보
+            let additionalInfo = {};
+            if (status === '임신') {
+                additionalInfo.pregnancyWeek = document.getElementById('pregnancyWeek').value;
+            } else if (status === '육아') {
+                additionalInfo.childCount = document.getElementById('childCount').value;
+            } else if (status === '난임') {
+                const hospitalUse = document.querySelector('input[name="hospitalUse"]:checked').value;
+                additionalInfo.hospitalUse = hospitalUse;
+                if (hospitalUse === 'yes') {
+                    additionalInfo.treatmentStage = document.getElementById('treatmentStage').value;
+                    additionalInfo.treatmentCount = document.getElementById('treatmentCount').value;
+                    const testsDone = Array.from(document.querySelectorAll('input[name="testDone"]:checked')).map(cb => cb.value);
+                    additionalInfo.testsDone = testsDone;
+                }
+            }
+
+            // 사용자 데이터 저장 (비밀번호 포함)
+            const userData = {
+                name,
+                nickname,
+                email,
+                phone,
+                region,
+                district,
+                birthdate,
+                password,
+                gender,
+                status,
+                marriage,
+                ...additionalInfo,
+                registeredAt: new Date().toISOString()
+            };
+
+            localStorage.setItem('user', JSON.stringify(userData));
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('userStatus', JSON.stringify({ status, region, district }));
+
+            // 관리자 페이지용 회원 목록에 추가
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            // 중복 이메일 체크 후 추가
+            const existingIndex = users.findIndex(u => u.email === email);
+            if (existingIndex === -1) {
+                users.push(userData);
+            } else {
+                users[existingIndex] = userData; // 기존 사용자 정보 업데이트
+            }
+            localStorage.setItem('users', JSON.stringify(users));
+
+            closeModal('signupModal');
+            alert('회원가입이 완료되었습니다!');
+
+            // 페이지 새로고침
+            window.location.reload();
+        }
+
+        // 회원가입 모달 열릴 때 초기화
+        const originalOpenModal = window.openModal;
+        window.openModal = function(modalId) {
+            originalOpenModal(modalId);
+            if (modalId === 'signupModal') {
+                goToSignupStep(1);
+            }
+        };
+
+        // 함수들을 전역으로 노출
+        window.previewProfileImage = previewProfileImage;
+        window.goToSignupStep = goToSignupStep;
+        window.validateStep1AndNext = validateStep1AndNext;
+        window.validateStep2AndNext = validateStep2AndNext;
+        window.onStatusChange = onStatusChange;
+        window.updateWeekDisplay = updateWeekDisplay;
+        window.adjustChildCount = adjustChildCount;
+        window.toggleHospitalDetails = toggleHospitalDetails;
+        window.completeSignup = completeSignup;
+    </script>
+</body>
+</html>

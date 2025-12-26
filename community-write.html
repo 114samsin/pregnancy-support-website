@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>글쓰기 - 삼신할매</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="home-logged-in.css">
+    <link rel="stylesheet" href="community-styles.css">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+</head>
+<body>
+    <!-- 헤더 -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <h1>삼신할매</h1>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html">홈</a>
+                <a href="my-stage.html">지금 내 단계</a>
+                <a href="guide.html">선택 가이드</a>
+                <a href="cycle-calendar.html">할매의 기록장</a>
+                <a href="community.html" class="active">할매의 사랑방</a>
+            </nav>
+            <div class="auth-buttons">
+                <button class="login-btn" onclick="openModal('loginModal')">로그인</button>
+                <button class="signup-btn" onclick="openModal('signupModal')">회원가입</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="community-main">
+        <div class="community-container">
+            <!-- 페이지 헤더 -->
+            <div class="page-header">
+                <div class="page-header-text">
+                    <h1 class="page-title">글쓰기</h1>
+                    <p class="page-subtitle">나의 이야기를 공유해보세요</p>
+                </div>
+            </div>
+
+            <!-- 글쓰기 폼 -->
+            <form class="write-form" id="writeForm" onsubmit="submitPost(event)">
+                <!-- 카테고리 선택 -->
+                <div class="form-group">
+                    <label class="form-label">카테고리</label>
+                    <div class="category-select-group">
+                        <label class="category-radio">
+                            <input type="radio" name="category" value="난임" required>
+                            <span class="category-radio-label">💊 난임</span>
+                        </label>
+                        <label class="category-radio">
+                            <input type="radio" name="category" value="임신">
+                            <span class="category-radio-label">🤰 임신</span>
+                        </label>
+                        <label class="category-radio">
+                            <input type="radio" name="category" value="출산">
+                            <span class="category-radio-label">👶 출산</span>
+                        </label>
+                        <label class="category-radio">
+                            <input type="radio" name="category" value="일상">
+                            <span class="category-radio-label">☕ 일상</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 제목 -->
+                <div class="form-group">
+                    <label class="form-label" for="postTitle">제목</label>
+                    <input type="text" id="postTitle" class="form-input" placeholder="제목을 입력하세요" required maxlength="100">
+                    <span class="char-count"><span id="titleCount">0</span>/100</span>
+                </div>
+
+                <!-- 내용 -->
+                <div class="form-group">
+                    <label class="form-label" for="postContent">내용</label>
+                    <textarea id="postContent" class="form-textarea" placeholder="내용을 입력하세요" required></textarea>
+                </div>
+
+                <!-- 사진 첨부 -->
+                <div class="form-group">
+                    <label class="form-label">사진 첨부 (최대 5장)</label>
+                    <div class="image-upload-area" id="imageUploadArea" onclick="document.getElementById('imageInput').click()">
+                        <input type="file" id="imageInput" accept="image/*" multiple style="display: none;" onchange="handleImageUpload(event)">
+                        <div class="upload-placeholder" id="uploadPlaceholder">
+                            <span class="upload-icon">📷</span>
+                            <span class="upload-text">클릭하여 사진을 추가하세요</span>
+                            <span class="upload-hint">JPG, PNG, GIF (최대 5MB)</span>
+                        </div>
+                    </div>
+                    <div class="image-preview-list" id="imagePreviewList"></div>
+                </div>
+
+                <!-- 버튼 그룹 -->
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="cancelWrite()">취소</button>
+                    <button type="submit" class="btn-submit">등록하기</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p class="footer-text">&copy; 2025 삼신할매. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 로그인 모달 -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content gov-modal">
+            <span class="modal-close" onclick="closeModal('loginModal')">&times;</span>
+            <h2 class="modal-title">로그인</h2>
+            <form id="loginForm" class="gov-form">
+                <div class="form-group">
+                    <label>이메일</label>
+                    <input type="email" id="loginEmail" placeholder="이메일을 입력하세요" required>
+                </div>
+                <div class="form-group">
+                    <label>비밀번호</label>
+                    <input type="password" id="loginPassword" placeholder="비밀번호를 입력하세요" required>
+                </div>
+                <button type="submit" class="gov-submit-btn">로그인</button>
+                <div class="auth-divider"><span>또는</span></div>
+                <button type="button" class="google-btn" onclick="loginWithGoogle()">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+                    Google로 로그인
+                </button>
+                <p class="auth-footer">아직 계정이 없으신가요? <a href="#" onclick="switchToSignup()">회원가입</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- 스크립트 -->
+    <script src="modal.js"></script>
+    <script src="signup-modal.js"></script>
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script>
+        // 업로드된 이미지 저장 배열
+        let uploadedImages = [];
+        const MAX_IMAGES = 5;
+        const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+
+        // 로그인 확인
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+
+            if (!isLoggedIn) {
+                alert('로그인이 필요합니다.');
+                window.location.href = 'community.html';
+                return;
+            }
+
+            // 로그인 상태 UI 업데이트
+            document.getElementById('headerLoginBtn').style.display = 'none';
+            document.getElementById('headerLogoutBtn').style.display = 'block';
+
+            // 제목 글자수 카운트
+            const titleInput = document.getElementById('postTitle');
+            const titleCount = document.getElementById('titleCount');
+            titleInput.addEventListener('input', function() {
+                titleCount.textContent = this.value.length;
+            });
+
+            // 드래그 앤 드롭 지원
+            setupDragAndDrop();
+        });
+
+        // 드래그 앤 드롭 설정
+        function setupDragAndDrop() {
+            const uploadArea = document.getElementById('imageUploadArea');
+
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('drag-over');
+            });
+
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('drag-over');
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('drag-over');
+                const files = e.dataTransfer.files;
+                processFiles(files);
+            });
+        }
+
+        // 이미지 업로드 핸들러
+        function handleImageUpload(event) {
+            const files = event.target.files;
+            processFiles(files);
+            event.target.value = ''; // 같은 파일 재선택 허용
+        }
+
+        // 파일 처리
+        function processFiles(files) {
+            for (let file of files) {
+                if (uploadedImages.length >= MAX_IMAGES) {
+                    alert(`이미지는 최대 ${MAX_IMAGES}장까지 첨부할 수 있습니다.`);
+                    break;
+                }
+
+                if (!file.type.startsWith('image/')) {
+                    alert('이미지 파일만 업로드할 수 있습니다.');
+                    continue;
+                }
+
+                if (file.size > MAX_FILE_SIZE) {
+                    alert('파일 크기는 5MB 이하만 가능합니다.');
+                    continue;
+                }
+
+                // 파일을 Base64로 변환
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imageData = e.target.result;
+                    uploadedImages.push(imageData);
+                    updateImagePreview();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // 이미지 미리보기 업데이트
+        function updateImagePreview() {
+            const previewList = document.getElementById('imagePreviewList');
+            const placeholder = document.getElementById('uploadPlaceholder');
+
+            if (uploadedImages.length > 0) {
+                placeholder.innerHTML = `
+                    <span class="upload-icon">➕</span>
+                    <span class="upload-text">사진 추가 (${uploadedImages.length}/${MAX_IMAGES})</span>
+                `;
+            } else {
+                placeholder.innerHTML = `
+                    <span class="upload-icon">📷</span>
+                    <span class="upload-text">클릭하여 사진을 추가하세요</span>
+                    <span class="upload-hint">JPG, PNG, GIF (최대 5MB)</span>
+                `;
+            }
+
+            previewList.innerHTML = uploadedImages.map((img, index) => `
+                <div class="image-preview-item">
+                    <img src="${img}" alt="미리보기 ${index + 1}">
+                    <button type="button" class="remove-image-btn" onclick="removeImage(${index})">×</button>
+                </div>
+            `).join('');
+        }
+
+        // 이미지 제거
+        function removeImage(index) {
+            uploadedImages.splice(index, 1);
+            updateImagePreview();
+        }
+
+        // 글 등록
+        function submitPost(event) {
+            event.preventDefault();
+
+            const category = document.querySelector('input[name="category"]:checked');
+            const title = document.getElementById('postTitle').value.trim();
+            const content = document.getElementById('postContent').value.trim();
+
+            if (!category) {
+                alert('카테고리를 선택해주세요.');
+                return;
+            }
+
+            if (!title) {
+                alert('제목을 입력해주세요.');
+                return;
+            }
+
+            if (!content) {
+                alert('내용을 입력해주세요.');
+                return;
+            }
+
+            // 사용자 정보 가져오기
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            const nickname = user.nickname || user.name || '익명';
+
+            // 기존 게시글 가져오기
+            let posts = JSON.parse(localStorage.getItem('communityPosts')) || [];
+
+            // 새 게시글 ID 생성
+            const newId = posts.length > 0 ? Math.max(...posts.map(p => p.id)) + 1 : 1;
+
+            // 새 게시글 객체 (이미지 포함)
+            const newPost = {
+                id: newId,
+                category: category.value,
+                title: title,
+                preview: content.substring(0, 100),
+                content: content,
+                images: uploadedImages,
+                author: nickname,
+                date: new Date().toISOString().split('T')[0],
+                views: 0,
+                likes: 0,
+                comments: 0
+            };
+
+            // 배열 앞에 추가 (최신글이 먼저)
+            posts.unshift(newPost);
+
+            // localStorage에 저장
+            try {
+                localStorage.setItem('communityPosts', JSON.stringify(posts));
+                alert('게시글이 등록되었습니다!');
+                window.location.href = 'community.html';
+            } catch (e) {
+                if (e.name === 'QuotaExceededError') {
+                    alert('이미지 용량이 너무 큽니다. 이미지를 줄이거나 제거해주세요.');
+                } else {
+                    alert('저장 중 오류가 발생했습니다.');
+                }
+            }
+        }
+
+        // 취소
+        function cancelWrite() {
+            if (confirm('작성을 취소하시겠습니까? 작성 중인 내용은 저장되지 않습니다.')) {
+                window.location.href = 'community.html';
+            }
+        }
+
+        // 로그아웃 처리
+        function handleLogout() {
+            if (confirm('로그아웃 하시겠습니까?')) {
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('user');
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+
+    <style>
+        /* 글쓰기 폼 스타일 */
+        .write-form {
+            background: var(--white);
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        /* 카테고리 라디오 버튼 그룹 */
+        .category-select-group {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .category-radio {
+            cursor: pointer;
+        }
+
+        .category-radio input[type="radio"] {
+            display: none;
+        }
+
+        .category-radio-label {
+            display: inline-block;
+            padding: 0.75rem 1.25rem;
+            background: var(--bg-gray);
+            border: 2px solid var(--border-gray);
+            border-radius: 8px;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+
+        .category-radio input[type="radio"]:checked + .category-radio-label {
+            background: var(--accent-pale);
+            border-color: var(--accent);
+            color: var(--accent-dark);
+        }
+
+        .category-radio:hover .category-radio-label {
+            border-color: var(--accent);
+        }
+
+        /* 입력 필드 */
+        .form-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Pretendard', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 107, 129, 0.1);
+        }
+
+        .char-count {
+            display: block;
+            text-align: right;
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* 텍스트 영역 */
+        .form-textarea {
+            width: 100%;
+            min-height: 300px;
+            padding: 1rem;
+            border: 2px solid var(--border-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Pretendard', sans-serif;
+            line-height: 1.6;
+            resize: vertical;
+            transition: all 0.2s;
+        }
+
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 107, 129, 0.1);
+        }
+
+        /* 이미지 업로드 영역 */
+        .image-upload-area {
+            border: 2px dashed var(--border-gray);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--bg-gray);
+        }
+
+        .image-upload-area:hover {
+            border-color: var(--accent);
+            background: var(--accent-pale);
+        }
+
+        .image-upload-area.drag-over {
+            border-color: var(--accent);
+            background: var(--accent-pale);
+            transform: scale(1.02);
+        }
+
+        .upload-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+        }
+
+        .upload-text {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .upload-hint {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+        }
+
+        /* 이미지 미리보기 */
+        .image-preview-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .image-preview-item {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid var(--border-gray);
+        }
+
+        .image-preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .remove-image-btn {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 24px;
+            height: 24px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .remove-image-btn:hover {
+            background: #ef4444;
+            transform: scale(1.1);
+        }
+
+        /* 버튼 그룹 */
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-gray);
+        }
+
+        .btn-cancel {
+            padding: 0.875rem 2rem;
+            background: var(--white);
+            color: var(--text-secondary);
+            border: 2px solid var(--border-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-cancel:hover {
+            background: var(--bg-gray);
+            border-color: var(--text-muted);
+        }
+
+        .btn-submit {
+            padding: 0.875rem 2rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(255, 107, 129, 0.3);
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(135deg, var(--accent-dark) 0%, #D04D61 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(255, 107, 129, 0.4);
+        }
+
+        /* 모바일 반응형 */
+        @media (max-width: 767px) {
+            .write-form {
+                padding: 1.5rem;
+            }
+
+            .category-select-group {
+                flex-direction: column;
+            }
+
+            .category-radio-label {
+                display: block;
+                text-align: center;
+            }
+
+            .form-textarea {
+                min-height: 200px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn-cancel,
+            .btn-submit {
+                width: 100%;
+            }
+        }
+    </style>
+</body>
+</html>

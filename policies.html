@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>지원금 찾기 - 삼신할매</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="home-logged-in.css">
+    <link rel="stylesheet" href="my-stage.css">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- 방문자 추적 스크립트 -->
+    <script src="visitor-tracking.js"></script>
+</head>
+<body class="gov-portal">
+    <!-- 상단 유틸리티 바 -->
+    <div class="utility-bar">
+        <div class="utility-container">
+            <div class="utility-left">
+                <span class="utility-text">임신·출산 지원 통합 안내 서비스</span>
+            </div>
+            <div class="utility-right" id="utilityRight">
+                <!-- 로그인 상태에 따라 JS로 동적 생성 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 메인 헤더 -->
+    <header class="gov-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <div class="logo-text">
+                        <h1>삼신할매</h1>
+                        <span class="logo-sub">임신출산 지원 포털</span>
+                    </div>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-item">홈</a>
+                <a href="my-stage.html" class="nav-item">지금 내 단계</a>
+                <a href="cycle-calendar.html" class="nav-item">할매의 기록장</a>
+                <a href="guide.html" class="nav-item">선택 가이드</a>
+                <a href="community.html" class="nav-item">할매의 사랑방</a>
+            </nav>
+            <div class="header-search">
+                <input type="text" placeholder="지원금 검색" id="headerSearch" onkeyup="handleSearch(event)">
+                <button class="search-btn" onclick="doSearch()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                    </svg>
+                </button>
+            </div>
+            <!-- 모바일 로그인 버튼 -->
+            <div class="mobile-auth-btn" id="mobileAuthBtn">
+                <button onclick="openModal('loginModal')">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="gov-main">
+        <div class="gov-container">
+            <!-- 상단 배너 -->
+            <section class="stage-banner">
+                <div class="banner-left">
+                    <p class="greeting-time">지원 지원금</p>
+                    <h1 class="greeting-name">나에게 맞는 지원금 찾기</h1>
+                </div>
+                <div class="banner-right">
+                    <button class="ai-recommend-btn" onclick="openAIRecommend()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                        할매의 쌈짓돈
+                    </button>
+                </div>
+            </section>
+
+            <!-- 필터 섹션 -->
+            <section class="filter-section">
+                <select id="stageFilter" class="filter-select-simple" onchange="loadPolicies()">
+                    <option value="all">전체 카테고리</option>
+                    <option value="난임">난임 지원</option>
+                    <option value="임신">임신 지원</option>
+                    <option value="출산">출산 지원</option>
+                    <option value="육아">육아 지원</option>
+                    <option value="기타">기타</option>
+                </select>
+                <select id="regionFilter" class="filter-select-simple" onchange="loadPolicies()">
+                    <option value="all">전체 지역</option>
+                    <option value="전국">전국</option>
+                    <option value="서울">서울</option>
+                    <option value="경기">경기</option>
+                    <option value="인천">인천</option>
+                    <option value="부산">부산</option>
+                    <option value="대구">대구</option>
+                    <option value="대전">대전</option>
+                    <option value="광주">광주</option>
+                    <option value="울산">울산</option>
+                    <option value="세종">세종</option>
+                    <option value="충청">충청</option>
+                    <option value="전라">전라</option>
+                    <option value="경상">경상</option>
+                    <option value="강원">강원</option>
+                    <option value="제주">제주</option>
+                </select>
+                <select id="sortFilter" class="filter-select-simple" onchange="loadPolicies()">
+                    <option value="latest">최신순</option>
+                    <option value="deadline">마감 임박순</option>
+                    <option value="popular">인기순</option>
+                </select>
+                <button class="reset-btn-simple" onclick="resetFilters()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+                        <path d="M21 3v5h-5"/>
+                        <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+                        <path d="M3 21v-5h5"/>
+                    </svg>
+                    초기화
+                </button>
+            </section>
+
+            <!-- 지원금 리스트 -->
+            <section class="policies-section">
+                <div class="policies-header">
+                    <span class="policies-count" id="policiesCount">총 0개의 지원금</span>
+                </div>
+
+                <div id="policiesList" class="policies-list">
+                    <!-- JavaScript로 동적 생성 -->
+                </div>
+
+                <!-- 결과 없음 -->
+                <div id="noPolicies" class="no-policies" style="display: none;">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                        <rect x="9" y="3" width="6" height="4" rx="1"/>
+                    </svg>
+                    <p>검색 결과가 없습니다</p>
+                    <button class="reset-btn-simple" onclick="resetFilters()">필터 초기화</button>
+                </div>
+
+                <!-- 페이지네이션 -->
+                <div id="pagination" class="pagination" style="display: none;"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="gov-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-info">
+                    <h3>삼신할매</h3>
+                    <p>임신 준비부터 출산까지, 당신의 든든한 가이드</p>
+                    <p class="footer-contact">문의: 114samsin@gmail.com | 운영시간: 평일 09:00~18:00</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-link-group">
+                        <h4>서비스</h4>
+                        <a href="policies.html">지원금 찾기</a>
+                        <a href="hospitals.html">병원 찾기</a>
+                        <a href="guide.html">선택 가이드</a>
+                    </div>
+                    <div class="footer-link-group">
+                        <h4>할매의 사랑방</h4>
+                        <a href="community.html">게시판</a>
+                        <a href="news.html">소식</a>
+                    </div>
+                    <div class="footer-link-group">
+                        <h4>관련 사이트</h4>
+                        <a href="https://gov.kr" target="_blank">정부24</a>
+                        <a href="https://www.bokjiro.go.kr" target="_blank">복지로</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 삼신할매. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">이용약관</a>
+                    <a href="#">개인정보처리방침</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 모바일 하단 네비게이션 -->
+    <nav class="mobile-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            </svg>
+            <span>홈</span>
+        </a>
+        <a href="my-stage.html" class="mobile-nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                <rect x="9" y="3" width="6" height="4" rx="1"/>
+                <path d="m9 14 2 2 4-4"/>
+            </svg>
+            <span>내 단계</span>
+        </a>
+        <a href="cycle-calendar.html" class="mobile-nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span>기록장</span>
+        </a>
+        <a href="guide.html" class="mobile-nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span>가이드</span>
+        </a>
+        <a href="community.html" class="mobile-nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span>사랑방</span>
+        </a>
+    </nav>
+
+    <!-- 로그인 모달 -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content gov-modal">
+            <span class="modal-close" onclick="closeModal('loginModal')">&times;</span>
+            <h2 class="modal-title">로그인</h2>
+            <form id="loginForm" class="gov-form">
+                <div class="form-group">
+                    <label>이메일</label>
+                    <input type="email" id="loginEmail" placeholder="이메일을 입력하세요" required>
+                </div>
+                <div class="form-group">
+                    <label>비밀번호</label>
+                    <input type="password" id="loginPassword" placeholder="비밀번호를 입력하세요" required>
+                </div>
+                <button type="submit" class="gov-submit-btn">로그인</button>
+                <div class="auth-divider"><span>또는</span></div>
+                <button type="button" class="google-btn" onclick="loginWithGoogle()">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+                    Google로 로그인
+                </button>
+                <p class="auth-footer">아직 계정이 없으신가요? <a href="#" onclick="switchToSignup()">회원가입</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- 할매의 쌈짓돈 모달 -->
+    <div id="aiRecommendModal" class="modal">
+        <div class="modal-content ai-modal">
+            <span class="modal-close" onclick="closeModal('aiRecommendModal')">&times;</span>
+            <div class="ai-modal-header">
+                <div class="ai-icon-wrapper">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/>
+                    </svg>
+                </div>
+                <h2 class="modal-title">할매의 쌈짓돈</h2>
+                <p class="modal-subtitle">몇 가지 질문에 답해주시면 맞춤 지원금을 추천해드립니다</p>
+            </div>
+            <form id="aiRecommendForm" class="ai-form">
+                <div class="form-step active" data-step="1">
+                    <h3 class="step-title">현재 단계를 선택해주세요</h3>
+                    <div class="option-grid">
+                        <label class="option-card">
+                            <input type="radio" name="stage" value="난임" required>
+                            <div class="option-content">
+                                <div class="option-icon">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                                    </svg>
+                                </div>
+                                <div class="option-text">난임 치료 중</div>
+                            </div>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="stage" value="임신준비">
+                            <div class="option-content">
+                                <div class="option-icon">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                </div>
+                                <div class="option-text">임신 준비 중</div>
+                            </div>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="stage" value="임신">
+                            <div class="option-content">
+                                <div class="option-icon">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="8" r="4"/>
+                                        <path d="M12 14c-4 0-8 2-8 6v2h16v-2c0-4-4-6-8-6z"/>
+                                    </svg>
+                                </div>
+                                <div class="option-text">임신 중</div>
+                            </div>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="stage" value="출산">
+                            <div class="option-content">
+                                <div class="option-icon">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                    </svg>
+                                </div>
+                                <div class="option-text">출산 후</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-step" data-step="2">
+                    <h3 class="step-title">거주 지역을 선택해주세요</h3>
+                    <div class="form-group">
+                        <select id="aiRegion" class="ai-select" required>
+                            <option value="">지역을 선택하세요</option>
+                            <option value="서울">서울특별시</option>
+                            <option value="경기">경기도</option>
+                            <option value="인천">인천광역시</option>
+                            <option value="부산">부산광역시</option>
+                            <option value="대구">대구광역시</option>
+                            <option value="대전">대전광역시</option>
+                            <option value="광주">광주광역시</option>
+                            <option value="울산">울산광역시</option>
+                            <option value="세종">세종특별자치시</option>
+                            <option value="강원">강원도</option>
+                            <option value="충북">충청북도</option>
+                            <option value="충남">충청남도</option>
+                            <option value="전북">전라북도</option>
+                            <option value="전남">전라남도</option>
+                            <option value="경북">경상북도</option>
+                            <option value="경남">경상남도</option>
+                            <option value="제주">제주특별자치도</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-step" data-step="3">
+                    <h3 class="step-title">관심 있는 지원금 분야를 선택해주세요 (복수 선택 가능)</h3>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="category" value="건강힐링">
+                            <div class="checkbox-content">
+                                <div class="checkbox-icon">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                                    </svg>
+                                </div>
+                                <div class="checkbox-text">건강·힐링</div>
+                            </div>
+                        </label>
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="category" value="양육">
+                            <div class="checkbox-content">
+                                <div class="checkbox-icon">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                    </svg>
+                                </div>
+                                <div class="checkbox-text">양육 지원</div>
+                            </div>
+                        </label>
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="category" value="출산">
+                            <div class="checkbox-content">
+                                <div class="checkbox-icon">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                        <path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>
+                                    </svg>
+                                </div>
+                                <div class="checkbox-text">출산 지원</div>
+                            </div>
+                        </label>
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="category" value="임신">
+                            <div class="checkbox-content">
+                                <div class="checkbox-icon">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                </div>
+                                <div class="checkbox-text">임신 지원</div>
+                            </div>
+                        </label>
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="category" value="경제">
+                            <div class="checkbox-content">
+                                <div class="checkbox-icon">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="1" x2="12" y2="23"/>
+                                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                    </svg>
+                                </div>
+                                <div class="checkbox-text">경제 지원</div>
+                            </div>
+                        </label>
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="category" value="교육">
+                            <div class="checkbox-content">
+                                <div class="checkbox-icon">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                                    </svg>
+                                </div>
+                                <div class="checkbox-text">교육·정보</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-step" data-step="4">
+                    <h3 class="step-title">나이를 선택해주세요</h3>
+                    <div class="form-group">
+                        <select id="aiAge" class="ai-select" required>
+                            <option value="">나이를 선택하세요</option>
+                            <option value="20대">20-29세</option>
+                            <option value="30대">30-39세</option>
+                            <option value="40대">40-49세</option>
+                            <option value="50대">50세 이상</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="ai-loading" id="aiLoading" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <p>AI가 맞춤 지원금을 분석하고 있습니다...</p>
+                </div>
+
+                <div class="ai-result" id="aiResult" style="display: none;">
+                    <h3 class="result-title">추천 지원금</h3>
+                    <div id="recommendedPolicies" class="recommended-list"></div>
+                    <button type="button" class="view-all-btn" onclick="viewAllRecommended()">전체 추천 지원금 보기</button>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="prev-btn" onclick="prevStep()" style="display: none;">이전</button>
+                    <button type="button" class="next-btn" onclick="nextStep()">다음</button>
+                    <button type="submit" class="submit-btn" style="display: none;">추천받기</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 스크립트 -->
+    <script src="data.js"></script>
+    <script src="modal.js"></script>
+    <script src="signup-modal.js"></script>
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="auth.js"></script>
+
+    <script>
+        let allPolicies = [];
+        let currentPage = 1;
+        const itemsPerPage = 12;
+        let filteredPolicies = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            updateUtilityBar(isLoggedIn);
+
+            // supportPrograms가 로드될 때까지 기다림
+            if (typeof supportPrograms !== 'undefined') {
+                allPolicies = supportPrograms;
+            } else {
+                allPolicies = [];
+            }
+
+            console.log('Loaded policies:', allPolicies.length);
+            loadPolicies();
+        });
+
+        function updateUtilityBar(isLoggedIn) {
+            const utilityRight = document.getElementById('utilityRight');
+            if (!utilityRight) return;
+
+            if (isLoggedIn) {
+                utilityRight.innerHTML = `
+                    <a href="favorites.html" class="utility-link">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                        관심 지원금
+                    </a>
+                    <span class="utility-divider">|</span>
+                    <a href="mypage.html" class="utility-link">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        내 정보
+                    </a>
+                    <span class="utility-divider">|</span>
+                    <button class="utility-link" onclick="logout()">로그아웃</button>
+                `;
+            } else {
+                utilityRight.innerHTML = `
+                    <button class="utility-link" onclick="openModal('loginModal')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                        로그인
+                    </button>
+                    <span class="utility-divider">|</span>
+                    <button class="utility-link" onclick="openModal('signupModal')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                        회원가입
+                    </button>
+                `;
+            }
+        }
+
+        function loadPolicies() {
+            const searchQuery = document.getElementById('headerSearch').value.toLowerCase();
+            const stageFilter = document.getElementById('stageFilter').value;
+            const regionFilter = document.getElementById('regionFilter').value;
+            const sortFilter = document.getElementById('sortFilter').value;
+
+            let filtered = allPolicies.filter(policy => {
+                const displayName = policy.name || policy.title || '';
+                const matchesSearch = !searchQuery ||
+                    (displayName && displayName.toLowerCase().includes(searchQuery)) ||
+                    (policy.description && policy.description.toLowerCase().includes(searchQuery));
+                const matchesStage = stageFilter === 'all' ||
+                    (policy.category && policy.category === stageFilter);
+
+                // 지역 필터링 - region과 organization 모두 체크
+                const policyRegion = (policy.region || policy.organization || '전국').toLowerCase();
+                const matchesRegion = regionFilter === 'all' ||
+                    policyRegion.includes(regionFilter.toLowerCase());
+
+                return matchesSearch && matchesStage && matchesRegion;
+            });
+
+            if (sortFilter === 'latest') {
+                filtered.sort((a, b) => (b.name || '').localeCompare(a.name || ''));
+            } else if (sortFilter === 'popular') {
+                filtered.sort((a, b) => (b.name || '').localeCompare(a.name || ''));
+            }
+
+            filteredPolicies = filtered;
+            currentPage = 1;
+            renderPolicies();
+        }
+
+        function renderPolicies() {
+            const container = document.getElementById('policiesList');
+            const noPolicies = document.getElementById('noPolicies');
+            const paginationEl = document.getElementById('pagination');
+
+            document.getElementById('policiesCount').textContent = `총 ${filteredPolicies.length}개의 지원금`;
+
+            if (filteredPolicies.length === 0) {
+                container.style.display = 'none';
+                noPolicies.style.display = 'flex';
+                paginationEl.style.display = 'none';
+                return;
+            }
+
+            container.style.display = 'grid';
+            noPolicies.style.display = 'none';
+
+            // 페이지네이션 계산
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const paginatedPolicies = filteredPolicies.slice(startIndex, endIndex);
+
+            container.innerHTML = paginatedPolicies.map((policy, index) => {
+                const actualIndex = startIndex + index;
+                const region = policy.region || '전국';
+                const description = policy.description || '정보 없음';
+                const target = policy.target || policy.eligibility || '';
+                const displayName = policy.name || policy.title || '지원금명 없음';
+                const policyNameEscaped = displayName.replace(/'/g, "\\'");
+                const isFavorite = isFavoritedPolicy(displayName);
+
+                return `
+                    <div class="policy-item" onclick="viewPolicy('${policyNameEscaped}')">
+                        <div class="policy-header">
+                            <span class="policy-region">${region}</span>
+                            <span class="policy-category">${policy.category || '지원금'}</span>
+                            <button class="favorite-btn ${isFavorite ? 'active' : ''}"
+                                    onclick="event.stopPropagation(); toggleFavorite('${policyNameEscaped}')"
+                                    data-policy-name="${displayName}">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="${isFavorite ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <h3 class="policy-title">${displayName}</h3>
+                        <p class="policy-desc">${description.substring(0, 100)}${description.length > 100 ? '...' : ''}</p>
+                        <div class="policy-footer">
+                            <span class="policy-target">${target.substring(0, 30)}${target.length > 30 ? '...' : ''}</span>
+                            <button class="policy-detail-btn" onclick="event.stopPropagation(); viewPolicy('${policyNameEscaped}')">자세히 보기 →</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            renderPagination();
+        }
+
+        function handleSearch(event) {
+            if (event.key === 'Enter') {
+                doSearch();
+            }
+        }
+
+        function doSearch() {
+            loadPolicies();
+        }
+
+        function resetFilters() {
+            document.getElementById('headerSearch').value = '';
+            document.getElementById('stageFilter').value = 'all';
+            document.getElementById('regionFilter').value = 'all';
+            document.getElementById('sortFilter').value = 'latest';
+            loadPolicies();
+        }
+
+        function renderPagination() {
+            const paginationEl = document.getElementById('pagination');
+            const totalPages = Math.ceil(filteredPolicies.length / itemsPerPage);
+
+            if (totalPages <= 1) {
+                paginationEl.style.display = 'none';
+                return;
+            }
+
+            paginationEl.style.display = 'flex';
+
+            let paginationHTML = '';
+
+            // 이전 버튼
+            paginationHTML += `
+                <button class="page-btn ${currentPage === 1 ? 'disabled' : ''}"
+                        onclick="changePage(${currentPage - 1})"
+                        ${currentPage === 1 ? 'disabled' : ''}>
+                    ‹
+                </button>
+            `;
+
+            // 페이지 번호
+            const maxVisiblePages = 5;
+            let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+
+            if (endPage - startPage + 1 < maxVisiblePages) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+            }
+
+            if (startPage > 1) {
+                paginationHTML += `<button class="page-btn" onclick="changePage(1)">1</button>`;
+                if (startPage > 2) {
+                    paginationHTML += `<span class="page-ellipsis">...</span>`;
+                }
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                paginationHTML += `
+                    <button class="page-btn ${i === currentPage ? 'active' : ''}"
+                            onclick="changePage(${i})">
+                        ${i}
+                    </button>
+                `;
+            }
+
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) {
+                    paginationHTML += `<span class="page-ellipsis">...</span>`;
+                }
+                paginationHTML += `<button class="page-btn" onclick="changePage(${totalPages})">${totalPages}</button>`;
+            }
+
+            // 다음 버튼
+            paginationHTML += `
+                <button class="page-btn ${currentPage === totalPages ? 'disabled' : ''}"
+                        onclick="changePage(${currentPage + 1})"
+                        ${currentPage === totalPages ? 'disabled' : ''}>
+                    ›
+                </button>
+            `;
+
+            paginationEl.innerHTML = paginationHTML;
+        }
+
+        function changePage(page) {
+            const totalPages = Math.ceil(filteredPolicies.length / itemsPerPage);
+            if (page < 1 || page > totalPages) return;
+
+            currentPage = page;
+            renderPolicies();
+
+            // 페이지 변경 시 스크롤 위치 조정
+            window.scrollTo({
+                top: document.querySelector('.policies-section').offsetTop - 100,
+                behavior: 'smooth'
+            });
+        }
+
+        function viewPolicy(policyName) {
+            window.location.href = `policy-detail.html?id=${encodeURIComponent(policyName)}`;
+        }
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('user');
+            localStorage.removeItem('authState');
+            window.location.reload();
+        }
+
+        // 찜 기능
+        function isFavoritedPolicy(policyName) {
+            const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+            return favorites.includes(policyName);
+        }
+
+        function toggleFavorite(policyName) {
+            let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+            const index = favorites.indexOf(policyName);
+
+            if (index > -1) {
+                // 이미 찜한 지원금이면 제거
+                favorites.splice(index, 1);
+                showToast('찜 목록에서 제거되었습니다');
+            } else {
+                // 찜하지 않은 지원금이면 추가
+                favorites.push(policyName);
+                showToast('찜 목록에 추가되었습니다');
+            }
+
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            renderPolicies(); // 하트 아이콘 상태 업데이트를 위해 재렌더링
+        }
+
+        function showToast(message) {
+            const existingToast = document.querySelector('.toast-message');
+            if (existingToast) existingToast.remove();
+
+            const toast = document.createElement('div');
+            toast.className = 'toast-message';
+            toast.textContent = message;
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 100px;
+                left: 50%;
+                transform: translateX(-50%) translateY(20px);
+                background: rgba(17, 24, 39, 0.9);
+                color: white;
+                padding: 0.875rem 1.5rem;
+                border-radius: 12px;
+                font-size: 0.9375rem;
+                font-weight: 500;
+                z-index: 9999;
+                opacity: 0;
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            `;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '1';
+                toast.style.transform = 'translateX(-50%) translateY(0)';
+            }, 10);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-50%) translateY(20px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 2000);
+        }
+
+        function switchToSignup() { closeModal('loginModal'); openModal('signupModal'); }
+        function switchToLogin() { closeModal('signupModal'); openModal('loginModal'); }
+        function loginWithGoogle() { console.log('Google login'); }
+
+        // AI 추천 기능
+        let currentStep = 1;
+        let aiFormData = {};
+        let recommendedPoliciesList = [];
+
+        function openAIRecommend() {
+            openModal('aiRecommendModal');
+            resetAIForm();
+        }
+
+        function resetAIForm() {
+            currentStep = 1;
+            aiFormData = {};
+            recommendedPoliciesList = [];
+            document.querySelectorAll('.form-step').forEach(step => step.classList.remove('active'));
+            document.querySelector('[data-step="1"]').classList.add('active');
+            document.getElementById('aiRecommendForm').reset();
+            document.getElementById('aiLoading').style.display = 'none';
+            document.getElementById('aiResult').style.display = 'none';
+            updateStepButtons();
+        }
+
+        function nextStep() {
+            const currentStepEl = document.querySelector(`[data-step="${currentStep}"]`);
+
+            if (currentStep === 1) {
+                const selectedStage = document.querySelector('input[name="stage"]:checked');
+                if (!selectedStage) {
+                    alert('현재 단계를 선택해주세요');
+                    return;
+                }
+                aiFormData.stage = selectedStage.value;
+            } else if (currentStep === 2) {
+                const region = document.getElementById('aiRegion').value;
+                if (!region) {
+                    alert('거주 지역을 선택해주세요');
+                    return;
+                }
+                aiFormData.region = region;
+            } else if (currentStep === 3) {
+                const selectedCategories = Array.from(document.querySelectorAll('input[name="category"]:checked'))
+                    .map(cb => cb.value);
+                if (selectedCategories.length === 0) {
+                    alert('최소 1개 이상의 지원금 분야를 선택해주세요');
+                    return;
+                }
+                aiFormData.categories = selectedCategories;
+            }
+
+            currentStepEl.classList.remove('active');
+            currentStep++;
+            document.querySelector(`[data-step="${currentStep}"]`).classList.add('active');
+            updateStepButtons();
+        }
+
+        function prevStep() {
+            document.querySelector(`[data-step="${currentStep}"]`).classList.remove('active');
+            currentStep--;
+            document.querySelector(`[data-step="${currentStep}"]`).classList.add('active');
+            updateStepButtons();
+        }
+
+        function updateStepButtons() {
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            const submitBtn = document.querySelector('.submit-btn');
+
+            prevBtn.style.display = currentStep > 1 ? 'inline-block' : 'none';
+            nextBtn.style.display = currentStep < 4 ? 'inline-block' : 'none';
+            submitBtn.style.display = currentStep === 4 ? 'inline-block' : 'none';
+        }
+
+        document.getElementById('aiRecommendForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const age = document.getElementById('aiAge').value;
+            if (!age) {
+                alert('나이를 선택해주세요');
+                return;
+            }
+            aiFormData.age = age;
+
+            // 모든 form-step 숨기기
+            document.querySelectorAll('.form-step').forEach(step => step.classList.remove('active'));
+            document.querySelector('.form-actions').style.display = 'none';
+
+            // 로딩 표시
+            document.getElementById('aiLoading').style.display = 'block';
+
+            // AI 추천 시뮬레이션 (2초 후 결과 표시)
+            setTimeout(() => {
+                generateRecommendations();
+                document.getElementById('aiLoading').style.display = 'none';
+                document.getElementById('aiResult').style.display = 'block';
+            }, 2000);
+        });
+
+        function generateRecommendations() {
+            // 단계와 카테고리 매핑
+            const stageToCategory = {
+                '난임': '난임',
+                '임신준비': '난임',
+                '임신': '임신',
+                '출산': '출산',
+                '육아': '육아'
+            };
+
+            const userCategory = stageToCategory[aiFormData.stage] || aiFormData.stage;
+
+            // 사용자 입력 기반으로 지원금 필터링
+            let filtered = allPolicies.filter(policy => {
+                let score = 0;
+                const title = (policy.title || policy.name || '').toLowerCase();
+                const description = (policy.description || '').toLowerCase();
+                const eligibility = (policy.eligibility || '').toLowerCase();
+                const combined = title + ' ' + description + ' ' + eligibility;
+
+                // ★ 1. 카테고리 정확 매칭 (가장 중요 - 10점)
+                if (policy.category === userCategory) {
+                    score += 10;
+                }
+
+                // ★ 2. 단계별 키워드 매칭 (5점)
+                if (aiFormData.stage === '난임' || aiFormData.stage === '임신준비') {
+                    if (combined.includes('난임') || combined.includes('불임') ||
+                        combined.includes('시험관') || combined.includes('체외수정')) {
+                        score += 5;
+                    }
+                }
+                if (aiFormData.stage === '임신') {
+                    if (combined.includes('임신') || combined.includes('임산부') ||
+                        combined.includes('산모') || combined.includes('산전') ||
+                        combined.includes('태아')) {
+                        score += 5;
+                    }
+                }
+                if (aiFormData.stage === '출산') {
+                    if (combined.includes('출산') || combined.includes('신생아') ||
+                        combined.includes('산후') || combined.includes('분만')) {
+                        score += 5;
+                    }
+                }
+                if (aiFormData.stage === '육아') {
+                    if (combined.includes('육아') || combined.includes('영유아') ||
+                        combined.includes('보육') || combined.includes('어린이집') ||
+                        combined.includes('아이돌봄')) {
+                        score += 5;
+                    }
+                }
+
+                // 3. 지역 매칭 (3점)
+                if (policy.region === aiFormData.region) {
+                    score += 3;
+                } else if (policy.region === '전국') {
+                    score += 1;
+                }
+
+                // 4. 나이 기반 매칭 (2점)
+                if (aiFormData.age === '40대' || aiFormData.age === '50대') {
+                    if (title.includes('35세') || title.includes('고령')) {
+                        score += 2;
+                    }
+                }
+
+                // 5. 관심 카테고리 매칭 (1점씩)
+                if (aiFormData.categories && aiFormData.categories.length > 0) {
+                    aiFormData.categories.forEach(cat => {
+                        if (combined.includes(cat)) {
+                            score += 1;
+                        }
+                    });
+                }
+
+                policy.aiScore = score;
+                // 카테고리 일치하거나 키워드 매칭된 경우만
+                return score >= 5;
+            });
+
+            // 점수 순으로 정렬, 동점이면 카테고리 일치 우선
+            filtered.sort((a, b) => {
+                if (b.aiScore !== a.aiScore) {
+                    return b.aiScore - a.aiScore;
+                }
+                // 동점이면 카테고리 정확 일치 우선
+                const aMatch = a.category === userCategory ? 1 : 0;
+                const bMatch = b.category === userCategory ? 1 : 0;
+                return bMatch - aMatch;
+            });
+
+            // 상위 6개만 표시
+            recommendedPoliciesList = filtered.slice(0, 6);
+
+            renderRecommendations();
+        }
+
+        function renderRecommendations() {
+            const container = document.getElementById('recommendedPolicies');
+
+            if (recommendedPoliciesList.length === 0) {
+                container.innerHTML = '<p class="no-result">추천할 지원금이 없습니다. 다른 조건으로 다시 시도해주세요.</p>';
+                return;
+            }
+
+            container.innerHTML = recommendedPoliciesList.map((policy, index) => {
+                const policyName = (policy.title || policy.name || policy.서비스명 || policy.지원금명 || '').replace(/'/g, '&apos;');
+                return `
+                    <div class="recommended-item" onclick="viewPolicyFromAI('${policyName}')">
+                        <div class="recommended-badge">AI 추천 ${index + 1}위</div>
+                        <div class="recommended-header">
+                            <span class="recommended-region">${policy.region || policy.지역 || '전국'}</span>
+                            <span class="recommended-category">${policy.category || policy.subcategory || policy.카테고리 || '지원금'}</span>
+                        </div>
+                        <h4 class="recommended-title">${policy.title || policy.name || policy.서비스명 || policy.지원금명 || '지원 지원금'}</h4>
+                        <p class="recommended-desc">${(policy.description || policy.설명 || '').substring(0, 80)}${(policy.description || policy.설명 || '').length > 80 ? '...' : ''}</p>
+                        <div class="recommended-match">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            <span>매칭률 ${Math.min(95, 60 + policy.aiScore * 7)}%</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function viewPolicyFromAI(policyId) {
+            closeModal('aiRecommendModal');
+            setTimeout(() => {
+                viewPolicy(policyId);
+            }, 300);
+        }
+
+        function viewAllRecommended() {
+            // 추천된 지원금들의 인덱스 저장
+            const recommendedIndices = recommendedPoliciesList.map(policy =>
+                allPolicies.findIndex(p => p === policy)
+            );
+
+            closeModal('aiRecommendModal');
+
+            // 페이지에 추천 지원금만 표시
+            filteredPolicies = recommendedPoliciesList;
+            currentPage = 1;
+            renderPolicies();
+
+            // 지원금 섹션으로 스크롤
+            setTimeout(() => {
+                window.scrollTo({
+                    top: document.querySelector('.policies-section').offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            }, 300);
+        }
+
+        window.loadPolicies = loadPolicies;
+        window.handleSearch = handleSearch;
+        window.doSearch = doSearch;
+        window.resetFilters = resetFilters;
+        window.changePage = changePage;
+        window.viewPolicy = viewPolicy;
+        window.logout = logout;
+        window.switchToSignup = switchToSignup;
+        window.switchToLogin = switchToLogin;
+        window.loginWithGoogle = loginWithGoogle;
+        window.openAIRecommend = openAIRecommend;
+        window.nextStep = nextStep;
+        window.prevStep = prevStep;
+        window.viewPolicyFromAI = viewPolicyFromAI;
+        window.viewAllRecommended = viewAllRecommended;
+    </script>
+
+    <style>
+        .filter-section {
+            display: flex;
+            gap: 0.5rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .filter-select-simple {
+            padding: 0.625rem 1rem;
+            border: 1px solid #E5E7EB;
+            border-radius: 6px;
+            background: white;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-select-simple:hover {
+            border-color: #3B82F6;
+        }
+
+        .reset-btn-simple {
+            padding: 0.625rem 1rem;
+            background: white;
+            border: 1px solid #E5E7EB;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .reset-btn-simple:hover {
+            background: #F9FAFB;
+            border-color: #3B82F6;
+        }
+
+        .policies-section {
+            margin-top: 2rem;
+        }
+
+        .policies-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .policies-count {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: #1F2937;
+        }
+
+        .policies-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .policy-item {
+            background: white;
+            border: 1px solid #E5E7EB;
+            border-radius: 6px;
+            padding: 0.875rem 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .policy-item:hover {
+            border-color: #3B82F6;
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+        }
+
+        .policy-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            gap: 0.5rem;
+        }
+
+        .policy-region {
+            padding: 0.25rem 0.625rem;
+            background: #EFF6FF;
+            color: #3B82F6;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .policy-category {
+            font-size: 0.75rem;
+            color: #9CA3AF;
+            flex: 1;
+        }
+
+        .favorite-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-left: auto;
+        }
+
+        .favorite-btn svg {
+            transition: all 0.3s ease;
+            color: #FF6B9D;
+            filter: drop-shadow(0 2px 4px rgba(255, 107, 157, 0.3));
+        }
+
+        .favorite-btn:hover {
+            background: rgba(255, 107, 157, 0.1);
+            transform: scale(1.15);
+        }
+
+        .favorite-btn:hover svg {
+            filter: drop-shadow(0 4px 8px rgba(255, 107, 157, 0.5));
+        }
+
+        .favorite-btn.active {
+            animation: heartbeat 0.6s ease-in-out;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.15); }
+        }
+
+        .policy-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1F2937;
+            margin: 0 0 0.5rem 0;
+            line-height: 1.3;
+        }
+
+        .policy-desc {
+            font-size: 0.8125rem;
+            color: #6B7280;
+            line-height: 1.4;
+            margin: 0 0 0.75rem 0;
+        }
+
+        .policy-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding-top: 0.75rem;
+            margin-top: auto;
+            border-top: 1px solid #F3F4F6;
+            width: 100%;
+        }
+
+        .policy-target {
+            font-size: 0.8125rem;
+            color: #6B7280;
+            flex: 1;
+            text-align: left;
+        }
+
+        .policy-detail-btn {
+            padding: 0.375rem 0.875rem;
+            background: linear-gradient(135deg, #3B82F6, #2563EB);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .policy-detail-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+        }
+
+        .no-policies {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            text-align: center;
+            grid-column: 1 / -1;
+        }
+
+        .no-policies svg {
+            color: #D1D5DB;
+            margin-bottom: 1rem;
+        }
+
+        .no-policies p {
+            font-size: 1rem;
+            color: #6B7280;
+            margin: 0 0 1.5rem 0;
+        }
+
+        @media (max-width: 1024px) {
+            .policies-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 2.5rem;
+            padding: 1.5rem 0;
+        }
+
+        .page-btn {
+            min-width: 36px;
+            height: 36px;
+            padding: 0 0.75rem;
+            background: white;
+            border: 1px solid #E5E7EB;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #6B7280;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page-btn:hover:not(.disabled):not(.active) {
+            background: #F9FAFB;
+            border-color: #3B82F6;
+            color: #3B82F6;
+        }
+
+        .page-btn.active {
+            background: linear-gradient(135deg, #3B82F6, #2563EB);
+            color: white;
+            border-color: #3B82F6;
+        }
+
+        .page-btn.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .page-ellipsis {
+            color: #9CA3AF;
+            font-size: 0.875rem;
+            padding: 0 0.25rem;
+        }
+
+        /* AI 추천 버튼 */
+        .ai-recommend-btn {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #8B5CF6, #6366F1);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9375rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+        }
+
+        .ai-recommend-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        /* AI 모달 스타일 */
+        .ai-modal {
+            max-width: 550px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 1.5rem;
+            background: white;
+        }
+
+        .ai-modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .ai-icon-wrapper {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, #F3E8FF, #EDE9FE);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ai-icon-wrapper svg {
+            color: #8B5CF6;
+        }
+
+        .ai-modal-header .modal-title {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1F2937;
+            text-align: center;
+        }
+
+        .modal-subtitle {
+            color: #6B7280;
+            font-size: 0.875rem;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .ai-form {
+            position: relative;
+        }
+
+        .form-step {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1F2937;
+            margin: 0 0 1.25rem 0;
+            text-align: center;
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.875rem;
+        }
+
+        .option-card {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .option-card input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .option-content {
+            background: white;
+            border: 2px solid #E5E7EB;
+            border-radius: 12px;
+            padding: 1.25rem 1rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .option-card:hover .option-content {
+            border-color: #8B5CF6;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .option-card input:checked + .option-content {
+            border-color: #8B5CF6;
+            background: linear-gradient(135deg, #F9F5FF, #F3E8FF);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.2);
+        }
+
+        .option-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.625rem;
+        }
+
+        .option-text {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #1F2937;
+        }
+
+        .ai-select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .ai-select:hover {
+            border-color: #8B5CF6;
+        }
+
+        .ai-select:focus {
+            outline: none;
+            border-color: #8B5CF6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+        }
+
+        .checkbox-card {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .checkbox-card input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .checkbox-content {
+            background: white;
+            border: 2px solid #E5E7EB;
+            border-radius: 10px;
+            padding: 1rem 0.75rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .checkbox-card:hover .checkbox-content {
+            border-color: #8B5CF6;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .checkbox-card input:checked + .checkbox-content {
+            border-color: #8B5CF6;
+            background: linear-gradient(135deg, #F9F5FF, #F3E8FF);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.2);
+        }
+
+        .checkbox-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .checkbox-text {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: #1F2937;
+        }
+
+        .ai-loading {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid #E5E7EB;
+            border-top: 4px solid #8B5CF6;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .ai-loading p {
+            color: #6B7280;
+            font-size: 0.9375rem;
+        }
+
+        .ai-result {
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1F2937;
+            margin: 0 0 1.5rem 0;
+            text-align: center;
+        }
+
+        .recommended-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .recommended-item {
+            background: white;
+            border: 2px solid #E5E7EB;
+            border-radius: 16px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .recommended-item:hover {
+            border-color: #8B5CF6;
+            box-shadow: 0 8px 24px rgba(139, 92, 246, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .recommended-badge {
+            position: absolute;
+            top: -12px;
+            right: 1.5rem;
+            background: linear-gradient(135deg, #8B5CF6, #6366F1);
+            color: white;
+            padding: 0.375rem 1rem;
+            border-radius: 16px;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+        }
+
+        .recommended-header {
+            display: flex;
+            gap: 0.625rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .recommended-region {
+            padding: 0.375rem 0.875rem;
+            background: #EFF6FF;
+            color: #3B82F6;
+            border-radius: 6px;
+            font-size: 0.8125rem;
+            font-weight: 700;
+        }
+
+        .recommended-category {
+            padding: 0.375rem 0.875rem;
+            background: #F3E8FF;
+            color: #8B5CF6;
+            border-radius: 6px;
+            font-size: 0.8125rem;
+            font-weight: 700;
+        }
+
+        .recommended-title {
+            font-size: 1.0625rem;
+            font-weight: 700;
+            color: #1F2937;
+            margin: 0 0 0.625rem 0;
+            line-height: 1.5;
+        }
+
+        .recommended-desc {
+            font-size: 0.875rem;
+            color: #6B7280;
+            line-height: 1.6;
+            margin: 0 0 1rem 0;
+        }
+
+        .recommended-match {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #10B981;
+            font-size: 0.875rem;
+            font-weight: 700;
+            background: #F0FDF4;
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            width: fit-content;
+        }
+
+        .recommended-match svg {
+            stroke: #10B981;
+        }
+
+        .view-all-btn {
+            width: 100%;
+            padding: 1.125rem;
+            background: linear-gradient(135deg, #8B5CF6, #6366F1);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 16px rgba(139, 92, 246, 0.3);
+        }
+
+        .view-all-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #E5E7EB;
+        }
+
+        .prev-btn, .next-btn, .submit-btn {
+            flex: 1;
+            padding: 0.75rem 1.25rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9375rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .prev-btn {
+            background: white;
+            color: #6B7280;
+            border: 2px solid #E5E7EB;
+        }
+
+        .prev-btn:hover {
+            background: #F9FAFB;
+            border-color: #8B5CF6;
+            color: #8B5CF6;
+        }
+
+        .next-btn, .submit-btn {
+            background: linear-gradient(135deg, #8B5CF6, #6366F1);
+            color: white;
+        }
+
+        .next-btn:hover, .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+        }
+
+        .no-result {
+            text-align: center;
+            color: #6B7280;
+            padding: 2rem;
+            font-size: 0.9375rem;
+        }
+
+        @media (max-width: 768px) {
+            .filter-section {
+                flex-wrap: wrap;
+            }
+
+            .filter-select-simple {
+                flex: 1;
+                min-width: calc(50% - 0.25rem);
+            }
+
+            .reset-btn-simple {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .policies-list {
+                grid-template-columns: 1fr;
+            }
+
+            .pagination {
+                gap: 0.375rem;
+            }
+
+            .page-btn {
+                min-width: 32px;
+                height: 32px;
+                padding: 0 0.5rem;
+                font-size: 0.8125rem;
+            }
+
+            .stage-banner {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .ai-recommend-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .option-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .checkbox-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+
+            .step-title {
+                font-size: 0.9375rem;
+            }
+
+            .ai-modal {
+                padding: 1.25rem;
+            }
+
+            .checkbox-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.625rem;
+            }
+        }
+    </style>
+</body>
+</html>

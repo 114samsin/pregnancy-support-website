@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원 관리 - 삼신할매 관리자</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="home-logged-in.css">
+    <link rel="stylesheet" href="my-stage.css">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+</head>
+<body class="gov-portal">
+    <!-- 상단 유틸리티 바 -->
+    <div class="utility-bar">
+        <div class="utility-container">
+            <div class="utility-left">
+                <span class="utility-text">삼신할매 관리자 시스템</span>
+            </div>
+            <div class="utility-right" id="utilityRight">
+                <a href="admin.html" class="utility-link">대시보드</a>
+                <span class="utility-divider">|</span>
+                <a href="index.html" class="utility-link">홈으로</a>
+                <span class="utility-divider">|</span>
+                <button class="utility-link" onclick="logout()">로그아웃</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 메인 헤더 -->
+    <header class="gov-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="admin.html">
+                    <div class="logo-text">
+                        <h1>삼신할매</h1>
+                        <span class="logo-sub">관리자</span>
+                    </div>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <a href="admin.html" class="nav-item">대시보드</a>
+                <a href="admin-users.html" class="nav-item active">회원 관리</a>
+                <a href="admin-data.html" class="nav-item">데이터 관리</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="gov-main">
+        <div class="gov-container">
+            <!-- 상단 배너 -->
+            <section class="stage-banner">
+                <div class="banner-left">
+                    <p class="greeting-time">MEMBER MANAGEMENT</p>
+                    <h1 class="greeting-name">회원 관리</h1>
+                    <p class="stage-subtitle">전체 회원 목록을 조회하고 관리합니다</p>
+                </div>
+            </section>
+
+            <!-- 통계 카드 섹션 -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #3B82F6, #8B5CF6);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">총 회원 수</span>
+                            <span class="stat-value" id="totalUsers">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #10B981, #059669);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="8.5" cy="7" r="4"/>
+                                <line x1="20" y1="8" x2="20" y2="14"/>
+                                <line x1="23" y1="11" x2="17" y2="11"/>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">오늘 가입</span>
+                            <span class="stat-value" id="todaySignups">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #F59E0B, #D97706);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">임신 중</span>
+                            <span class="stat-value" id="pregnantCount">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #EC4899, #DB2777);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                <line x1="12" y1="19" x2="12" y2="22"/>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">육아 중</span>
+                            <span class="stat-value" id="raisingCount">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 툴바 -->
+            <section class="toolbar-section">
+                <div class="toolbar-left">
+                    <div class="search-box">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input type="text" id="searchInput" placeholder="이름, 이메일, 닉네임 검색..." oninput="filterUsers()">
+                    </div>
+                    <select id="statusFilter" class="filter-select" onchange="filterUsers()">
+                        <option value="">전체 단계</option>
+                        <option value="난임">난임</option>
+                        <option value="임신준비">임신준비</option>
+                        <option value="임신">임신</option>
+                        <option value="출산">출산</option>
+                        <option value="육아">육아</option>
+                    </select>
+                    <select id="regionFilter" class="filter-select" onchange="filterUsers()">
+                        <option value="">전체 지역</option>
+                        <option value="서울특별시">서울</option>
+                        <option value="경기도">경기</option>
+                        <option value="인천광역시">인천</option>
+                        <option value="부산광역시">부산</option>
+                        <option value="대구광역시">대구</option>
+                        <option value="광주광역시">광주</option>
+                        <option value="대전광역시">대전</option>
+                        <option value="울산광역시">울산</option>
+                        <option value="세종특별자치시">세종</option>
+                        <option value="강원도">강원</option>
+                        <option value="충청북도">충북</option>
+                        <option value="충청남도">충남</option>
+                        <option value="전라북도">전북</option>
+                        <option value="전라남도">전남</option>
+                        <option value="경상북도">경북</option>
+                        <option value="경상남도">경남</option>
+                        <option value="제주특별자치도">제주</option>
+                    </select>
+                </div>
+                <div class="toolbar-right">
+                    <button class="btn-export" onclick="exportUsersToExcel()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        엑셀 다운로드
+                    </button>
+                    <button class="btn-refresh" onclick="loadUsers()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 4 23 10 17 10"/>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                        </svg>
+                        새로고침
+                    </button>
+                </div>
+            </section>
+
+            <!-- 회원 테이블 -->
+            <section class="users-table-section">
+                <div class="table-header">
+                    <h2>회원 목록</h2>
+                    <span class="result-count">검색 결과: <strong id="resultCount">0</strong>명</span>
+                </div>
+                <div class="table-container">
+                    <table class="users-table" id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>번호</th>
+                                <th>이름</th>
+                                <th>닉네임</th>
+                                <th>이메일</th>
+                                <th>연락처</th>
+                                <th>지역</th>
+                                <th>현재단계</th>
+                                <th>결혼여부</th>
+                                <th>생년월일</th>
+                                <th>가입일</th>
+                                <th>상태</th>
+                                <th>상세정보</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- 동적으로 생성 -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="no-users-message" id="noUsersMessage" style="display: none;">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                    </svg>
+                    <p>등록된 회원이 없습니다.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 회원 상세 모달 -->
+    <div class="user-detail-modal" id="userDetailModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>회원 상세 정보</h3>
+                <button class="modal-close" onclick="closeUserDetail()">&times;</button>
+            </div>
+            <div class="modal-body" id="userDetailBody">
+                <!-- 동적으로 생성 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 푸터 -->
+    <footer class="gov-footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 삼신할매 관리자. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 관리자 이메일 목록
+        const ADMIN_EMAILS = ['jundj0388@gmail.com'];
+        let allUsers = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+
+            // 관리자 권한 체크
+            if (isLoggedIn && user.email && ADMIN_EMAILS.includes(user.email)) {
+                user.role = 'admin';
+                localStorage.setItem('user', JSON.stringify(user));
+            }
+
+            const isAdmin = user.role === 'admin';
+
+            if (!isLoggedIn || !isAdmin) {
+                alert('관리자 권한이 필요합니다.');
+                window.location.href = 'admin.html';
+                return;
+            }
+
+            loadUsers();
+        });
+
+        function logout() {
+            localStorage.removeItem('user');
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('authState');
+            // userStatus는 유지 (다음 로그인 시 설문 다시 안 받기 위해)
+            alert('로그아웃되었습니다.');
+            window.location.href = 'index.html';
+        }
+
+        // 회원 목록 로드
+        function loadUsers() {
+            allUsers = JSON.parse(localStorage.getItem('users') || '[]');
+
+            // 현재 로그인한 사용자가 users 배열에 없으면 추가
+            const currentUser = JSON.parse(localStorage.getItem('user') || 'null');
+            if (currentUser && currentUser.email) {
+                const exists = allUsers.some(u => u.email === currentUser.email);
+                if (!exists) {
+                    allUsers.push(currentUser);
+                    localStorage.setItem('users', JSON.stringify(allUsers));
+                }
+            }
+
+            updateStats();
+            renderUsers(allUsers);
+        }
+
+        // 통계 업데이트
+        function updateStats() {
+            const today = new Date().toLocaleDateString();
+
+            // 총 회원 수
+            document.getElementById('totalUsers').textContent = allUsers.length;
+
+            // 오늘 가입
+            const todaySignups = allUsers.filter(u => {
+                if (u.registeredAt) {
+                    return new Date(u.registeredAt).toLocaleDateString() === today;
+                }
+                return false;
+            }).length;
+            document.getElementById('todaySignups').textContent = todaySignups;
+
+            // 임신 중
+            const pregnantCount = allUsers.filter(u => u.status === '임신').length;
+            document.getElementById('pregnantCount').textContent = pregnantCount;
+
+            // 육아 중
+            const raisingCount = allUsers.filter(u => u.status === '육아').length;
+            document.getElementById('raisingCount').textContent = raisingCount;
+        }
+
+        // 회원 목록 렌더링
+        function renderUsers(users) {
+            const tableBody = document.getElementById('usersTableBody');
+            const noUsersMessage = document.getElementById('noUsersMessage');
+            const tableContainer = document.querySelector('.table-container');
+
+            document.getElementById('resultCount').textContent = users.length;
+
+            if (users.length === 0) {
+                tableBody.innerHTML = '';
+                tableContainer.style.display = 'none';
+                noUsersMessage.style.display = 'flex';
+            } else {
+                tableContainer.style.display = 'block';
+                noUsersMessage.style.display = 'none';
+
+                tableBody.innerHTML = users.map((user, index) => {
+                    const registeredDate = user.registeredAt
+                        ? new Date(user.registeredAt).toLocaleDateString('ko-KR')
+                        : '-';
+                    const location = user.region && user.district
+                        ? `${user.region} ${user.district}`
+                        : (user.region || '-');
+                    const birthdate = user.birthdate || '-';
+                    const marriage = user.marriage || '-';
+                    const accountStatus = user.isWithdrawn ? '탈퇴' : '정상';
+                    const accountStatusClass = user.isWithdrawn ? 'withdrawn' : 'active';
+
+                    return `
+                        <tr class="${user.isWithdrawn ? 'row-withdrawn' : ''}">
+                            <td class="cell-number">${index + 1}</td>
+                            <td class="cell-name">${user.name || '-'}</td>
+                            <td class="cell-nickname">${user.nickname || '-'}</td>
+                            <td class="cell-email">${user.email || '-'}</td>
+                            <td class="cell-phone">${user.phone || '-'}</td>
+                            <td class="cell-location">${location}</td>
+                            <td class="cell-status"><span class="status-badge status-${user.status || 'default'}">${user.status || '-'}</span></td>
+                            <td class="cell-marriage">${marriage}</td>
+                            <td class="cell-birthdate">${birthdate}</td>
+                            <td class="cell-date">${registeredDate}</td>
+                            <td class="cell-account-status"><span class="account-badge account-${accountStatusClass}">${accountStatus}</span></td>
+                            <td class="cell-action">
+                                <button class="btn-detail" onclick='showUserDetail(${JSON.stringify(user).replace(/'/g, "\\'")})'>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+
+        // 필터링
+        function filterUsers() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+            const regionFilter = document.getElementById('regionFilter').value;
+
+            let filtered = allUsers;
+
+            // 검색어 필터
+            if (searchTerm) {
+                filtered = filtered.filter(u =>
+                    (u.name && u.name.toLowerCase().includes(searchTerm)) ||
+                    (u.email && u.email.toLowerCase().includes(searchTerm)) ||
+                    (u.nickname && u.nickname.toLowerCase().includes(searchTerm)) ||
+                    (u.phone && u.phone.includes(searchTerm))
+                );
+            }
+
+            // 상태 필터
+            if (statusFilter) {
+                filtered = filtered.filter(u => u.status === statusFilter);
+            }
+
+            // 지역 필터
+            if (regionFilter) {
+                filtered = filtered.filter(u => u.region === regionFilter);
+            }
+
+            renderUsers(filtered);
+        }
+
+        // 회원 상세 보기
+        function showUserDetail(user) {
+            const body = document.getElementById('userDetailBody');
+
+            // 추가 정보 구성
+            let additionalInfo = '';
+            if (user.status === '임신' && user.pregnancyWeek) {
+                additionalInfo = `<div class="detail-item"><span class="detail-label">임신 주차</span><span class="detail-value">${user.pregnancyWeek}주</span></div>`;
+            } else if (user.status === '육아' && user.childCount) {
+                additionalInfo = `<div class="detail-item"><span class="detail-label">자녀 수</span><span class="detail-value">${user.childCount}명</span></div>`;
+            } else if (user.status === '난임') {
+                if (user.hospitalUse === 'yes') {
+                    additionalInfo = `
+                        <div class="detail-item"><span class="detail-label">병원 이용</span><span class="detail-value">예</span></div>
+                        ${user.treatmentStage ? `<div class="detail-item"><span class="detail-label">치료 단계</span><span class="detail-value">${user.treatmentStage}</span></div>` : ''}
+                        ${user.treatmentCount ? `<div class="detail-item"><span class="detail-label">시술 횟수</span><span class="detail-value">${user.treatmentCount}회</span></div>` : ''}
+                        ${user.testsDone && user.testsDone.length > 0 ? `<div class="detail-item"><span class="detail-label">진행한 검사</span><span class="detail-value">${user.testsDone.join(', ')}</span></div>` : ''}
+                    `;
+                } else if (user.hospitalUse === 'no') {
+                    additionalInfo = `<div class="detail-item"><span class="detail-label">병원 이용</span><span class="detail-value">아니오</span></div>`;
+                }
+            }
+
+            body.innerHTML = `
+                <div class="detail-section">
+                    <h4 class="section-title">기본 정보</h4>
+                    <div class="detail-grid">
+                        <div class="detail-item"><span class="detail-label">이름</span><span class="detail-value">${user.name || '-'}</span></div>
+                        <div class="detail-item"><span class="detail-label">닉네임</span><span class="detail-value">${user.nickname || '-'}</span></div>
+                        <div class="detail-item"><span class="detail-label">이메일</span><span class="detail-value">${user.email || '-'}</span></div>
+                        <div class="detail-item"><span class="detail-label">연락처</span><span class="detail-value">${user.phone || '-'}</span></div>
+                        <div class="detail-item"><span class="detail-label">성별</span><span class="detail-value">${user.gender || '-'}</span></div>
+                        <div class="detail-item"><span class="detail-label">생년월일</span><span class="detail-value">${user.birthdate || '-'}</span></div>
+                    </div>
+                </div>
+                <div class="detail-section">
+                    <h4 class="section-title">거주 정보</h4>
+                    <div class="detail-grid">
+                        <div class="detail-item"><span class="detail-label">지역</span><span class="detail-value">${user.region || '-'}</span></div>
+                        <div class="detail-item"><span class="detail-label">구/군</span><span class="detail-value">${user.district || '-'}</span></div>
+                    </div>
+                </div>
+                <div class="detail-section">
+                    <h4 class="section-title">상태 정보</h4>
+                    <div class="detail-grid">
+                        <div class="detail-item"><span class="detail-label">현재 단계</span><span class="detail-value"><span class="status-badge status-${user.status || 'default'}">${user.status || '-'}</span></span></div>
+                        <div class="detail-item"><span class="detail-label">결혼 여부</span><span class="detail-value">${user.marriage || '-'}</span></div>
+                        ${additionalInfo}
+                    </div>
+                </div>
+                <div class="detail-section">
+                    <h4 class="section-title">가입 정보</h4>
+                    <div class="detail-grid">
+                        <div class="detail-item"><span class="detail-label">가입일</span><span class="detail-value">${user.registeredAt ? new Date(user.registeredAt).toLocaleString('ko-KR') : '-'}</span></div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('userDetailModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeUserDetail() {
+            document.getElementById('userDetailModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // 엑셀 다운로드
+        function exportUsersToExcel() {
+            const users = allUsers;
+
+            if (users.length === 0) {
+                alert('다운로드할 회원 데이터가 없습니다.');
+                return;
+            }
+
+            // CSV 형식으로 변환 (엑셀 호환)
+            const headers = ['번호', '이름', '닉네임', '이메일', '연락처', '성별', '생년월일', '지역', '구/군', '현재단계', '결혼여부', '임신주차', '자녀수', '병원이용', '치료단계', '시술횟수', '가입일'];
+            const rows = users.map((user, index) => {
+                const registeredDate = user.registeredAt
+                    ? new Date(user.registeredAt).toLocaleString('ko-KR')
+                    : '';
+                return [
+                    index + 1,
+                    user.name || '',
+                    user.nickname || '',
+                    user.email || '',
+                    user.phone || '',
+                    user.gender || '',
+                    user.birthdate || '',
+                    user.region || '',
+                    user.district || '',
+                    user.status || '',
+                    user.marriage || '',
+                    user.pregnancyWeek || '',
+                    user.childCount || '',
+                    user.hospitalUse || '',
+                    user.treatmentStage || '',
+                    user.treatmentCount || '',
+                    registeredDate
+                ];
+            });
+
+            // BOM 추가 (한글 깨짐 방지)
+            let csvContent = '\uFEFF';
+            csvContent += headers.join(',') + '\n';
+            rows.forEach(row => {
+                csvContent += row.map(cell => {
+                    const cellStr = String(cell);
+                    if (cellStr.includes(',') || cellStr.includes('\n') || cellStr.includes('"')) {
+                        return '"' + cellStr.replace(/"/g, '""') + '"';
+                    }
+                    return cellStr;
+                }).join(',') + '\n';
+            });
+
+            // 파일 다운로드
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            const now = new Date();
+            const dateStr = `${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}_${String(now.getHours()).padStart(2,'0')}${String(now.getMinutes()).padStart(2,'0')}`;
+
+            link.setAttribute('href', url);
+            link.setAttribute('download', `회원목록_${dateStr}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            alert(`${users.length}명의 회원 데이터를 다운로드했습니다.`);
+        }
+
+        // 모달 외부 클릭 시 닫기
+        document.getElementById('userDetailModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeUserDetail();
+            }
+        });
+    </script>
+
+    <style>
+        /* 통계 카드 섹션 */
+        .stats-section {
+            margin: 2rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .stat-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--gov-text-muted);
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gov-text);
+        }
+
+        /* 툴바 */
+        .toolbar-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem 1.5rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .toolbar-left {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            background: #f8fafc;
+            border: 1px solid var(--gov-border);
+            border-radius: 10px;
+            min-width: 280px;
+        }
+
+        .search-box svg {
+            color: var(--gov-text-muted);
+        }
+
+        .search-box input {
+            border: none;
+            background: none;
+            outline: none;
+            font-size: 0.9375rem;
+            width: 100%;
+        }
+
+        .filter-select {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--gov-border);
+            border-radius: 10px;
+            font-size: 0.9375rem;
+            background: white;
+            cursor: pointer;
+            min-width: 130px;
+        }
+
+        .toolbar-right {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-export, .btn-refresh {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 10px;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-export {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-export:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-refresh {
+            background: white;
+            color: var(--gov-text);
+            border: 1px solid var(--gov-border);
+        }
+
+        .btn-refresh:hover {
+            background: #f8fafc;
+        }
+
+        /* 테이블 섹션 */
+        .users-table-section {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--gov-border);
+        }
+
+        .table-header h2 {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .result-count {
+            color: var(--gov-text-muted);
+        }
+
+        .result-count strong {
+            color: var(--gov-primary);
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9375rem;
+        }
+
+        .users-table thead {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+        }
+
+        .users-table th {
+            padding: 1rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--gov-text);
+            white-space: nowrap;
+            border-bottom: 2px solid var(--gov-border);
+        }
+
+        .users-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #f1f5f9;
+            color: var(--gov-text);
+        }
+
+        .users-table tbody tr:hover {
+            background: #fafbfc;
+        }
+
+        .cell-number {
+            font-weight: 600;
+            color: var(--gov-text-muted);
+            width: 60px;
+        }
+
+        .cell-email {
+            color: var(--gov-primary);
+        }
+
+        .cell-action {
+            width: 60px;
+            text-align: center;
+        }
+
+        .btn-detail {
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+            border: 1px solid var(--gov-border);
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--gov-text-muted);
+            transition: all 0.2s;
+        }
+
+        .btn-detail:hover {
+            background: var(--gov-primary);
+            color: white;
+            border-color: var(--gov-primary);
+        }
+
+        /* 상태 뱃지 */
+        .status-badge {
+            display: inline-block;
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+        }
+
+        .status-임신준비, .status-난임 {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-임신 {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-출산 {
+            background: #fce7f3;
+            color: #9d174d;
+        }
+
+        .status-육아 {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-default {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        /* 계정 상태 뱃지 */
+        .account-badge {
+            display: inline-block;
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+        }
+
+        .account-active {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .account-withdrawn {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        /* 탈퇴 회원 행 */
+        .row-withdrawn {
+            background: #fef2f2 !important;
+            opacity: 0.8;
+        }
+
+        .row-withdrawn td {
+            color: #9ca3af;
+        }
+
+        /* 빈 상태 메시지 */
+        .no-users-message {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            color: var(--gov-text-muted);
+        }
+
+        .no-users-message svg {
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .no-users-message p {
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        /* 회원 상세 모달 */
+        .user-detail-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 85vh;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--gov-border);
+            background: linear-gradient(135deg, #f8fafc, #ffffff);
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: 1px solid var(--gov-border);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--gov-text-muted);
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: #fee2e2;
+            border-color: #fecaca;
+            color: #dc2626;
+        }
+
+        .modal-body {
+            padding: 1.5rem 2rem;
+            overflow-y: auto;
+            max-height: calc(85vh - 80px);
+        }
+
+        .detail-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gov-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin: 0 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--gov-border);
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .detail-label {
+            font-size: 0.8125rem;
+            color: var(--gov-text-muted);
+        }
+
+        .detail-value {
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: var(--gov-text);
+        }
+
+        /* 반응형 */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .toolbar-section {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .toolbar-left {
+                flex-wrap: wrap;
+                width: 100%;
+            }
+
+            .search-box {
+                flex: 1;
+                min-width: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .users-table th,
+            .users-table td {
+                padding: 0.75rem 0.5rem;
+                font-size: 0.8125rem;
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

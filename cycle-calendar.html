@@ -1,0 +1,2733 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>할매의 기록장 - 삼신할매</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="home-logged-in.css">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- 방문자 추적 스크립트 -->
+    <script src="visitor-tracking.js"></script>
+    <style>
+        :root {
+            --cal-primary: #1E3A5F;
+            --cal-accent: #3B82F6;
+            --cal-accent-pale: #EFF6FF;
+            --cal-period: #DC2626;
+            --cal-period-pale: #FEE2E2;
+            --cal-fertile: #10B981;
+            --cal-fertile-pale: #D1FAE5;
+            --cal-ovulation: #8B5CF6;
+            --cal-ovulation-pale: #EDE9FE;
+            --cal-text: #1E293B;
+            --cal-text-secondary: #64748B;
+            --cal-text-muted: #94A3B8;
+            --cal-bg: #F8FAFC;
+            --cal-border: #E2E8F0;
+            --cal-white: #FFFFFF;
+        }
+
+        /* ====================================
+           캘린더 전용 스타일
+        ==================================== */
+        .calendar-grid-section {
+            background: var(--cal-white);
+            border: 1px solid var(--cal-border);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .calendar-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--cal-border);
+            background: var(--cal-bg);
+        }
+
+        .calendar-month {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--cal-text);
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-btn {
+            width: 32px;
+            height: 32px;
+            background: var(--cal-white);
+            border: 1px solid var(--cal-border);
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--cal-accent);
+            background: var(--cal-accent-pale);
+        }
+
+        .calendar-body {
+            padding: 1rem 1.25rem 1.25rem;
+        }
+
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .weekday {
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--cal-text-muted);
+            padding: 0.5rem;
+        }
+
+        .weekday:first-child { color: var(--cal-period); }
+        .weekday:last-child { color: var(--cal-accent); }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.25rem;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--cal-text);
+            background: var(--cal-white);
+            border: 1px solid transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            position: relative;
+        }
+
+        .calendar-day:hover:not(.empty) {
+            border-color: var(--cal-accent);
+            background: var(--cal-accent-pale);
+        }
+
+        .calendar-day.empty {
+            cursor: default;
+        }
+
+        .calendar-day.today {
+            background: var(--cal-accent);
+            color: white;
+            font-weight: 700;
+        }
+
+        .calendar-day.today:hover {
+            background: #2563EB;
+        }
+
+        .calendar-day.period {
+            background: var(--cal-period-pale);
+            color: var(--cal-period);
+        }
+
+        .calendar-day.fertile {
+            background: var(--cal-fertile-pale);
+            color: var(--cal-fertile);
+        }
+
+        .calendar-day.ovulation {
+            background: var(--cal-ovulation-pale);
+            color: var(--cal-ovulation);
+        }
+
+        .calendar-day.sunday { color: var(--cal-period); }
+        .calendar-day.saturday { color: var(--cal-accent); }
+
+        .day-indicator {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            margin-top: 2px;
+        }
+
+        .calendar-day.period .day-indicator { background: var(--cal-period); }
+        .calendar-day.fertile .day-indicator { background: var(--cal-fertile); }
+        .calendar-day.ovulation .day-indicator { background: var(--cal-ovulation); }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            padding: 1rem;
+            border-top: 1px solid var(--cal-border);
+            background: var(--cal-bg);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            font-size: 0.75rem;
+            color: var(--cal-text-secondary);
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .legend-dot.today { background: var(--cal-accent); }
+        .legend-dot.period { background: var(--cal-period); }
+        .legend-dot.fertile { background: var(--cal-fertile); }
+        .legend-dot.ovulation { background: var(--cal-ovulation); }
+
+        /* ====================================
+           상태 카드 (프로필 카드 스타일)
+        ==================================== */
+        .cycle-status-card {
+            background: var(--cal-white);
+            border: 1px solid var(--cal-border);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .status-hero {
+            background: linear-gradient(135deg, var(--cal-primary) 0%, #2E4A6E 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .status-phase {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .status-day-number {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .status-day-label {
+            font-size: 0.875rem;
+            opacity: 0.8;
+            margin-top: 0.25rem;
+        }
+
+        .status-next {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.875rem;
+        }
+
+        .status-next-value {
+            font-weight: 700;
+        }
+
+        .status-stats {
+            display: flex;
+            border-bottom: 1px solid var(--cal-border);
+        }
+
+        .status-stat {
+            flex: 1;
+            padding: 0.875rem;
+            text-align: center;
+            border-right: 1px solid var(--cal-border);
+        }
+
+        .status-stat:last-child {
+            border-right: none;
+        }
+
+        .status-stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--cal-accent);
+        }
+
+        .status-stat-label {
+            font-size: 0.6875rem;
+            color: var(--cal-text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* ====================================
+           팁 카드
+        ==================================== */
+        .tip-card-section {
+            padding: 1rem;
+            border-bottom: 1px solid var(--cal-border);
+        }
+
+        .tip-content {
+            display: flex;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: var(--cal-accent-pale);
+            border-radius: 6px;
+            border-left: 3px solid var(--cal-accent);
+        }
+
+        .tip-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .tip-icon svg {
+            stroke: var(--cal-accent);
+        }
+
+        .tip-text h4 {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--cal-text);
+            margin: 0 0 0.25rem 0;
+        }
+
+        .tip-text p {
+            font-size: 0.75rem;
+            color: var(--cal-text-secondary);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* ====================================
+           빠른 기록 버튼
+        ==================================== */
+        .quick-record-section {
+            padding: 1rem;
+        }
+
+        .quick-record-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem;
+            background: linear-gradient(135deg, var(--cal-primary) 0%, #2E4A6E 100%);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .quick-record-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(30, 58, 95, 0.25);
+        }
+
+        /* ====================================
+           최근 기록 리스트
+        ==================================== */
+        .recent-records-section {
+            padding: 0.875rem 1rem;
+            border-top: 1px solid var(--cal-border);
+        }
+
+        .recent-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .recent-title {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--cal-text);
+        }
+
+        .reset-btn {
+            background: none;
+            border: none;
+            padding: 0.25rem;
+            cursor: pointer;
+            color: var(--cal-text-muted);
+        }
+
+        .reset-btn:hover {
+            color: var(--cal-period);
+        }
+
+        .record-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .record-item {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            padding: 0.625rem 0.75rem;
+            background: var(--cal-bg);
+            border-radius: 4px;
+            font-size: 0.8125rem;
+        }
+
+        .record-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--cal-accent);
+        }
+
+        .record-date {
+            font-weight: 600;
+            color: var(--cal-text);
+        }
+
+        .record-type {
+            color: var(--cal-text-muted);
+            margin-left: auto;
+            font-size: 0.75rem;
+        }
+
+        /* ====================================
+           정보 카드 그리드
+        ==================================== */
+        .info-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--cal-white);
+            border: 1px solid var(--cal-border);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .info-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1rem;
+            border-bottom: 1px solid var(--cal-border);
+            background: var(--cal-bg);
+        }
+
+        .info-card-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-card-icon svg {
+            stroke: var(--cal-accent);
+        }
+
+        .info-card-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--cal-text);
+        }
+
+        .info-card-body {
+            padding: 1rem;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--cal-bg);
+            font-size: 0.8125rem;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: var(--cal-text-secondary);
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: var(--cal-text);
+        }
+
+        .phase-tip {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.625rem;
+            padding: 0.625rem 0;
+            border-bottom: 1px solid var(--cal-bg);
+        }
+
+        .phase-tip:last-child {
+            border-bottom: none;
+        }
+
+        .phase-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .phase-badge.period { background: var(--cal-period-pale); color: var(--cal-period); }
+        .phase-badge.follicular { background: var(--cal-fertile-pale); color: var(--cal-fertile); }
+        .phase-badge.ovulation { background: var(--cal-ovulation-pale); color: var(--cal-ovulation); }
+        .phase-badge.luteal { background: #FEF3C7; color: #D97706; }
+
+        .phase-tip p {
+            font-size: 0.75rem;
+            color: var(--cal-text-secondary);
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .warning-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .warning-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            padding: 0.5rem 0;
+            font-size: 0.8125rem;
+            color: var(--cal-text-secondary);
+            border-bottom: 1px solid var(--cal-bg);
+        }
+
+        .warning-list li:last-child {
+            border-bottom: none;
+        }
+
+        .warning-list li::before {
+            content: '•';
+            color: var(--cal-period);
+            font-weight: bold;
+        }
+
+        .disclaimer {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--cal-bg);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: var(--cal-text-muted);
+            line-height: 1.5;
+        }
+
+        /* ====================================
+           기록 모달 - 정부포털 스타일
+        ==================================== */
+        .record-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .record-modal.active {
+            display: flex;
+            animation: modalFadeIn 0.2s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .record-modal .modal-content {
+            background: var(--cal-white);
+            border-radius: 8px;
+            width: 100%;
+            max-width: 480px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            animation: modalSlideUp 0.2s ease;
+        }
+
+        @keyframes modalSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .record-modal .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 1.5rem;
+            background: var(--cal-primary);
+            border-radius: 8px 8px 0 0;
+        }
+
+        .modal-header-content {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+        }
+
+        .modal-header-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-header-icon svg {
+            stroke: white;
+        }
+
+        .record-modal .modal-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: white;
+            margin: 0;
+        }
+
+        .modal-subtitle {
+            font-size: 0.8125rem;
+            color: rgba(255, 255, 255, 0.75);
+            margin: 0.25rem 0 0 0;
+        }
+
+        .record-modal .modal-close {
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+        }
+
+        .record-modal .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .step-progress {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem 1.5rem;
+            background: var(--cal-bg);
+            border-bottom: 1px solid var(--cal-border);
+        }
+
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .step-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--cal-border);
+            color: var(--cal-text-muted);
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .step-indicator.active .step-num {
+            background: var(--cal-accent);
+            color: white;
+        }
+
+        .step-indicator.completed .step-num {
+            background: var(--cal-fertile);
+            color: white;
+        }
+
+        .step-indicator.completed .step-num::after {
+            content: '✓';
+        }
+
+        .step-indicator.completed .step-num span {
+            display: none;
+        }
+
+        .step-line {
+            width: 40px;
+            height: 2px;
+            background: var(--cal-border);
+            transition: background 0.2s ease;
+        }
+
+        .step-line.completed {
+            background: var(--cal-fertile);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .step-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--cal-text);
+            margin: 0 0 1.25rem 0;
+            text-align: center;
+        }
+
+        .step-back {
+            background: var(--cal-white);
+            border: 1px solid var(--cal-border);
+            color: var(--cal-text-secondary);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            margin-bottom: 1.25rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.15s ease;
+        }
+
+        .step-back:hover {
+            background: var(--cal-bg);
+            border-color: var(--cal-accent);
+            color: var(--cal-accent);
+        }
+
+        .record-categories {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .record-category {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.5rem 1rem;
+            background: var(--cal-white);
+            border: 1px solid var(--cal-border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            position: relative;
+        }
+
+        .record-category:hover {
+            border-color: var(--cal-accent);
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+        }
+
+        .record-category[data-category="period"]:hover { border-color: #DC2626; }
+        .record-category[data-category="pain"]:hover { border-color: #F59E0B; }
+        .record-category[data-category="mood"]:hover { border-color: #8B5CF6; }
+        .record-category[data-category="symptom"]:hover { border-color: #10B981; }
+
+        .category-icon-wrap {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .record-category[data-category="period"] .category-icon-wrap { background: #FEF2F2; }
+        .record-category[data-category="pain"] .category-icon-wrap { background: #FEF3C7; }
+        .record-category[data-category="mood"] .category-icon-wrap { background: #F3E8FF; }
+        .record-category[data-category="symptom"] .category-icon-wrap { background: #ECFDF5; }
+
+        .category-icon-wrap svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .record-category[data-category="period"] .category-icon-wrap svg { stroke: #DC2626; }
+        .record-category[data-category="pain"] .category-icon-wrap svg { stroke: #F59E0B; }
+        .record-category[data-category="mood"] .category-icon-wrap svg { stroke: #8B5CF6; }
+        .record-category[data-category="symptom"] .category-icon-wrap svg { stroke: #10B981; }
+
+        .category-text {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--cal-text);
+        }
+
+        .category-desc {
+            font-size: 0.75rem;
+            color: var(--cal-text-muted);
+            text-align: center;
+        }
+
+        .record-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .detail-option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            background: var(--cal-white);
+            border: 1px solid var(--cal-border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .detail-option:hover {
+            border-color: var(--cal-accent);
+            background: var(--cal-accent-pale);
+        }
+
+        .detail-option.selected {
+            border-color: var(--cal-accent);
+            background: var(--cal-accent-pale);
+            border-width: 2px;
+        }
+
+        .detail-option.selected .detail-check {
+            display: flex;
+        }
+
+        .detail-check {
+            display: none;
+            width: 24px;
+            height: 24px;
+            background: var(--cal-accent);
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+
+        .detail-check svg {
+            stroke: white;
+            width: 14px;
+            height: 14px;
+        }
+
+        .detail-icon-wrap {
+            width: 44px;
+            height: 44px;
+            background: var(--cal-bg);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .detail-icon-wrap svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--cal-accent);
+        }
+
+        .detail-content {
+            flex: 1;
+        }
+
+        .detail-text {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--cal-text);
+            display: block;
+        }
+
+        .detail-desc {
+            font-size: 0.75rem;
+            color: var(--cal-text-muted);
+            display: block;
+            margin-top: 0.25rem;
+        }
+
+        .intensity-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .intensity-option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            background: var(--cal-white);
+            border: 1px solid var(--cal-border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .intensity-option:hover {
+            border-color: var(--cal-accent);
+        }
+
+        .intensity-option.selected {
+            border-color: var(--cal-accent);
+            background: var(--cal-accent-pale);
+            border-width: 2px;
+        }
+
+        .intensity-bar {
+            display: flex;
+            gap: 4px;
+        }
+
+        .intensity-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            background: var(--cal-border);
+        }
+
+        .intensity-option[data-level="1"] .intensity-dot:nth-child(1) { background: #22C55E; }
+        .intensity-option[data-level="2"] .intensity-dot:nth-child(-n+2) { background: #84CC16; }
+        .intensity-option[data-level="3"] .intensity-dot:nth-child(-n+3) { background: #F59E0B; }
+        .intensity-option[data-level="4"] .intensity-dot:nth-child(-n+4) { background: #EF4444; }
+        .intensity-option[data-level="5"] .intensity-dot { background: #DC2626; }
+
+        .intensity-text {
+            flex: 1;
+        }
+
+        .intensity-label {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--cal-text);
+            display: block;
+        }
+
+        .intensity-desc {
+            font-size: 0.75rem;
+            color: var(--cal-text-muted);
+            display: block;
+            margin-top: 0.25rem;
+        }
+
+        .record-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--cal-primary);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .record-submit:hover {
+            background: #152942;
+        }
+
+        .record-success {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+        }
+
+        .success-icon {
+            width: 72px;
+            height: 72px;
+            background: #ECFDF5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+        }
+
+        .success-icon svg {
+            width: 36px;
+            height: 36px;
+            stroke: var(--cal-fertile);
+        }
+
+        .success-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--cal-text);
+            margin: 0 0 0.5rem 0;
+        }
+
+        .success-desc {
+            font-size: 0.875rem;
+            color: var(--cal-text-muted);
+            margin: 0;
+        }
+
+        /* ====================================
+           반응형
+        ==================================== */
+        @media (max-width: 1024px) {
+            .info-cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .info-cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .record-categories {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ====================================
+           오늘 기록하기 섹션
+        ==================================== */
+        .today-record-section {
+            background: var(--cal-white);
+            border: 1px solid var(--cal-border);
+            border-radius: 6px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .record-section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--cal-text);
+            margin: 0 0 1.5rem 0;
+        }
+
+        .record-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+        }
+
+        .today-record-section.collapsed {
+            padding: 1rem 2rem;
+        }
+
+        .today-record-section.collapsed .record-section-header {
+            margin-bottom: 0;
+        }
+
+        .today-record-section.collapsed .record-section-title {
+            margin-bottom: 0;
+        }
+
+        .toggle-record-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            color: var(--cal-accent);
+        }
+
+        .toggle-record-btn:hover {
+            color: #2563EB;
+        }
+
+        .record-content {
+            transition: all 0.3s ease;
+        }
+
+
+        .record-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .record-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .record-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--cal-text);
+        }
+
+        .record-label svg {
+            stroke: var(--cal-accent);
+        }
+
+        .record-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .record-select-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .record-sub-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--cal-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .record-select {
+            width: 100%;
+            padding: 0.625rem 0.75rem;
+            border: 1px solid var(--cal-border);
+            border-radius: 4px;
+            font-size: 0.875rem;
+            color: var(--cal-text);
+            background: var(--cal-white);
+            transition: all 0.15s ease;
+        }
+
+        .record-select:focus {
+            outline: none;
+            border-color: var(--cal-accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .symptoms-section {
+            border-top: 1px solid var(--cal-border);
+            padding-top: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .symptoms-grid {
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
+
+        .symptom-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.625rem 0.75rem;
+            border: 1px solid var(--cal-border);
+            border-radius: 4px;
+            transition: all 0.15s ease;
+        }
+
+        .symptom-checkbox:hover {
+            border-color: var(--cal-accent);
+            background: var(--cal-accent-pale);
+        }
+
+        .symptom-checkbox input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .symptom-checkbox input[type="checkbox"]:checked + span {
+            color: var(--cal-accent);
+            font-weight: 600;
+        }
+
+        .symptom-checkbox span {
+            font-size: 0.8125rem;
+            color: var(--cal-text);
+        }
+
+        .record-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+
+        .record-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .record-btn.cancel {
+            background: var(--cal-white);
+            border: 1px solid var(--cal-border);
+            color: var(--cal-text-secondary);
+        }
+
+        .record-btn.cancel:hover {
+            background: var(--cal-bg);
+        }
+
+        .record-btn.save {
+            background: var(--cal-accent);
+            border: none;
+            color: white;
+        }
+
+        .record-btn.save:hover {
+            background: #2563EB;
+        }
+
+        @media (max-width: 1024px) {
+            .symptoms-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .today-record-section {
+                padding: 1.25rem;
+            }
+
+            /* PC와 동일하게 3열 그리드 유지 - 가로 스크롤 */
+            .record-grid {
+                display: flex;
+                overflow-x: auto;
+                gap: 1rem;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 0.5rem;
+            }
+
+            .record-grid::-webkit-scrollbar {
+                height: 4px;
+            }
+
+            .record-grid::-webkit-scrollbar-track {
+                background: var(--cal-border);
+                border-radius: 2px;
+            }
+
+            .record-grid::-webkit-scrollbar-thumb {
+                background: var(--cal-accent);
+                border-radius: 2px;
+            }
+
+            .record-group {
+                flex: 0 0 280px;
+                scroll-snap-align: start;
+                background: var(--cal-bg);
+                padding: 1rem;
+                border-radius: 8px;
+                border: 1px solid var(--cal-border);
+            }
+
+            .symptoms-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* 모바일 네비게이션 표시 */
+            .mobile-nav {
+                display: flex;
+            }
+
+            .gov-main {
+                padding-bottom: 6rem;
+            }
+        }
+    </style>
+</head>
+<body class="gov-portal">
+    <!-- 상단 유틸리티 바 -->
+    <div class="utility-bar">
+        <div class="utility-container">
+            <div class="utility-left">
+                <span class="utility-text">임신·출산 지원 통합 안내 서비스</span>
+            </div>
+            <div class="utility-right" id="utilityRight">
+                <!-- 로그인 상태에 따라 JS로 동적 생성 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 메인 헤더 -->
+    <header class="gov-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <div class="logo-text">
+                        <h1>삼신할매</h1>
+                        <span class="logo-sub">임신출산 지원 포털</span>
+                    </div>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-item">홈</a>
+                <a href="my-stage.html" class="nav-item">지금 내 단계</a>
+                <a href="cycle-calendar.html" class="nav-item active">할매의 기록장</a>
+                <a href="guide.html" class="nav-item">선택 가이드</a>
+                <a href="community.html" class="nav-item">할매의 사랑방</a>
+            </nav>
+            <div class="header-search">
+                <input type="text" placeholder="검색어를 입력하세요" id="headerSearch">
+                <button class="search-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                    </svg>
+                </button>
+            </div>
+            <!-- 모바일 로그인 버튼 -->
+            <div class="mobile-auth-btn" id="mobileAuthBtn">
+                <button onclick="openModal('loginModal')">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="gov-main">
+        <!-- 페이지 배너 -->
+        <section class="user-banner">
+            <div class="banner-container">
+                <div class="user-info-box">
+                    <div class="user-avatar" style="background: var(--cal-period-pale);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="1.5">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                    </div>
+                    <div class="user-details">
+                        <h2>할매의 기록장</h2>
+                        <div class="user-tags">
+                            <span class="user-tag">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                주기 관리
+                            </span>
+                            <span class="user-tag">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                건강 기록
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="banner-actions">
+                    <button class="banner-btn primary" onclick="openRecordModal()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                        </svg>
+                        오늘 기록하기
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <div class="gov-container">
+            <!-- 오늘 기록하기 섹션 -->
+            <section class="today-record-section collapsed">
+                <div class="record-section-header" onclick="toggleRecordSection()">
+                    <h3 class="record-section-title">오늘 기록하기</h3>
+                    <button class="toggle-record-btn" id="toggleRecordBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="record-content" id="recordContent" style="display: none;">
+                <div class="record-grid">
+                    <!-- 생리 -->
+                    <div class="record-group">
+                        <div class="record-label">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                            </svg>
+                            생리
+                        </div>
+                        <div class="record-row">
+                            <div class="record-select-wrapper">
+                                <label class="record-sub-label">시작일</label>
+                                <input type="date" class="record-select" id="periodDate">
+                            </div>
+                            <div class="record-select-wrapper">
+                                <label class="record-sub-label">양</label>
+                                <select class="record-select" id="periodAmount">
+                                    <option value="">선택</option>
+                                    <option value="적음">적음</option>
+                                    <option value="보통">보통</option>
+                                    <option value="많음">많음</option>
+                                </select>
+                            </div>
+                            <div class="record-select-wrapper">
+                                <label class="record-sub-label">색상</label>
+                                <select class="record-select" id="periodColor">
+                                    <option value="">선택</option>
+                                    <option value="선홍색">선홍색</option>
+                                    <option value="암적색">암적색</option>
+                                    <option value="갈색">갈색</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 통증 -->
+                    <div class="record-group">
+                        <div class="record-label">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                            </svg>
+                            통증
+                        </div>
+                        <div class="record-row">
+                            <div class="record-select-wrapper">
+                                <label class="record-sub-label">부위</label>
+                                <select class="record-select" id="painLocation">
+                                    <option value="">선택</option>
+                                    <option value="복부">복부</option>
+                                    <option value="허리">허리</option>
+                                    <option value="가슴">가슴</option>
+                                </select>
+                            </div>
+                            <div class="record-select-wrapper">
+                                <label class="record-sub-label">정도</label>
+                                <select class="record-select" id="painLevel">
+                                    <option value="">선택</option>
+                                    <option value="약함">약함</option>
+                                    <option value="보통">보통</option>
+                                    <option value="심함">심함</option>
+                                </select>
+                            </div>
+                            <div class="record-select-wrapper">
+                                <label class="record-sub-label">타입</label>
+                                <select class="record-select" id="painType">
+                                    <option value="">선택</option>
+                                    <option value="묵직한">묵직한</option>
+                                    <option value="쿡쿡">쿡쿡</option>
+                                    <option value="찌릿">찌릿</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 기분 -->
+                    <div class="record-group">
+                        <div class="record-label">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                                <line x1="9" y1="9" x2="9.01" y2="9"/>
+                                <line x1="15" y1="9" x2="15.01" y2="9"/>
+                            </svg>
+                            기분
+                        </div>
+                        <div class="record-row">
+                            <div class="record-select-wrapper">
+                                <label class="record-sub-label">상태</label>
+                                <select class="record-select" id="moodState">
+                                    <option value="">선택</option>
+                                    <option value="좋음">좋음 😊</option>
+                                    <option value="보통">보통 😐</option>
+                                    <option value="우울">우울 😢</option>
+                                </select>
+                            </div>
+                            <div class="record-select-wrapper">
+                                <label class="record-sub-label">활력</label>
+                                <select class="record-select" id="moodEnergy">
+                                    <option value="">선택</option>
+                                    <option value="활발">활발</option>
+                                    <option value="보통">보통</option>
+                                    <option value="피곤">피곤</option>
+                                </select>
+                            </div>
+                            <div class="record-select-wrapper">
+                                <label class="record-sub-label">감정</label>
+                                <select class="record-select" id="moodEmotion">
+                                    <option value="">선택</option>
+                                    <option value="평온">평온</option>
+                                    <option value="불안">불안</option>
+                                    <option value="짜증">짜증</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 증상 (체크박스) -->
+                <div class="symptoms-section">
+                    <div class="record-label">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                        증상
+                    </div>
+                    <div class="symptoms-grid">
+                        <label class="symptom-checkbox">
+                            <input type="checkbox" name="symptom" value="두통">
+                            <span>두통</span>
+                        </label>
+                        <label class="symptom-checkbox">
+                            <input type="checkbox" name="symptom" value="메스꺼움">
+                            <span>메스꺼움</span>
+                        </label>
+                        <label class="symptom-checkbox">
+                            <input type="checkbox" name="symptom" value="복통">
+                            <span>복통</span>
+                        </label>
+                        <label class="symptom-checkbox">
+                            <input type="checkbox" name="symptom" value="피로">
+                            <span>피로</span>
+                        </label>
+                        <label class="symptom-checkbox">
+                            <input type="checkbox" name="symptom" value="어지러움">
+                            <span>어지러움</span>
+                        </label>
+                        <label class="symptom-checkbox">
+                            <input type="checkbox" name="symptom" value="부종">
+                            <span>부종</span>
+                        </label>
+                        <label class="symptom-checkbox">
+                            <input type="checkbox" name="symptom" value="여드름">
+                            <span>여드름</span>
+                        </label>
+                        <label class="symptom-checkbox">
+                            <input type="checkbox" name="symptom" value="식욕변화">
+                            <span>식욕변화</span>
+                        </label>
+                        <label class="symptom-checkbox">
+                            <input type="checkbox" name="symptom" value="가슴통증">
+                            <span>가슴통증</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="record-actions">
+                    <button class="record-btn cancel" onclick="clearRecordForm()">취소</button>
+                    <button class="record-btn save" onclick="saveRecord()">저장하기</button>
+                </div>
+                </div>
+            </section>
+
+            <!-- 상단 영역: 캘린더 + 상태 -->
+            <div class="content-grid top-row" style="grid-template-columns: 1fr 320px;">
+                <div class="content-left">
+                    <!-- 캘린더 -->
+                    <section class="calendar-grid-section">
+                        <div class="calendar-header-bar">
+                            <div class="calendar-month" id="currentMonth">2025년 12월</div>
+                            <div class="calendar-nav">
+                                <button class="nav-btn" onclick="changeMonth(-1)">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="m15 18-6-6 6-6"/>
+                                    </svg>
+                                </button>
+                                <button class="nav-btn" onclick="changeMonth(1)">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="m9 18 6-6-6-6"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="calendar-body">
+                            <div class="calendar-weekdays">
+                                <div class="weekday">일</div>
+                                <div class="weekday">월</div>
+                                <div class="weekday">화</div>
+                                <div class="weekday">수</div>
+                                <div class="weekday">목</div>
+                                <div class="weekday">금</div>
+                                <div class="weekday">토</div>
+                            </div>
+                            <div class="calendar-days" id="calendarDays">
+                                <!-- JavaScript로 동적 생성 -->
+                            </div>
+                        </div>
+                        <div class="legend">
+                            <div class="legend-item">
+                                <div class="legend-dot today"></div>
+                                <span>오늘</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-dot period"></div>
+                                <span>생리</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-dot fertile"></div>
+                                <span>가임기</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-dot ovulation"></div>
+                                <span>배란일</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="content-right">
+                    <!-- 상태 카드 -->
+                    <section class="cycle-status-card">
+                        <div class="status-hero">
+                            <div class="status-phase" id="statusPhase">현재 주기</div>
+                            <div class="status-day-number" id="statusDay">-</div>
+                            <div class="status-day-label">일차</div>
+                            <div class="status-next">
+                                <span>다음 생리까지</span>
+                                <span class="status-next-value" id="statusNext">-일</span>
+                            </div>
+                        </div>
+
+                        <div class="status-stats">
+                            <div class="status-stat">
+                                <div class="status-stat-value" id="avgCycleLength">28</div>
+                                <div class="status-stat-label">평균 주기(일)</div>
+                            </div>
+                            <div class="status-stat">
+                                <div class="status-stat-value" id="totalRecords">0</div>
+                                <div class="status-stat-label">기록 횟수</div>
+                            </div>
+                        </div>
+
+                        <div class="tip-card-section">
+                            <div class="tip-content">
+                                <span class="tip-icon" id="tipIcon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                    </svg>
+                                </span>
+                                <div class="tip-text">
+                                    <h4 id="tipTitle">오늘의 팁</h4>
+                                    <p id="tipText">생리 시작일을 기록하면 더 정확한 예측이 가능해요.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quick-record-section">
+                            <button class="quick-record-btn" onclick="openRecordModal()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                </svg>
+                                오늘 기록하기
+                            </button>
+                        </div>
+
+                        <div class="recent-records-section">
+                            <div class="recent-header">
+                                <h4 class="recent-title">최근 기록</h4>
+                                <button class="reset-btn" onclick="resetRecords()" title="기록 초기화">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M3 6h18"/>
+                                        <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="record-list" id="recentRecordsList">
+                                <div class="record-item">
+                                    <div class="record-dot"></div>
+                                    <span class="record-date">기록이 없습니다</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- 하단 정보 카드 -->
+            <div class="info-cards-grid">
+                <!-- 주기 이해 -->
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <span class="info-card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 3v18h18"/>
+                                <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/>
+                            </svg>
+                        </span>
+                        <span class="info-card-title">생리 주기 이해하기</span>
+                    </div>
+                    <div class="info-card-body">
+                        <div class="info-item">
+                            <span class="info-label">평균 주기</span>
+                            <span class="info-value">21~35일 (평균 28일)</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">생리 기간</span>
+                            <span class="info-value">3~7일 (평균 5일)</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">배란일</span>
+                            <span class="info-value">다음 생리 약 14일 전</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">가임기</span>
+                            <span class="info-value">배란일 전후 5~6일</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 주기별 건강 팁 -->
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <span class="info-card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                        </span>
+                        <span class="info-card-title">주기별 건강 관리</span>
+                    </div>
+                    <div class="info-card-body">
+                        <div class="phase-tip">
+                            <span class="phase-badge period">생리 중</span>
+                            <p>철분 섭취, 충분한 휴식, 따뜻하게 유지</p>
+                        </div>
+                        <div class="phase-tip">
+                            <span class="phase-badge follicular">여포기</span>
+                            <p>에너지 UP! 운동과 활동적인 일에 좋아요</p>
+                        </div>
+                        <div class="phase-tip">
+                            <span class="phase-badge ovulation">배란기</span>
+                            <p>가장 활기찬 시기, 임신 계획 시 중요</p>
+                        </div>
+                        <div class="phase-tip">
+                            <span class="phase-badge luteal">황체기</span>
+                            <p>PMS 주의, 마그네슘과 비타민 B6 섭취</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 병원 방문 신호 -->
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <span class="info-card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 21h18"/>
+                                <path d="M5 21V7l8-4v18"/>
+                                <path d="M19 21V11l-6-4"/>
+                                <path d="M9 9v.01"/>
+                                <path d="M9 12v.01"/>
+                                <path d="M9 15v.01"/>
+                                <path d="M9 18v.01"/>
+                            </svg>
+                        </span>
+                        <span class="info-card-title">이럴 때 병원에 가세요</span>
+                    </div>
+                    <div class="info-card-body">
+                        <ul class="warning-list">
+                            <li>주기가 21일 미만이거나 35일 이상일 때</li>
+                            <li>생리량이 갑자기 많이 늘거나 줄었을 때</li>
+                            <li>일상생활이 힘들 정도의 심한 생리통</li>
+                            <li>생리 기간 외 출혈이 있을 때</li>
+                            <li>3개월 이상 생리가 없을 때</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="disclaimer">
+                ※ 이 정보는 일반적인 참고용이며, 개인의 건강 상태에 따라 다를 수 있습니다. 정확한 진단과 치료는 전문 의료진과 상담하세요.
+            </div>
+        </div>
+    </main>
+
+    <!-- 기록 모달 -->
+    <div class="record-modal" id="recordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-header-content">
+                    <div class="modal-header-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                            <path d="M9 16l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="modal-title">오늘 상태 기록</h2>
+                        <p class="modal-subtitle" id="recordDate">2025년 12월 18일</p>
+                    </div>
+                </div>
+                <button class="modal-close" onclick="closeRecordModal()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="step-progress" id="stepProgress">
+                <div class="step-indicator active" data-step="1">
+                    <div class="step-num"><span>1</span></div>
+                </div>
+                <div class="step-line"></div>
+                <div class="step-indicator" data-step="2">
+                    <div class="step-num"><span>2</span></div>
+                </div>
+                <div class="step-line"></div>
+                <div class="step-indicator" data-step="3">
+                    <div class="step-num"><span>3</span></div>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <!-- Step 1: 카테고리 선택 -->
+                <div class="record-step" id="recordStep1">
+                    <p class="step-label">무엇을 기록할까요?</p>
+                    <div class="record-categories">
+                        <div class="record-category" data-category="period" onclick="selectCategory('period')">
+                            <div class="category-icon-wrap">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                                </svg>
+                            </div>
+                            <span class="category-text">생리</span>
+                            <span class="category-desc">시작일, 양, 색상</span>
+                        </div>
+                        <div class="record-category" data-category="pain" onclick="selectCategory('pain')">
+                            <div class="category-icon-wrap">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                                </svg>
+                            </div>
+                            <span class="category-text">통증</span>
+                            <span class="category-desc">생리통, 두통 등</span>
+                        </div>
+                        <div class="record-category" data-category="mood" onclick="selectCategory('mood')">
+                            <div class="category-icon-wrap">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                                    <line x1="9" y1="9" x2="9.01" y2="9"/>
+                                    <line x1="15" y1="9" x2="15.01" y2="9"/>
+                                </svg>
+                            </div>
+                            <span class="category-text">기분</span>
+                            <span class="category-desc">감정 상태 기록</span>
+                        </div>
+                        <div class="record-category" data-category="symptom" onclick="selectCategory('symptom')">
+                            <div class="category-icon-wrap">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                                </svg>
+                            </div>
+                            <span class="category-text">증상</span>
+                            <span class="category-desc">피로, 부종 등</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: 상세 선택 -->
+                <div class="record-step" id="recordStep2" style="display: none;">
+                    <button class="step-back" onclick="goBackToStep1()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+                        이전 단계
+                    </button>
+                    <p class="step-label" id="step2Label">상세 선택</p>
+                    <div class="record-details" id="recordDetails"></div>
+                </div>
+
+                <!-- Step 3: 강도 선택 -->
+                <div class="record-step" id="recordStep3" style="display: none;">
+                    <button class="step-back" onclick="goBackToStep2()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+                        이전 단계
+                    </button>
+                    <p class="step-label" id="step3Label">강도를 선택해주세요</p>
+                    <div class="intensity-selector" id="intensitySelector"></div>
+                    <button class="record-submit" onclick="submitDetailedRecord()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                            <polyline points="17 21 17 13 7 13 7 21"/>
+                            <polyline points="7 3 7 8 15 8"/>
+                        </svg>
+                        저장하기
+                    </button>
+                </div>
+
+                <!-- 성공 화면 -->
+                <div class="record-step record-success" id="recordSuccess" style="display: none;">
+                    <div class="success-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <h3 class="success-title">기록이 저장되었습니다</h3>
+                    <p class="success-desc">오늘의 건강 상태가 기록되었어요</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 로그인 모달 -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content gov-modal">
+            <span class="modal-close" onclick="closeModal('loginModal')">&times;</span>
+            <h2 class="modal-title">로그인</h2>
+            <form id="loginForm" class="gov-form">
+                <div class="form-group">
+                    <label>이메일</label>
+                    <input type="email" id="loginEmail" placeholder="이메일을 입력하세요" required>
+                </div>
+                <div class="form-group">
+                    <label>비밀번호</label>
+                    <input type="password" id="loginPassword" placeholder="비밀번호를 입력하세요" required>
+                </div>
+                <button type="submit" class="gov-submit-btn">로그인</button>
+                <div class="auth-divider"><span>또는</span></div>
+                <button type="button" class="google-btn" onclick="loginWithGoogle()">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+                    Google로 로그인
+                </button>
+                <p class="auth-footer">아직 계정이 없으신가요? <a href="#" onclick="switchToSignup()">회원가입</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- 푸터 -->
+    <footer class="gov-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-info">
+                    <h3>삼신할매</h3>
+                    <p>임신 준비부터 출산까지, 당신의 든든한 가이드</p>
+                    <p class="footer-contact">문의: 114samsin@gmail.com | 운영시간: 평일 09:00~18:00</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-link-group">
+                        <h4>서비스</h4>
+                        <a href="policies.html">지원금 찾기</a>
+                        <a href="hospitals.html">병원 찾기</a>
+                        <a href="guide.html">선택 가이드</a>
+                    </div>
+                    <div class="footer-link-group">
+                        <h4>할매의 사랑방</h4>
+                        <a href="community.html">게시판</a>
+                        <a href="news.html">소식</a>
+                    </div>
+                    <div class="footer-link-group">
+                        <h4>관련 사이트</h4>
+                        <a href="https://gov.kr" target="_blank">정부24</a>
+                        <a href="https://www.bokjiro.go.kr" target="_blank">복지로</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 삼신할매. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">이용약관</a>
+                    <a href="#">개인정보처리방침</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 스크립트 -->
+    <script src="modal.js"></script>
+    <script src="signup-modal.js"></script>
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script>
+        let currentDate = new Date();
+        let lastPeriodDate = null;
+        let cycleLength = 28;
+        let periodLength = 5;
+        let selectedRecordType = null;
+
+        // 초기화
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedDate = localStorage.getItem('lastPeriodDate');
+            if (savedDate) {
+                lastPeriodDate = new Date(savedDate);
+            }
+
+            updateUtilityBar();
+            renderCalendar();
+            updateStatus();
+            loadRecentRecords();
+            updateHeaderStats();
+        });
+
+        function updateUtilityBar() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const utilityRight = document.getElementById('utilityRight');
+            if (!utilityRight) return;
+
+            if (isLoggedIn) {
+                utilityRight.innerHTML = `
+                    <a href="favorites.html" class="utility-link">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                        관심 지원금
+                    </a>
+                    <span class="utility-divider">|</span>
+                    <a href="mypage.html" class="utility-link">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        내 정보
+                    </a>
+                    <span class="utility-divider">|</span>
+                    <button class="utility-link" onclick="logout()">로그아웃</button>
+                `;
+            } else {
+                utilityRight.innerHTML = `
+                    <button class="utility-link" onclick="openModal('loginModal')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                        로그인
+                    </button>
+                    <span class="utility-divider">|</span>
+                    <button class="utility-link" onclick="openModal('signupModal')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                        회원가입
+                    </button>
+                `;
+            }
+        }
+
+        function updateHeaderStats() {
+            let records = JSON.parse(localStorage.getItem('cycleRecords') || '[]');
+            if (!Array.isArray(records)) records = [];
+
+            document.getElementById('totalRecords').textContent = records.length;
+            document.getElementById('avgCycleLength').textContent = cycleLength;
+        }
+
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+
+            document.getElementById('currentMonth').textContent = `${year}년 ${month + 1}월`;
+
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const firstDayOfWeek = firstDay.getDay();
+            const daysInMonth = lastDay.getDate();
+
+            const calendarDays = document.getElementById('calendarDays');
+            calendarDays.innerHTML = '';
+
+            const today = new Date();
+
+            for (let i = 0; i < firstDayOfWeek; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'calendar-day empty';
+                calendarDays.appendChild(emptyDay);
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+
+                const dayOfWeek = (firstDayOfWeek + day - 1) % 7;
+                if (dayOfWeek === 0) dayElement.classList.add('sunday');
+                if (dayOfWeek === 6) dayElement.classList.add('saturday');
+
+                if (today.getFullYear() === year && today.getMonth() === month && today.getDate() === day) {
+                    dayElement.classList.add('today');
+                }
+
+                if (lastPeriodDate) {
+                    const currentDay = new Date(year, month, day);
+                    const daysSince = Math.floor((currentDay - lastPeriodDate) / (1000 * 60 * 60 * 24));
+
+                    if (daysSince >= 0) {
+                        const cycleDay = (daysSince % cycleLength) + 1;
+
+                        if (cycleDay <= periodLength) {
+                            dayElement.classList.add('period');
+                        } else if (cycleDay >= 12 && cycleDay <= 16 && cycleDay !== 14) {
+                            dayElement.classList.add('fertile');
+                        } else if (cycleDay === 14) {
+                            dayElement.classList.add('ovulation');
+                        }
+                    }
+                }
+
+                dayElement.innerHTML = `<span>${day}</span>`;
+                dayElement.onclick = () => handleDayClick(year, month, day);
+                calendarDays.appendChild(dayElement);
+            }
+        }
+
+        // 팁 아이콘 SVG 정의
+        const tipSvgIcons = {
+            calendar: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+            droplet: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
+            sparkle: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/></svg>',
+            star: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+            alert: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+            smile: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>',
+            lightbulb: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>'
+        };
+
+        function updateStatus() {
+            if (!lastPeriodDate) {
+                document.getElementById('statusPhase').textContent = '시작하기';
+                document.getElementById('statusDay').textContent = '?';
+                document.getElementById('statusNext').textContent = '-';
+                document.getElementById('tipTitle').textContent = '생리일을 기록해주세요';
+                document.getElementById('tipText').textContent = '캘린더에서 생리 시작일을 클릭하거나 기록 버튼을 눌러주세요.';
+                document.getElementById('tipIcon').innerHTML = tipSvgIcons.calendar;
+                return;
+            }
+
+            const today = new Date();
+            const daysSince = Math.floor((today - lastPeriodDate) / (1000 * 60 * 60 * 24));
+            const cycleDay = (daysSince % cycleLength) + 1;
+            const daysUntilNext = cycleLength - (daysSince % cycleLength);
+
+            document.getElementById('statusDay').textContent = cycleDay;
+            document.getElementById('statusNext').textContent = `${daysUntilNext}일`;
+
+            let phase, tipIconKey, tipTitle, tipText;
+
+            if (cycleDay <= 5) {
+                phase = '생리 중';
+                tipIconKey = 'droplet';
+                tipTitle = '충분히 쉬세요';
+                tipText = '따뜻한 물과 가벼운 스트레칭이 도움이 돼요. 철분이 풍부한 음식을 드세요.';
+            } else if (cycleDay >= 12 && cycleDay <= 16) {
+                phase = '가임기';
+                tipIconKey = 'sparkle';
+                tipTitle = '가임기 기간이에요';
+                tipText = '임신 가능성이 가장 높은 시기예요. 계획에 따라 준비하세요.';
+            } else if (cycleDay === 14) {
+                phase = '배란일';
+                tipIconKey = 'star';
+                tipTitle = '오늘은 배란일';
+                tipText = '배란통이 느껴질 수 있어요. 임신 계획 시 중요한 날이에요.';
+            } else if (cycleDay >= 22) {
+                phase = '생리 임박';
+                tipIconKey = 'alert';
+                tipTitle = 'PMS 주의';
+                tipText = '생리가 곧 시작될 수 있어요. 생리용품을 미리 챙겨두세요.';
+            } else {
+                phase = '안정기';
+                tipIconKey = 'smile';
+                tipTitle = '컨디션 좋은 시기';
+                tipText = '호르몬이 안정적인 시기예요. 운동이나 활동하기 좋아요.';
+            }
+
+            document.getElementById('statusPhase').textContent = phase;
+            document.getElementById('tipIcon').innerHTML = tipSvgIcons[tipIconKey];
+            document.getElementById('tipTitle').textContent = tipTitle;
+            document.getElementById('tipText').textContent = tipText;
+        }
+
+        function changeMonth(direction) {
+            currentDate.setMonth(currentDate.getMonth() + direction);
+            renderCalendar();
+        }
+
+        function handleDayClick(year, month, day) {
+            const selectedDate = new Date(year, month, day);
+            const dateStr = `${month + 1}월 ${day}일`;
+
+            if (confirm(`${dateStr}을 생리 시작일로 기록할까요?`)) {
+                lastPeriodDate = selectedDate;
+                localStorage.setItem('lastPeriodDate', selectedDate.toISOString());
+                saveRecord('period-start', selectedDate);
+                renderCalendar();
+                updateStatus();
+                loadRecentRecords();
+                updateHeaderStats();
+            }
+        }
+
+        // 상세 기록 모달 관련
+        let currentCategory = null;
+        let currentDetail = null;
+        let currentIntensity = null;
+
+        // SVG 아이콘 정의
+        const svgIcons = {
+            // 생리 관련
+            'period-start': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>',
+            'period-end': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>',
+            'period-light': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
+            'period-normal': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/><path d="M12 8v8"/></svg>',
+            'period-heavy': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>',
+            // 통증 관련
+            'cramps': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><circle cx="12" cy="16" r="1"/></svg>',
+            'headache': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 15s1.5-2 4-2 4 2 4 2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg>',
+            'backpain': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v8"/><path d="M12 14v8"/><path d="M8 6l4 4 4-4"/><path d="M8 18l4-4 4 4"/></svg>',
+            'breast-pain': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+            // 기분 관련
+            'mood-happy': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>',
+            'mood-calm': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14h8"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>',
+            'mood-sensitive': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 15s1.5-2 4-2 4 2 4 2"/><path d="M9 9l-.5 1"/><path d="M15 9l.5 1"/></svg>',
+            'mood-irritable': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 15s1.5-2 4-2 4 2 4 2"/><path d="M7.5 8l3 1"/><path d="M16.5 8l-3 1"/></svg>',
+            'mood-anxious': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 15h8"/><path d="M9 9v1"/><path d="M15 9v1"/></svg>',
+            'mood-depressed': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 16s1.5-2 4-2 4 2 4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>',
+            // 증상 관련
+            'fatigue': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>',
+            'bloating': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="14" rx="8" ry="6"/><path d="M4 14v-3a8 8 0 0 1 16 0v3"/></svg>',
+            'acne': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="8" cy="10" r="1"/><circle cx="16" cy="10" r="1"/><circle cx="12" cy="15" r="1"/></svg>',
+            'appetite-high': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>',
+            'appetite-low': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="8" y1="12" x2="12" y2="12"/></svg>',
+            'insomnia': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+            'nausea': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 15s1.5 2 4 2 4-2 4-2"/><path d="M9 9l1 1"/><path d="M15 9l-1 1"/><path d="M9 11l1-1"/><path d="M15 11l-1-1"/></svg>'
+        };
+
+        const detailOptions = {
+            period: {
+                label: '생리 상태',
+                hasIntensity: false,
+                options: [
+                    { type: 'period-start', text: '생리 시작', desc: '오늘 생리가 시작됐어요' },
+                    { type: 'period-end', text: '생리 끝', desc: '오늘 생리가 끝났어요' },
+                    { type: 'period-light', text: '양 적음', desc: '생리량이 적어요' },
+                    { type: 'period-normal', text: '양 보통', desc: '생리량이 평소와 비슷해요' },
+                    { type: 'period-heavy', text: '양 많음', desc: '생리량이 많아요' }
+                ]
+            },
+            pain: {
+                label: '어디가 아프세요?',
+                hasIntensity: true,
+                options: [
+                    { type: 'cramps', text: '생리통', desc: '아랫배 통증' },
+                    { type: 'headache', text: '두통', desc: '머리가 아파요' },
+                    { type: 'backpain', text: '허리 통증', desc: '허리가 아파요' },
+                    { type: 'breast-pain', text: '가슴 통증', desc: '가슴이 뻐근해요' }
+                ],
+                intensityLabels: [
+                    { level: 1, label: '약함', desc: '일상에 지장 없음' },
+                    { level: 2, label: '조금', desc: '신경은 쓰이지만 괜찮음' },
+                    { level: 3, label: '보통', desc: '불편하지만 참을만함' },
+                    { level: 4, label: '심함', desc: '일상이 힘들어요' },
+                    { level: 5, label: '매우 심함', desc: '아무것도 못하겠어요' }
+                ]
+            },
+            mood: {
+                label: '오늘 기분이 어때요?',
+                hasIntensity: false,
+                options: [
+                    { type: 'mood-happy', text: '기분 좋음', desc: '활기차고 좋아요' },
+                    { type: 'mood-calm', text: '평온함', desc: '차분하고 안정적이에요' },
+                    { type: 'mood-sensitive', text: '예민함', desc: '작은 일에도 눈물이 나요' },
+                    { type: 'mood-irritable', text: '짜증남', desc: '쉽게 화가 나요' },
+                    { type: 'mood-anxious', text: '불안함', desc: '걱정이 많고 불안해요' },
+                    { type: 'mood-depressed', text: '우울함', desc: '기분이 가라앉아요' }
+                ]
+            },
+            symptom: {
+                label: '어떤 증상이 있나요?',
+                hasIntensity: true,
+                options: [
+                    { type: 'fatigue', text: '피로감', desc: '기운이 없어요' },
+                    { type: 'bloating', text: '복부 팽만', desc: '배가 부풀어올라요' },
+                    { type: 'acne', text: '피부 트러블', desc: '여드름이 났어요' },
+                    { type: 'appetite-high', text: '식욕 증가', desc: '자꾸 먹고 싶어요' },
+                    { type: 'appetite-low', text: '식욕 감소', desc: '입맛이 없어요' },
+                    { type: 'insomnia', text: '수면 장애', desc: '잠을 잘 못 자요' },
+                    { type: 'nausea', text: '메스꺼움', desc: '속이 울렁거려요' }
+                ],
+                intensityLabels: [
+                    { level: 1, label: '약함', desc: '조금 느껴져요' },
+                    { level: 2, label: '조금', desc: '신경 쓰이는 정도' },
+                    { level: 3, label: '보통', desc: '불편해요' },
+                    { level: 4, label: '심함', desc: '많이 힘들어요' },
+                    { level: 5, label: '매우 심함', desc: '일상이 어려워요' }
+                ]
+            }
+        };
+
+        function openRecordModal() {
+            document.getElementById('recordModal').classList.add('active');
+            resetRecordModal();
+            const today = new Date();
+            const dateStr = `${today.getFullYear()}년 ${today.getMonth() + 1}월 ${today.getDate()}일`;
+            document.getElementById('recordDate').textContent = dateStr;
+        }
+
+        function closeRecordModal() {
+            document.getElementById('recordModal').classList.remove('active');
+            resetRecordModal();
+        }
+
+        function resetRecordModal() {
+            currentCategory = null;
+            currentDetail = null;
+            currentIntensity = null;
+            document.getElementById('recordStep1').style.display = 'block';
+            document.getElementById('recordStep2').style.display = 'none';
+            document.getElementById('recordStep3').style.display = 'none';
+            document.getElementById('recordSuccess').style.display = 'none';
+            updateStepProgress(1);
+        }
+
+        function updateStepProgress(step) {
+            const indicators = document.querySelectorAll('.step-indicator');
+            const lines = document.querySelectorAll('.step-line');
+
+            indicators.forEach((indicator, index) => {
+                indicator.classList.remove('active', 'completed');
+                if (index + 1 < step) {
+                    indicator.classList.add('completed');
+                } else if (index + 1 === step) {
+                    indicator.classList.add('active');
+                }
+            });
+
+            lines.forEach((line, index) => {
+                line.classList.remove('completed');
+                if (index + 1 < step) {
+                    line.classList.add('completed');
+                }
+            });
+        }
+
+        function selectCategory(category) {
+            currentCategory = category;
+            const options = detailOptions[category];
+
+            document.getElementById('step2Label').textContent = options.label;
+
+            const detailsContainer = document.getElementById('recordDetails');
+            detailsContainer.innerHTML = options.options.map(opt => `
+                <div class="detail-option" onclick="selectDetail('${opt.type}', ${options.hasIntensity})">
+                    <div class="detail-icon-wrap">
+                        ${svgIcons[opt.type] || '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>'}
+                    </div>
+                    <div class="detail-content">
+                        <span class="detail-text">${opt.text}</span>
+                        <span class="detail-desc">${opt.desc}</span>
+                    </div>
+                    <div class="detail-check">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('recordStep1').style.display = 'none';
+            document.getElementById('recordStep2').style.display = 'block';
+            updateStepProgress(2);
+        }
+
+        function selectDetail(type, hasIntensity) {
+            currentDetail = type;
+
+            document.querySelectorAll('.detail-option').forEach(opt => opt.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+
+            if (hasIntensity) {
+                const options = detailOptions[currentCategory];
+                const selectedOption = options.options.find(o => o.type === type);
+
+                document.getElementById('step3Label').textContent = `${selectedOption.text} 강도`;
+
+                const intensityContainer = document.getElementById('intensitySelector');
+                intensityContainer.innerHTML = options.intensityLabels.map(int => `
+                    <div class="intensity-option" data-level="${int.level}" onclick="selectIntensity(${int.level})">
+                        <div class="intensity-bar">
+                            <div class="intensity-dot"></div>
+                            <div class="intensity-dot"></div>
+                            <div class="intensity-dot"></div>
+                            <div class="intensity-dot"></div>
+                            <div class="intensity-dot"></div>
+                        </div>
+                        <div class="intensity-text">
+                            <div class="intensity-label">${int.label}</div>
+                            <div class="intensity-desc">${int.desc}</div>
+                        </div>
+                    </div>
+                `).join('');
+
+                document.getElementById('recordStep2').style.display = 'none';
+                document.getElementById('recordStep3').style.display = 'block';
+                updateStepProgress(3);
+            } else {
+                submitDetailedRecord();
+            }
+        }
+
+        function selectIntensity(level) {
+            currentIntensity = level;
+            document.querySelectorAll('.intensity-option').forEach(opt => opt.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+        }
+
+        function goBackToStep1() {
+            document.getElementById('recordStep1').style.display = 'block';
+            document.getElementById('recordStep2').style.display = 'none';
+            currentCategory = null;
+            currentDetail = null;
+            updateStepProgress(1);
+        }
+
+        function goBackToStep2() {
+            document.getElementById('recordStep2').style.display = 'block';
+            document.getElementById('recordStep3').style.display = 'none';
+            currentIntensity = null;
+            updateStepProgress(2);
+        }
+
+        function submitDetailedRecord() {
+            if (!currentDetail) {
+                alert('항목을 선택해주세요.');
+                return;
+            }
+
+            if (detailOptions[currentCategory].hasIntensity && !currentIntensity) {
+                alert('강도를 선택해주세요.');
+                return;
+            }
+
+            const today = new Date();
+
+            if (currentDetail === 'period-start') {
+                lastPeriodDate = today;
+                localStorage.setItem('lastPeriodDate', today.toISOString());
+            }
+
+            saveDetailedRecord(currentDetail, currentIntensity, today);
+
+            document.getElementById('recordStep1').style.display = 'none';
+            document.getElementById('recordStep2').style.display = 'none';
+            document.getElementById('recordStep3').style.display = 'none';
+            document.getElementById('recordSuccess').style.display = 'block';
+
+            renderCalendar();
+            updateStatus();
+            loadRecentRecords();
+            updateHeaderStats();
+
+            setTimeout(() => {
+                closeRecordModal();
+            }, 1500);
+        }
+
+        const allTypeLabels = {
+            'period-start': '생리 시작',
+            'period-end': '생리 끝',
+            'period-light': '생리량 적음',
+            'period-normal': '생리량 보통',
+            'period-heavy': '생리량 많음',
+            'cramps': '생리통',
+            'headache': '두통',
+            'backpain': '허리 통증',
+            'breast-pain': '가슴 통증',
+            'mood-happy': '기분 좋음',
+            'mood-calm': '평온함',
+            'mood-sensitive': '예민함',
+            'mood-irritable': '짜증남',
+            'mood-anxious': '불안함',
+            'mood-depressed': '우울함',
+            'fatigue': '피로감',
+            'bloating': '복부 팽만',
+            'acne': '피부 트러블',
+            'appetite-high': '식욕 증가',
+            'appetite-low': '식욕 감소',
+            'insomnia': '수면 장애',
+            'nausea': '메스꺼움'
+        };
+
+        function saveDetailedRecord(type, intensity, date) {
+            let records = JSON.parse(localStorage.getItem('cycleRecords') || '[]');
+            if (!Array.isArray(records)) records = [];
+
+            records.push({
+                type: type,
+                intensity: intensity,
+                date: date.toISOString(),
+                timestamp: Date.now()
+            });
+
+            localStorage.setItem('cycleRecords', JSON.stringify(records));
+        }
+
+        function saveRecordSimple(type, date) {
+            saveDetailedRecord(type, null, date);
+        }
+
+        function loadRecentRecords() {
+            let records = JSON.parse(localStorage.getItem('cycleRecords') || '[]');
+            if (!Array.isArray(records)) records = [];
+
+            const container = document.getElementById('recentRecordsList');
+
+            if (records.length === 0) {
+                container.innerHTML = `
+                    <div class="record-item">
+                        <div class="record-dot"></div>
+                        <span class="record-date">기록이 없습니다</span>
+                    </div>
+                `;
+                return;
+            }
+
+            const sorted = records.sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
+
+            container.innerHTML = sorted.map(record => {
+                const date = new Date(record.date);
+                const dateStr = `${date.getMonth() + 1}/${date.getDate()}`;
+                
+                // 기록 요약 생성 (한글로)
+                let summary = [];
+                if (record.period && record.period.amount) {
+                    summary.push(`생리(${record.period.amount})`);
+                }
+                if (record.pain && record.pain.location) {
+                    summary.push(`${record.pain.location} ${record.pain.level || ''}`);
+                }
+                if (record.mood && record.mood.state) {
+                    summary.push(`기분: ${record.mood.state}`);
+                }
+                if (record.symptoms && record.symptoms.length > 0) {
+                    summary.push(record.symptoms.slice(0, 2).join(', '));
+                }
+                
+                // 기존 형식 호환
+                if (record.type && !record.period) {
+                    const typeLabel = allTypeLabels[record.type] || record.type;
+                    summary = [typeLabel + (record.intensity ? ` (${record.intensity})` : '')];
+                }
+
+                return `
+                    <div class="record-item">
+                        <div class="record-dot"></div>
+                        <span class="record-date">${dateStr}</span>
+                        <span class="record-type">${summary.join(' · ') || '기록됨'}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function resetRecords() {
+            if (confirm('모든 기록을 삭제하시겠습니까?')) {
+                localStorage.removeItem('cycleRecords');
+                localStorage.removeItem('lastPeriodDate');
+                lastPeriodDate = null;
+                renderCalendar();
+                updateStatus();
+                loadRecentRecords();
+                updateHeaderStats();
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('user');
+            localStorage.removeItem('authState');
+            window.location.reload();
+        }
+
+        
+        // 오늘 기록하기 토글
+        function toggleRecordSection() {
+            const section = document.querySelector('.today-record-section');
+            const content = document.getElementById('recordContent');
+            const btn = document.getElementById('toggleRecordBtn');
+            if (content.style.display === 'none') {
+                content.style.display = 'block';
+                btn.style.transform = 'rotate(180deg)';
+                section.classList.remove('collapsed');
+            } else {
+                content.style.display = 'none';
+                btn.style.transform = 'rotate(0deg)';
+                section.classList.add('collapsed');
+            }
+        }
+
+        // 최근 기록 한글 레이블 매핑
+        const labelMapping = {
+            'periodDate': '생리 시작일',
+            'periodAmount': '생리양',
+            'periodColor': '생리 색상',
+            'painLocation': '통증 부위',
+            'painLevel': '통증 정도',
+            'painType': '통증 타입',
+            'moodState': '기분 상태',
+            'moodEnergy': '활력',
+            'moodEmotion': '감정'
+        };
+
+        function switchToSignup() { closeModal('loginModal'); openModal('signupModal'); }
+        function switchToLogin() { closeModal('signupModal'); openModal('loginModal'); }
+
+        // 오늘 기록하기 함수들
+        function clearRecordForm() {
+            // 입력 필드 초기화
+            document.getElementById('periodDate').value = '';
+            document.getElementById('periodAmount').value = '';
+            document.getElementById('periodColor').value = '';
+            document.getElementById('painLocation').value = '';
+            document.getElementById('painLevel').value = '';
+            document.getElementById('painType').value = '';
+            document.getElementById('moodState').value = '';
+            document.getElementById('moodEnergy').value = '';
+            document.getElementById('moodEmotion').value = '';
+
+            // 체크박스 초기화
+            document.querySelectorAll('input[name="symptom"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+        }
+
+        function saveRecord() {
+            // 데이터 수집
+            const record = {
+                date: document.getElementById('periodDate').value || new Date().toISOString().split('T')[0],
+                period: {
+                    date: document.getElementById('periodDate').value,
+                    amount: document.getElementById('periodAmount').value,
+                    color: document.getElementById('periodColor').value
+                },
+                pain: {
+                    location: document.getElementById('painLocation').value,
+                    level: document.getElementById('painLevel').value,
+                    type: document.getElementById('painType').value
+                },
+                mood: {
+                    state: document.getElementById('moodState').value,
+                    energy: document.getElementById('moodEnergy').value,
+                    emotion: document.getElementById('moodEmotion').value
+                },
+                symptoms: Array.from(document.querySelectorAll('input[name="symptom"]:checked')).map(cb => cb.value)
+            };
+
+            // 로컬 스토리지에 저장
+            let records = JSON.parse(localStorage.getItem('cycleRecords') || '[]');
+            records.push(record);
+            localStorage.setItem('cycleRecords', JSON.stringify(records));
+
+            // 생리 시작일이 입력되었다면 캘린더 업데이트
+            if (record.period.date) {
+                lastPeriodDate = new Date(record.period.date);
+                localStorage.setItem('lastPeriodDate', record.period.date);
+                renderCalendar();
+                updateStatus();
+            }
+
+            // 성공 메시지
+            alert('오늘의 기록이 저장되었습니다! ✨');
+
+            // 폼 초기화
+            clearRecordForm();
+
+            // 최근 기록 업데이트
+            loadRecentRecords();
+        }
+    </script>
+
+    <!-- 모바일 네비게이션 -->
+    <nav class="mobile-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            <span>홈</span>
+        </a>
+        <a href="my-stage.html" class="mobile-nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                <path d="M9 12l2 2 4-4"/>
+            </svg>
+            <span>내 단계</span>
+        </a>
+        <a href="cycle-calendar.html" class="mobile-nav-item active">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span>기록장</span>
+        </a>
+        <a href="guide.html" class="mobile-nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span>가이드</span>
+        </a>
+        <a href="community.html" class="mobile-nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            <span>사랑방</span>
+        </a>
+    </nav>
+</body>
+</html>

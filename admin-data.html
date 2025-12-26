@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>데이터 관리 - 삼신할매 관리자</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="home-logged-in.css">
+    <link rel="stylesheet" href="my-stage.css">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+</head>
+<body class="gov-portal">
+    <!-- 상단 유틸리티 바 -->
+    <div class="utility-bar">
+        <div class="utility-container">
+            <div class="utility-left">
+                <span class="utility-text">삼신할매 관리자 시스템</span>
+            </div>
+            <div class="utility-right" id="utilityRight">
+                <a href="admin.html" class="utility-link">대시보드</a>
+                <span class="utility-divider">|</span>
+                <a href="index.html" class="utility-link">홈으로</a>
+                <span class="utility-divider">|</span>
+                <button class="utility-link" onclick="logout()">로그아웃</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 메인 헤더 -->
+    <header class="gov-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="admin.html">
+                    <div class="logo-text">
+                        <h1>삼신할매</h1>
+                        <span class="logo-sub">관리자</span>
+                    </div>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <a href="admin.html" class="nav-item">대시보드</a>
+                <a href="admin-users.html" class="nav-item">회원 관리</a>
+                <a href="admin-data.html" class="nav-item active">데이터 관리</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="gov-main">
+        <div class="gov-container">
+            <!-- 상단 배너 -->
+            <section class="stage-banner">
+                <div class="banner-left">
+                    <p class="greeting-time">DATA MANAGEMENT</p>
+                    <h1 class="greeting-name">데이터 관리</h1>
+                    <p class="stage-subtitle">지원금, 병원, 뉴스 데이터를 가져오고 관리합니다</p>
+                </div>
+            </section>
+
+            <!-- 데이터 가져오기 섹션 -->
+            <section class="data-import-section">
+                <h2 class="section-title">데이터 가져오기</h2>
+
+                <!-- 지원금 데이터 -->
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <div class="data-icon" style="background: linear-gradient(135deg, #3B82F6, #8B5CF6);">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                            </svg>
+                        </div>
+                        <div class="data-info">
+                            <h3>지원금 데이터</h3>
+                            <p class="data-count">현재: <span id="policyCount">0</span>개</p>
+                        </div>
+                    </div>
+                    <div class="data-card-body">
+                        <p class="data-description">policy-data.js 파일에서 지원금 데이터를 가져옵니다</p>
+                        <div class="data-actions">
+                            <button class="btn-primary" onclick="loadPolicyData()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7 10 12 15 17 10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                데이터 가져오기
+                            </button>
+                            <button class="btn-secondary" onclick="viewPolicyData()">미리보기</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 병원 데이터 -->
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <div class="data-icon" style="background: linear-gradient(135deg, #10B981, #059669);">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                        </div>
+                        <div class="data-info">
+                            <h3>병원 데이터</h3>
+                            <p class="data-count">현재: <span id="hospitalCount">0</span>개</p>
+                        </div>
+                    </div>
+                    <div class="data-card-body">
+                        <p class="data-description">hospital-data.js 파일에서 병원 데이터를 가져옵니다</p>
+                        <div class="data-actions">
+                            <button class="btn-primary" onclick="loadHospitalData()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7 10 12 15 17 10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                데이터 가져오기
+                            </button>
+                            <button class="btn-secondary" onclick="viewHospitalData()">미리보기</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 뉴스 데이터 -->
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <div class="data-icon" style="background: linear-gradient(135deg, #F59E0B, #D97706);">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+                            </svg>
+                        </div>
+                        <div class="data-info">
+                            <h3>뉴스 데이터</h3>
+                            <p class="data-count">현재: <span id="newsCount">0</span>개</p>
+                        </div>
+                    </div>
+                    <div class="data-card-body">
+                        <p class="data-description">news-data.js 파일에서 뉴스 데이터를 가져옵니다</p>
+                        <div class="data-actions">
+                            <button class="btn-primary" onclick="loadNewsData()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7 10 12 15 17 10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                데이터 가져오기
+                            </button>
+                            <button class="btn-secondary" onclick="viewNewsData()">미리보기</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 데이터 미리보기 모달 -->
+            <div id="previewModal" class="preview-modal" style="display: none;">
+                <div class="preview-content">
+                    <div class="preview-header">
+                        <h3 id="previewTitle">데이터 미리보기</h3>
+                        <button class="preview-close" onclick="closePreview()">&times;</button>
+                    </div>
+                    <div class="preview-body" id="previewBody">
+                        <!-- 데이터가 여기 표시됩니다 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="gov-footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 삼신할매 관리자. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 스크립트 -->
+    <script src="data.js"></script>
+    <script src="hospital-data.js"></script>
+    <script src="news-data.js"></script>
+
+    <script>
+        // 권한 체크
+        const ADMIN_EMAILS = ['jundj0388@gmail.com'];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+
+            // 관리자 권한 체크
+            if (isLoggedIn && user.email && ADMIN_EMAILS.includes(user.email)) {
+                user.role = 'admin';
+                localStorage.setItem('user', JSON.stringify(user));
+            }
+
+            const isAdmin = user.role === 'admin';
+
+            if (!isLoggedIn || !isAdmin) {
+                alert('관리자 권한이 필요합니다.');
+                window.location.href = 'admin.html';
+                return;
+            }
+
+            // 현재 데이터 개수 표시
+            updateDataCounts();
+        });
+
+        function logout() {
+            localStorage.removeItem('user');
+            localStorage.removeItem('isLoggedIn');
+            alert('로그아웃되었습니다.');
+            window.location.href = 'index.html';
+        }
+
+        // 현재 데이터 개수 업데이트
+        function updateDataCounts() {
+            const policies = JSON.parse(localStorage.getItem('policies') || '[]');
+            const hospitals = JSON.parse(localStorage.getItem('hospitals') || '[]');
+            const news = JSON.parse(localStorage.getItem('news') || '[]');
+
+            document.getElementById('policyCount').textContent = policies.length;
+            document.getElementById('hospitalCount').textContent = hospitals.length;
+            document.getElementById('newsCount').textContent = news.length;
+        }
+
+        // 지원금 데이터 가져오기
+        function loadPolicyData() {
+            if (!confirm('지원금 데이터를 가져오시겠습니까?\n기존 데이터는 덮어쓰여집니다.')) {
+                return;
+            }
+
+            try {
+                if (typeof supportPrograms !== 'undefined' && Array.isArray(supportPrograms)) {
+                    localStorage.setItem('policies', JSON.stringify(supportPrograms));
+                    alert(`지원금 데이터 ${supportPrograms.length}개를 성공적으로 가져왔습니다.`);
+                    updateDataCounts();
+                } else {
+                    alert('지원금 데이터를 찾을 수 없습니다.\ndata.js 파일을 확인해주세요.');
+                }
+            } catch (error) {
+                console.error('지원금 데이터 로드 오류:', error);
+                alert('지원금 데이터를 가져오는 중 오류가 발생했습니다.');
+            }
+        }
+
+        // 병원 데이터 가져오기
+        function loadHospitalData() {
+            if (!confirm('병원 데이터를 가져오시겠습니까?\n기존 데이터는 덮어쓰여집니다.')) {
+                return;
+            }
+
+            try {
+                // 새로운 hospitalData 구조 지원
+                if (typeof hospitalData !== 'undefined' && hospitalData.prePregnancyHospitals) {
+                    const allHospitals = hospitalData.prePregnancyHospitals.map(h => ({...h, category: 'prePregnancy'}));
+                    localStorage.setItem('hospitals', JSON.stringify(allHospitals));
+
+                    // 통계 정보 표시
+                    const stats = hospitalData.statistics || {};
+                    const infertilityCount = stats.infertilityDesignated || allHospitals.filter(h => h.infertilityDesignated).length;
+
+                    alert(`병원 데이터 ${allHospitals.length}개를 성공적으로 가져왔습니다.\n- 임신사전건강관리 기관: ${allHospitals.length}개\n- 난임시술 지정기관: ${infertilityCount}개`);
+                    updateDataCounts();
+                }
+                // 기존 hospitals 배열 구조 지원 (하위 호환)
+                else if (typeof hospitals !== 'undefined' && Array.isArray(hospitals)) {
+                    localStorage.setItem('hospitals', JSON.stringify(hospitals));
+                    alert(`병원 데이터 ${hospitals.length}개를 성공적으로 가져왔습니다.`);
+                    updateDataCounts();
+                } else {
+                    alert('병원 데이터를 찾을 수 없습니다.\nhospital-data.js 파일을 확인해주세요.');
+                }
+            } catch (error) {
+                console.error('병원 데이터 로드 오류:', error);
+                alert('병원 데이터를 가져오는 중 오류가 발생했습니다.\n오류: ' + error.message);
+            }
+        }
+
+        // 뉴스 데이터 가져오기
+        function loadNewsData() {
+            if (!confirm('뉴스 데이터를 가져오시겠습니까?\n기존 데이터는 덮어쓰여집니다.')) {
+                return;
+            }
+
+            try {
+                if (typeof window.policyNews !== 'undefined' && Array.isArray(window.policyNews)) {
+                    localStorage.setItem('news', JSON.stringify(window.policyNews));
+                    alert(`뉴스 데이터 ${window.policyNews.length}개를 성공적으로 가져왔습니다.`);
+                    updateDataCounts();
+                } else {
+                    alert('뉴스 데이터를 찾을 수 없습니다.\nnews-data.js 파일을 확인해주세요.');
+                }
+            } catch (error) {
+                console.error('뉴스 데이터 로드 오류:', error);
+                alert('뉴스 데이터를 가져오는 중 오류가 발생했습니다.');
+            }
+        }
+
+        // 데이터 미리보기
+        function viewPolicyData() {
+            const data = typeof supportPrograms !== 'undefined' ? supportPrograms : [];
+            showPreview('지원금 데이터 미리보기', data.slice(0, 10));
+        }
+
+        function viewHospitalData() {
+            let data = [];
+            if (typeof hospitalData !== 'undefined' && hospitalData.prePregnancyHospitals) {
+                data = [
+                    ...hospitalData.prePregnancyHospitals.slice(0, 5),
+                    ...hospitalData.majorHospitals.slice(0, 5)
+                ];
+            } else if (typeof hospitals !== 'undefined') {
+                data = hospitals.slice(0, 10);
+            }
+            showPreview('병원 데이터 미리보기', data);
+        }
+
+        function viewNewsData() {
+            const data = typeof window.policyNews !== 'undefined' ? window.policyNews : [];
+            showPreview('뉴스 데이터 미리보기', data.slice(0, 10));
+        }
+
+        function showPreview(title, data) {
+            document.getElementById('previewTitle').textContent = title;
+            const previewBody = document.getElementById('previewBody');
+
+            if (data.length === 0) {
+                previewBody.innerHTML = '<p class="no-data">데이터가 없습니다.</p>';
+            } else {
+                previewBody.innerHTML = `
+                    <p class="preview-info">총 ${data.length}개 항목 중 최대 10개 표시</p>
+                    <pre class="preview-code">${JSON.stringify(data, null, 2)}</pre>
+                `;
+            }
+
+            document.getElementById('previewModal').style.display = 'flex';
+        }
+
+        function closePreview() {
+            document.getElementById('previewModal').style.display = 'none';
+        }
+
+        // 모달 외부 클릭 시 닫기
+        window.onclick = function(event) {
+            const modal = document.getElementById('previewModal');
+            if (event.target === modal) {
+                closePreview();
+            }
+        }
+    </script>
+
+    <style>
+        .data-import-section {
+            margin: 2rem 0;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gov-text);
+            margin-bottom: 1.5rem;
+        }
+
+        .data-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .data-card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .data-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .data-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .data-info h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gov-text);
+            margin: 0 0 0.5rem 0;
+        }
+
+        .data-count {
+            font-size: 0.875rem;
+            color: var(--gov-text-muted);
+            margin: 0;
+        }
+
+        .data-count span {
+            font-weight: 700;
+            color: var(--gov-primary);
+        }
+
+        .data-card-body {
+            border-top: 1px solid var(--gov-border);
+            padding-top: 1.5rem;
+        }
+
+        .data-description {
+            color: var(--gov-text-muted);
+            margin: 0 0 1.5rem 0;
+        }
+
+        .data-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--gov-text);
+            border: 2px solid var(--gov-border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gov-background);
+            border-color: var(--gov-primary);
+        }
+
+        /* 미리보기 모달 */
+        .preview-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .preview-content {
+            background: white;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 800px;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--gov-border);
+        }
+
+        .preview-header h3 {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .preview-close {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--gov-text-muted);
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.2s;
+        }
+
+        .preview-close:hover {
+            color: var(--gov-text);
+        }
+
+        .preview-body {
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .preview-info {
+            color: var(--gov-text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .preview-code {
+            background: #F3F4F6;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+
+        .no-data {
+            text-align: center;
+            color: var(--gov-text-muted);
+            padding: 2rem;
+        }
+    </style>
+</body>
+</html>

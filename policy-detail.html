@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>지원금 상세 - 삼신할매</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="home-logged-in.css">
+    <link rel="stylesheet" href="my-stage.css">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- 방문자 추적 스크립트 -->
+    <script src="visitor-tracking.js"></script>
+</head>
+<body class="gov-portal">
+    <!-- 상단 유틸리티 바 -->
+    <div class="utility-bar">
+        <div class="utility-container">
+            <div class="utility-left">
+                <span class="utility-text">임신·출산 지원 통합 안내 서비스</span>
+            </div>
+            <div class="utility-right" id="utilityRight">
+                <!-- 로그인 상태에 따라 JS로 동적 생성 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 메인 헤더 -->
+    <header class="gov-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <div class="logo-text">
+                        <h1>삼신할매</h1>
+                        <span class="logo-sub">임신출산 지원 포털</span>
+                    </div>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-item">홈</a>
+                <a href="my-stage.html" class="nav-item">지금 내 단계</a>
+                <a href="cycle-calendar.html" class="nav-item">할매의 기록장</a>
+                <a href="guide.html" class="nav-item">선택 가이드</a>
+                <a href="community.html" class="nav-item">할매의 사랑방</a>
+            </nav>
+            <div class="header-search">
+                <input type="text" placeholder="지원금 검색">
+                <button class="search-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                    </svg>
+                </button>
+            </div>
+            <!-- 모바일 로그인 버튼 -->
+            <div class="mobile-auth-btn" id="mobileAuthBtn">
+                <button onclick="openModal('loginModal')">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="gov-main">
+        <div class="gov-container">
+            <!-- 상단 배너 -->
+            <section class="stage-banner">
+                <div class="banner-left">
+                    <p class="greeting-time">지원금 상세</p>
+                    <h1 class="greeting-name" id="policyName">지원금명</h1>
+                </div>
+                <a href="policies.html" class="write-post-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    목록으로
+                </a>
+            </section>
+
+            <!-- 지원금 상세 내용 -->
+            <div class="policy-detail-layout">
+                <!-- 좌측: 지원금 상세 정보 -->
+                <div class="policy-detail-main">
+                    <!-- 지원금 요약 카드 -->
+                    <div class="card-section policy-summary-card">
+                        <div class="card-header">
+                            <h2 class="card-title">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                </svg>
+                                지원금 요약
+                            </h2>
+                            <span class="status-badge" id="statusBadge">지금 신청 가능</span>
+                        </div>
+                        <div class="summary-content">
+                            <div class="summary-row">
+                                <span class="summary-label">지원 내용</span>
+                                <span class="summary-value" id="supportContent">-</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">신청 기간</span>
+                                <span class="summary-value" id="applicationPeriod">-</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">대상</span>
+                                <span class="summary-value" id="targetAudience">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 핵심 정보 -->
+                    <div class="card-section">
+                        <div class="card-header">
+                            <h2 class="card-title">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 16v-4M12 8h.01"/>
+                                </svg>
+                                핵심 정보
+                            </h2>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-item">
+                                <h3 class="info-title">지원 내용</h3>
+                                <p class="info-text" id="supportDetail">-</p>
+                            </div>
+                            <div class="info-item">
+                                <h3 class="info-title">대상</h3>
+                                <p class="info-text" id="targetDetail">-</p>
+                            </div>
+                            <div class="info-item">
+                                <h3 class="info-title">신청 기간</h3>
+                                <p class="info-text" id="periodDetail">-</p>
+                            </div>
+                            <div class="info-item">
+                                <h3 class="info-title">신청 방법</h3>
+                                <p class="info-text" id="methodDetail">-</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 신청 전 체크리스트 -->
+                    <div class="card-section">
+                        <div class="card-header">
+                            <h2 class="card-title">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="9 11 12 14 22 4"/>
+                                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                                </svg>
+                                신청 전 체크리스트
+                            </h2>
+                        </div>
+                        <ul class="checklist-content" id="checklistItems">
+                            <li>신청 자격 요건을 충족하는지 확인하세요</li>
+                            <li>필요한 서류를 준비하세요</li>
+                            <li>신청 기간을 확인하세요</li>
+                        </ul>
+                    </div>
+
+                    <!-- 원문 지원금 -->
+                    <div class="card-section">
+                        <button class="toggle-section-btn" onclick="toggleOriginalPolicy()">
+                            <span id="toggleText">원문 지원금 보기</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="toggleIcon">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </button>
+                        <div class="original-content" id="originalContent" style="display: none;">
+                            <p id="originalText">원문 지원금 내용이 여기에 표시됩니다.</p>
+                        </div>
+                    </div>
+
+                    <!-- 신청 버튼 -->
+                    <div class="apply-button-container">
+                        <button class="apply-btn" id="applyBtn" onclick="goToApplication()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                <polyline points="15 3 21 3 21 9"/>
+                                <line x1="10" y1="14" x2="21" y2="3"/>
+                            </svg>
+                            신청하러 가기
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 우측: 관련 정보 -->
+                <aside class="policy-detail-sidebar">
+                    <!-- 관련 지원금 -->
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <h4>함께 확인하면 좋은 지원금</h4>
+                        </div>
+                        <div class="related-policies-list" id="relatedPolicies">
+                            <!-- JavaScript로 동적 생성 -->
+                        </div>
+                    </div>
+
+                    <!-- 관련 병원 -->
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <h4>관련 병원</h4>
+                            <a href="hospitals.html" class="sidebar-more">전체보기</a>
+                        </div>
+                        <div class="hospital-list-compact" id="nearbyHospitals">
+                            <!-- JavaScript로 동적 생성 -->
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="gov-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-info">
+                    <h3>삼신할매</h3>
+                    <p>임신 준비부터 출산까지, 당신의 든든한 가이드</p>
+                    <p class="footer-contact">문의: 114samsin@gmail.com | 운영시간: 평일 09:00~18:00</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-link-group">
+                        <h4>서비스</h4>
+                        <a href="policies.html">지원금 찾기</a>
+                        <a href="hospitals.html">병원 찾기</a>
+                        <a href="guide.html">선택 가이드</a>
+                    </div>
+                    <div class="footer-link-group">
+                        <h4>할매의 사랑방</h4>
+                        <a href="community.html">게시판</a>
+                        <a href="news.html">소식</a>
+                    </div>
+                    <div class="footer-link-group">
+                        <h4>관련 사이트</h4>
+                        <a href="https://gov.kr" target="_blank">정부24</a>
+                        <a href="https://www.bokjiro.go.kr" target="_blank">복지로</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 삼신할매. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">이용약관</a>
+                    <a href="#">개인정보처리방침</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 모바일 하단 네비게이션 -->
+    <nav class="mobile-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            </svg>
+            <span>홈</span>
+        </a>
+        <a href="my-stage.html" class="mobile-nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                <rect x="9" y="3" width="6" height="4" rx="1"/>
+                <path d="m9 14 2 2 4-4"/>
+            </svg>
+            <span>내 단계</span>
+        </a>
+        <a href="cycle-calendar.html" class="mobile-nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span>기록장</span>
+        </a>
+        <a href="guide.html" class="mobile-nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span>가이드</span>
+        </a>
+        <a href="community.html" class="mobile-nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span>사랑방</span>
+        </a>
+    </nav>
+
+    <!-- 스크립트 -->
+    <script src="modal.js"></script>
+    <script src="signup-modal.js"></script>
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script src="data.js"></script>
+    <script src="hospital-data.js"></script>
+    <script>
+        // URL에서 지원금명 가져오기
+        const urlParams = new URLSearchParams(window.location.search);
+        const policyId = decodeURIComponent(urlParams.get('id') || '');
+
+        // 유틸리티 바 업데이트
+        function updateUtilityBar() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const utilityRight = document.getElementById('utilityRight');
+            if (!utilityRight) return;
+
+            if (isLoggedIn) {
+                utilityRight.innerHTML = `
+                    <a href="favorites.html" class="utility-link">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                        관심 지원금
+                    </a>
+                    <span class="utility-divider">|</span>
+                    <a href="mypage.html" class="utility-link">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        내 정보
+                    </a>
+                    <span class="utility-divider">|</span>
+                    <button class="utility-link" onclick="logout()">로그아웃</button>
+                `;
+            } else {
+                utilityRight.innerHTML = `
+                    <button class="utility-link" onclick="openModal('loginModal')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                        로그인
+                    </button>
+                    <span class="utility-divider">|</span>
+                    <button class="utility-link" onclick="openModal('signupModal')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                        회원가입
+                    </button>
+                `;
+            }
+        }
+
+        // 로그아웃
+        function logout() {
+            localStorage.removeItem('user');
+            localStorage.removeItem('isLoggedIn');
+            alert('로그아웃되었습니다.');
+            window.location.href = 'index.html';
+        }
+
+        // 지원금 데이터 로드
+        function loadPolicyDetail() {
+            console.log('[Policy Detail] === 함수 시작 ===');
+            console.log('[Policy Detail] supportPrograms 존재:', typeof supportPrograms !== 'undefined');
+
+            const allPolicies = typeof supportPrograms !== 'undefined' ? supportPrograms : [];
+
+            console.log('[Policy Detail] policyId:', policyId, '(type:', typeof policyId, ')');
+            console.log('[Policy Detail] Total policies:', allPolicies.length);
+
+            if (!policyId || allPolicies.length === 0) {
+                console.error('[Policy Detail] Error: policyId empty or no data');
+                displayErrorState();
+                return;
+            }
+
+            // Support id, name, and title fields
+            const policyIdNum = parseInt(policyId, 10);
+            console.log('[Policy Detail] policyIdNum:', policyIdNum);
+
+            // 먼저 ID로 직접 검색
+            let policy = allPolicies.find(p => p.id === policyIdNum);
+            console.log('[Policy Detail] ID 숫자 검색 결과:', policy ? policy.title : 'NOT FOUND');
+
+            // ID로 못 찾으면 문자열로 검색
+            if (!policy) {
+                policy = allPolicies.find(p => p.id && p.id.toString() === policyId);
+                console.log('[Policy Detail] ID 문자열 검색 결과:', policy ? policy.title : 'NOT FOUND');
+            }
+
+            // 이름/제목으로 검색
+            if (!policy) {
+                policy = allPolicies.find(p => p.name === policyId || p.title === policyId);
+                console.log('[Policy Detail] 이름/제목 검색 결과:', policy ? policy.title : 'NOT FOUND');
+            }
+
+            if (!policy) {
+                console.error('[Policy Detail] Policy not found, trying first 5 policy names:');
+                allPolicies.slice(0, 5).forEach((p, i) => {
+                    const displayName = p.name || p.title || 'NO NAME';
+                    console.log(`  ${i+1}. "${displayName}" (length: ${displayName.length})`);
+                });
+                displayErrorState();
+                return;
+            }
+
+            // 지원금명 (support both name and title)
+            const policyName = policy.name || policy.title || '지원금명';
+            document.getElementById('policyName').textContent = policyName;
+            document.title = `${policyName} - 삼신할매`;
+
+            // 상태 배지
+            const statusTag = getStatusTag(policy);
+            document.getElementById('statusBadge').textContent = statusTag.text;
+            document.getElementById('statusBadge').className = `status-badge ${statusTag.class}`;
+
+            // 요약 정보
+            document.getElementById('supportContent').textContent = policy.description || '-';
+            document.getElementById('applicationPeriod').textContent = '상시';
+            document.getElementById('targetAudience').textContent = policy.target || policy.eligibility || '-';
+
+            // 핵심 정보
+            document.getElementById('supportDetail').textContent = policy.description || '-';
+            document.getElementById('targetDetail').textContent = policy.target || policy.eligibility || '-';
+            document.getElementById('periodDetail').textContent = '상시';
+            document.getElementById('methodDetail').textContent = policy.howToUse || '온라인 신청 가능';
+
+            // 체크리스트
+            const checklist = [
+                '신청 자격 요건을 충족하는지 확인하세요',
+                '필요한 서류를 미리 준비하세요',
+                '신청 기간을 확인하세요',
+                policy.contact ? `문의: ${policy.contact}` : ''
+            ].filter(item => item);
+            document.getElementById('checklistItems').innerHTML = checklist.map(item => `<li>${item}</li>`).join('');
+
+            // 원문
+            const originalText = [
+                policy.description,
+                policy.target,
+                policy.howToUse,
+                policy.contact ? `문의처: ${policy.contact}` : '',
+                policy.website && policy.website !== '.' ? `웹사이트: ${policy.website}` : '',
+                policy.applyUrl && policy.applyUrl !== '.' ? `신청URL: ${policy.applyUrl}` : ''
+            ].filter(text => text).join('\n\n');
+            document.getElementById('originalText').textContent = originalText || '원문 지원금 내용이 없습니다.';
+
+            // 관련 지원금 로드
+            loadRelatedPolicies(policy, allPolicies);
+
+            // 관련 병원 로드
+            loadNearbyHospitals(policy);
+        }
+
+        // 상태 태그 결정
+        function getStatusTag(policy) {
+            // policy-data.js에는 신청기한내용 필드가 없으므로 항상 '지금 신청 가능' 반환
+            return { text: '지금 신청 가능', class: 'status-available' };
+        }
+
+        // 관련 지원금 로드
+        function loadRelatedPolicies(currentPolicy, allPoliciesData) {
+            if (!allPoliciesData || allPoliciesData.length === 0) return;
+
+            const currentPolicyName = currentPolicy.name || currentPolicy.title;
+            const related = allPoliciesData
+                .filter(p => (p.name || p.title) !== currentPolicyName)
+                .slice(0, 3);
+
+            const container = document.getElementById('relatedPolicies');
+            if (related.length === 0) {
+                container.innerHTML = '<p class="empty-msg">관련 지원금이 없습니다.</p>';
+                return;
+            }
+
+            container.innerHTML = related.map((policy) => {
+                const statusTag = getStatusTag(policy);
+                const displayName = policy.name || policy.title || '지원금명';
+                const encodedName = encodeURIComponent(displayName);
+                return `
+                    <a href="policy-detail.html?id=${encodedName}" class="related-policy-item">
+                        <h4>${displayName}</h4>
+                        <span class="status-tag ${statusTag.class}">${statusTag.text}</span>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        // 관련 병원 로드
+        function loadNearbyHospitals(policy) {
+            const container = document.getElementById('nearbyHospitals');
+            if (!container) return;
+
+            // hospitalData 객체에서 병원 목록 가져오기
+            let hospitalList = [];
+            if (typeof hospitalData !== 'undefined' && hospitalData.prePregnancyHospitals) {
+                hospitalList = hospitalData.prePregnancyHospitals;
+            } else if (typeof hospitals !== 'undefined') {
+                hospitalList = hospitals;
+            }
+
+            if (hospitalList.length === 0) {
+                container.innerHTML = '<p class="empty-msg">병원 정보를 불러오는 중입니다.</p>';
+                return;
+            }
+
+            // 간단하게 4개만 표시
+            const displayHospitals = hospitalList.slice(0, 4);
+
+            container.innerHTML = displayHospitals.map(h => {
+                const encodedName = encodeURIComponent(h.name);
+                return `
+                    <a href="hospital-detail.html?name=${encodedName}" class="hospital-compact-item">
+                        <h5>${h.name}</h5>
+                        <p>${h.address?.substring(0, 30) || '-'}...</p>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        // 에러 상태 표시
+        function displayErrorState() {
+            document.querySelector('.policy-detail-main').innerHTML = `
+                <div class="error-state">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    <h2>지원금을 찾을 수 없습니다</h2>
+                    <p>다른 지원금을 확인해보세요.</p>
+                    <a href="policies.html" class="error-btn">지원금 목록으로</a>
+                </div>
+            `;
+        }
+
+        // 신청하러 가기
+        function goToApplication() {
+            const allPolicies = typeof supportPrograms !== 'undefined' ? supportPrograms : [];
+
+            console.log('[Policy Detail] Apply button clicked');
+            console.log('[Policy Detail] Looking for policy:', policyId);
+
+            if (allPolicies.length > 0 && policyId) {
+                const policy = allPolicies.find(p => (p.name === policyId) || (p.title === policyId));
+                console.log('[Policy Detail] Found policy:', policy ? (policy.name || policy.title) : 'NOT FOUND');
+
+                if (policy) {
+                    // link 필드 우선 확인 (크롤링된 원문 링크)
+                    if (policy.link && policy.link !== '' && policy.link.startsWith('http')) {
+                        console.log('[Policy Detail] Opening link:', policy.link);
+                        window.open(policy.link, '_blank');
+                        return;
+                    }
+                    // applyUrl이 있고 유효한 경우
+                    if (policy.applyUrl && policy.applyUrl !== '.' && policy.applyUrl !== '' && policy.applyUrl.startsWith('http')) {
+                        console.log('[Policy Detail] Opening applyUrl:', policy.applyUrl);
+                        window.open(policy.applyUrl, '_blank');
+                        return;
+                    }
+                    // website가 있고 유효한 경우
+                    if (policy.website && policy.website !== '.' && policy.website !== '' && policy.website.startsWith('http')) {
+                        console.log('[Policy Detail] Opening website:', policy.website);
+                        window.open(policy.website, '_blank');
+                        return;
+                    }
+                    // 링크가 없지만 organization이나 contact 정보가 있는 경우
+                    const org = policy.organization || policy.department || '';
+                    const contact = policy.contact || '';
+
+                    if (org || contact) {
+                        let message = '온라인 신청 링크가 없습니다.\n\n';
+                        if (org) message += `담당 기관: ${org}\n`;
+                        if (contact) message += `문의: ${contact}\n`;
+                        message += '\n정부24(www.gov.kr)에서 지원금명으로 검색하시거나\n담당 기관에 직접 문의해주세요.';
+                        alert(message);
+                        return;
+                    }
+                }
+            }
+
+            alert('신청 페이지 정보가 없습니다.\n정부24(www.gov.kr)에서 지원금명으로 검색하거나\n지원금 담당 기관에 문의해주세요.');
+        }
+
+        // 원문 지원금 토글
+        function toggleOriginalPolicy() {
+            const content = document.getElementById('originalContent');
+            const text = document.getElementById('toggleText');
+            const icon = document.getElementById('toggleIcon');
+
+            if (content.style.display === 'none') {
+                content.style.display = 'block';
+                text.textContent = '원문 지원금 닫기';
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.style.display = 'none';
+                text.textContent = '원문 지원금 보기';
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // 초기화
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('[Policy Detail] Page loaded');
+            console.log('[Policy Detail] Policy ID param:', policyId);
+            console.log('[Policy Detail] supportPrograms type:', typeof supportPrograms);
+            console.log('[Policy Detail] supportPrograms length:', typeof supportPrograms !== 'undefined' ? supportPrograms.length : 'undefined');
+
+            // 샘플 데이터 확인
+            if (typeof supportPrograms !== 'undefined' && supportPrograms.length > 0) {
+                console.log('[Policy Detail] First policy ID:', supportPrograms[0].id, 'type:', typeof supportPrograms[0].id);
+                console.log('[Policy Detail] First policy title:', supportPrograms[0].title);
+
+                // ID 46 직접 찾기 테스트
+                const test46 = supportPrograms.find(p => p.id === 46);
+                console.log('[Policy Detail] Direct find id=46:', test46 ? test46.title : 'NOT FOUND');
+            }
+
+            updateUtilityBar();
+            loadPolicyDetail();
+        });
+    </script>
+
+    <style>
+        /* 지원금 상세 레이아웃 */
+        .policy-detail-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .policy-detail-main {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* 지원금 요약 카드 */
+        .policy-summary-card .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-badge {
+            padding: 0.375rem 0.875rem;
+            border-radius: 20px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+        }
+
+        .status-badge.status-available {
+            background: #D1FAE5;
+            color: #10B981;
+        }
+
+        .status-badge.status-check {
+            background: #FEF3C7;
+            color: #F59E0B;
+        }
+
+        .status-badge.status-urgent {
+            background: #FEE2E2;
+            color: #EF4444;
+        }
+
+        .summary-content {
+            padding: 1.5rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--gov-border);
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gov-text-secondary);
+        }
+
+        .summary-value {
+            font-size: 0.875rem;
+            color: var(--gov-text);
+            text-align: right;
+            max-width: 60%;
+        }
+
+        /* 핵심 정보 */
+        .info-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            padding: 1.25rem;
+            background: var(--gov-bg);
+            border-radius: 8px;
+            border-left: 4px solid var(--gov-accent);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .info-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gov-text);
+            margin: 0;
+            white-space: nowrap;
+            flex-shrink: 0;
+            min-width: 80px;
+        }
+
+        .info-text {
+            font-size: 0.9375rem;
+            color: var(--gov-text-secondary);
+            line-height: 1.6;
+            margin: 0;
+            flex: 1;
+        }
+
+        /* 체크리스트 */
+        .checklist-content {
+            list-style: none;
+            margin: 0;
+            padding: 1.5rem;
+        }
+
+        .checklist-content li {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: var(--gov-bg);
+            border-radius: 6px;
+            position: relative;
+            padding-left: 3rem;
+            font-size: 0.9375rem;
+            color: var(--gov-text);
+        }
+
+        .checklist-content li::before {
+            content: '✓';
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            background: var(--gov-accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* 원문 토글 */
+        .toggle-section-btn {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: white;
+            border: 1px solid var(--gov-border);
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--gov-text);
+            transition: all 0.2s;
+        }
+
+        .toggle-section-btn:hover {
+            background: var(--gov-bg);
+            border-color: var(--gov-accent);
+        }
+
+        .toggle-section-btn svg {
+            transition: transform 0.3s;
+        }
+
+        .original-content {
+            padding: 1.5rem;
+            background: var(--gov-bg);
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .original-content p {
+            font-size: 0.9375rem;
+            line-height: 1.8;
+            color: var(--gov-text-secondary);
+            margin: 0;
+            white-space: pre-wrap;
+        }
+
+        /* 신청 버튼 */
+        .apply-button-container {
+            margin-top: 1rem;
+        }
+
+        .apply-btn {
+            width: 100%;
+            padding: 1.25rem 2rem;
+            background: linear-gradient(135deg, var(--gov-primary) 0%, var(--gov-accent) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.125rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .apply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        /* 사이드바 */
+        .policy-detail-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .related-policies-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            padding: 1rem;
+        }
+
+        .related-policy-item {
+            padding: 1rem;
+            background: var(--gov-bg);
+            border: 1px solid var(--gov-border);
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .related-policy-item:hover {
+            border-color: var(--gov-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+        }
+
+        .related-policy-item h4 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gov-text);
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .related-policy-item .status-tag {
+            align-self: flex-start;
+        }
+
+        .hospital-list-compact {
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .hospital-compact-item {
+            display: block;
+            padding: 0.875rem;
+            background: var(--gov-bg);
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .hospital-compact-item:hover {
+            background: #F3F4F6;
+            transform: translateX(4px);
+        }
+
+        .hospital-compact-item h5 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gov-text);
+            margin: 0 0 0.375rem 0;
+        }
+
+        .hospital-compact-item p {
+            font-size: 0.75rem;
+            color: var(--gov-text-muted);
+            margin: 0;
+        }
+
+        /* 에러 상태 */
+        .error-state {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .error-state svg {
+            color: var(--gov-text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .error-state h2 {
+            font-size: 1.5rem;
+            color: var(--gov-text);
+            margin: 0 0 0.5rem 0;
+        }
+
+        .error-state p {
+            color: var(--gov-text-secondary);
+            margin: 0 0 2rem 0;
+        }
+
+        .error-btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--gov-accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .error-btn:hover {
+            background: var(--gov-primary);
+            transform: translateY(-2px);
+        }
+
+        .empty-msg {
+            padding: 2rem;
+            text-align: center;
+            color: var(--gov-text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* 반응형 */
+        @media (max-width: 1024px) {
+            .policy-detail-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .summary-row {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .summary-value {
+                max-width: 100%;
+                text-align: left;
+            }
+
+            .info-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .info-title {
+                min-width: auto;
+            }
+        }
+    </style>
+</body>
+</html>

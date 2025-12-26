@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>맞춤 지원금 추천 - 삼신할매</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="home-logged-in.css">
+    <link rel="stylesheet" href="recommend-styles.css">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link href="https://webfontworld.github.io/gmarket/GmarketSans.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 헤더 -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <h1>삼신할매</h1>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html">홈</a>
+                <a href="my-stage.html">지금 내 단계</a>
+                <a href="guide.html">선택 가이드</a>
+                <a href="cycle-calendar.html">할매의 기록장</a>
+                <a href="community.html">할매의 사랑방</a>
+            </nav>
+            <div class="auth-buttons">
+                <button class="login-btn" onclick="openModal('loginModal')">로그인</button>
+                <button class="signup-btn" onclick="openModal('signupModal')">회원가입</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 하단 네비게이션 -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="bottom-nav-item">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">홈</span>
+        </a>
+        <a href="my-stage.html" class="bottom-nav-item">
+            <span class="nav-icon">📋</span>
+            <span class="nav-label">내 단계</span>
+        </a>
+        <a href="guide.html" class="bottom-nav-item">
+            <span class="nav-icon">🧭</span>
+            <span class="nav-label">가이드</span>
+        </a>
+        <a href="cycle-calendar.html" class="bottom-nav-item">
+            <span class="nav-icon">📅</span>
+            <span class="nav-label">캘린더</span>
+        </a>
+        <a href="community.html" class="bottom-nav-item">
+            <span class="nav-icon">💬</span>
+            <span class="nav-label">할매의 사랑방</span>
+        </a>
+    </nav>
+
+    <!-- 메인 컨텐츠 -->
+    <main class="main-content">
+        <!-- 시작 화면 -->
+        <section id="startScreen" class="recommend-section active">
+            <div class="recommend-container">
+                <div class="start-content">
+                    <div class="start-icon">🎯</div>
+                    <h2 class="start-title">맞춤 지원금 추천</h2>
+                    <p class="start-description">
+                        간단한 질문에 답하시면<br>
+                        회원님께 딱 맞는 지원금을 추천해드려요
+                    </p>
+                    <div class="start-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">5개</div>
+                            <div class="stat-label">질문</div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <div class="stat-number">2분</div>
+                            <div class="stat-label">소요시간</div>
+                        </div>
+                    </div>
+                    <button class="start-btn" onclick="startSurvey()">시작하기</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 설문 화면 -->
+        <section id="surveyScreen" class="recommend-section">
+            <div class="recommend-container">
+                <!-- 진행바 -->
+                <div class="progress-bar-container">
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill" id="progressBar"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span id="currentStep">1</span> / <span id="totalSteps">5</span>
+                    </div>
+                </div>
+
+                <!-- 질문 카드 -->
+                <div class="question-card" id="questionCard">
+                    <div class="question-number" id="questionNumber">Q1</div>
+                    <h3 class="question-title" id="questionTitle"></h3>
+                    <p class="question-description" id="questionDescription"></p>
+
+                    <div class="answer-options" id="answerOptions">
+                        <!-- JavaScript로 동적 생성 -->
+                    </div>
+                </div>
+
+                <!-- 네비게이션 버튼 -->
+                <div class="survey-nav">
+                    <button class="nav-btn prev-btn" id="prevBtn" onclick="prevQuestion()" style="display: none;">
+                        ← 이전
+                    </button>
+                    <button class="nav-btn next-btn" id="nextBtn" onclick="nextQuestion()" disabled>
+                        다음 →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 결과 화면 -->
+        <section id="resultScreen" class="recommend-section">
+            <div class="recommend-container">
+                <div class="result-header">
+                    <div class="result-icon">✨</div>
+                    <h2 class="result-title">추천 지원금 결과</h2>
+                    <p class="result-description">회원님께 추천하는 <strong id="resultCount">0</strong>개의 지원금입니다</p>
+                </div>
+
+                <div class="user-profile-summary" id="userProfileSummary">
+                    <!-- JavaScript로 동적 생성 -->
+                </div>
+
+                <div class="result-policies" id="resultPolicies">
+                    <!-- JavaScript로 동적 생성 -->
+                </div>
+
+                <div class="result-actions">
+                    <button class="action-btn secondary" onclick="restartSurvey()">다시 추천받기</button>
+                    <button class="action-btn primary" onclick="goToPolicies()">전체 지원금 보기</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <p>데이터 출처: 공공데이터포털 (data.go.kr)</p>
+                <p>최종 업데이트: <span id="updateDate"></span></p>
+            </div>
+            <div class="footer-links">
+                <a href="#">이용약관</a>
+                <a href="#">개인정보처리방침</a>
+                <a href="#">문의하기</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 로그인 모달 -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content gov-modal">
+            <span class="modal-close" onclick="closeModal('loginModal')">&times;</span>
+            <h2 class="modal-title">로그인</h2>
+            <form id="loginForm" class="gov-form">
+                <div class="form-group">
+                    <label>이메일</label>
+                    <input type="email" id="loginEmail" placeholder="이메일을 입력하세요" required>
+                </div>
+                <div class="form-group">
+                    <label>비밀번호</label>
+                    <input type="password" id="loginPassword" placeholder="비밀번호를 입력하세요" required>
+                </div>
+                <button type="submit" class="gov-submit-btn">로그인</button>
+                <div class="auth-divider"><span>또는</span></div>
+                <button type="button" class="google-btn" onclick="loginWithGoogle()">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+                    Google로 로그인
+                </button>
+                <p class="auth-footer">아직 계정이 없으신가요? <a href="#" onclick="switchToSignup()">회원가입</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- 스크립트 -->
+    <script src="modal.js"></script>
+    <script src="signup-modal.js"></script>
+    <script type="module" src="firebase-config.js"></script>
+
+    <!-- 지원금 데이터를 먼저 로드 -->
+    <script src="data.js"></script>
+
+    <!-- 추천 로직 -->
+    <script src="recommend.js"></script>
+
+    <script type="module" src="auth.js"></script>
+
+    <!-- 챗봇 -->
+    <script src="chatbot.js"></script>
+</body>
+</html>

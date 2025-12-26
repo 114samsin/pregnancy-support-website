@@ -1,0 +1,404 @@
+/* ====================================
+   홈 페이지 (비로그인 랜딩)
+   - 웰로 스타일 디자인 시스템
+   - PC/모바일 분리 레이아웃
+==================================== */
+
+/* 공통 변수 */
+:root {
+    --primary-blue: #2563EB;
+    --text-primary: #111827;
+    --text-secondary: #6B7280;
+    --text-muted: #9CA3AF;
+    --bg-gray: #F9FAFB;
+    --border-gray: #E5E7EB;
+    --white: #FFFFFF;
+}
+
+/* 랜딩 페이지 전용 스타일 */
+.landing-page {
+    background: var(--bg-gray);
+}
+
+.landing-main {
+    min-height: calc(100vh - 120px);
+}
+
+/* ====================================
+   히어로 섹션
+==================================== */
+.hero-section {
+    background: var(--white);
+    padding: 4rem 0;
+    border-bottom: 1px solid var(--border-gray);
+}
+
+.hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* PC 레이아웃 (≥1024px): 좌우 분할 */
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.hero-left {
+    text-align: left;
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+    margin: 0 0 1.5rem 0;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.hero-right {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.hero-cta-box {
+    text-align: center;
+    padding: 2.5rem;
+    background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+    border-radius: 12px;
+    border: 2px solid var(--primary-blue);
+}
+
+.cta-primary {
+    width: 100%;
+    background: var(--primary-blue);
+    color: var(--white);
+    font-size: 1.125rem;
+    font-weight: 700;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 0.75rem;
+}
+
+.cta-primary:hover {
+    background: #1D4ED8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.cta-info {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* ====================================
+   서비스 설명 섹션
+==================================== */
+.info-section {
+    padding: 4rem 0;
+    background: var(--bg-gray);
+}
+
+.info-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.info-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-align: center;
+    margin: 0 0 3rem 0;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.info-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-gray);
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.info-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    border-color: var(--primary-blue);
+}
+
+.info-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.info-card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 0.75rem 0;
+}
+
+.info-card-desc {
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ====================================
+   설문 모달
+==================================== */
+.survey-modal-content {
+    max-width: 600px;
+}
+
+.survey-step {
+    padding: 1rem 0;
+}
+
+.survey-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 2rem 0;
+    text-align: center;
+}
+
+.survey-field {
+    margin-bottom: 2rem;
+}
+
+.survey-select {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    font-size: 1rem;
+    border: 2px solid var(--border-gray);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.survey-select:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.survey-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.survey-card {
+    background: var(--white);
+    border: 2px solid var(--border-gray);
+    border-radius: 12px;
+    padding: 2rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.survey-card:hover {
+    border-color: var(--primary-blue);
+    background: #EFF6FF;
+    transform: translateY(-2px);
+}
+
+.survey-card-icon {
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+}
+
+.survey-card-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.survey-next-btn {
+    width: 100%;
+    background: var(--primary-blue);
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 0.875rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.survey-next-btn:hover {
+    background: #1D4ED8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+/* ====================================
+   태블릿 (768px ~ 1023px)
+==================================== */
+@media (max-width: 1023px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .hero-left {
+        text-align: center;
+    }
+
+    .hero-title {
+        font-size: 2.25rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.125rem;
+    }
+
+    .hero-right {
+        justify-content: center;
+    }
+
+    .hero-cta-box {
+        max-width: 500px;
+        width: 100%;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .survey-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ====================================
+   모바일 (<768px)
+==================================== */
+@media (max-width: 767px) {
+    .hero-section {
+        padding: 2.5rem 0;
+    }
+
+    .hero-container {
+        padding: 0 1.25rem;
+    }
+
+    .hero-title {
+        font-size: 1.75rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .hero-cta-box {
+        padding: 1.75rem;
+    }
+
+    .cta-primary {
+        font-size: 1rem;
+        padding: 0.875rem 1.5rem;
+    }
+
+    .cta-info {
+        font-size: 0.8125rem;
+    }
+
+    .info-section {
+        padding: 3rem 0;
+    }
+
+    .info-container {
+        padding: 0 1.25rem;
+    }
+
+    .info-title {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .info-card {
+        padding: 1.5rem;
+    }
+
+    .info-icon {
+        font-size: 2.5rem;
+    }
+
+    .info-card-title {
+        font-size: 1.125rem;
+    }
+
+    .info-card-desc {
+        font-size: 0.875rem;
+    }
+
+    .survey-title {
+        font-size: 1.25rem;
+    }
+
+    .survey-card {
+        padding: 1.5rem 1rem;
+    }
+
+    .survey-card-icon {
+        font-size: 2.5rem;
+    }
+
+    .survey-card-label {
+        font-size: 0.9375rem;
+    }
+}
+
+/* ====================================
+   작은 모바일 (<480px)
+==================================== */
+@media (max-width: 479px) {
+    .hero-title {
+        font-size: 1.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.9375rem;
+    }
+
+    .hero-cta-box {
+        padding: 1.5rem;
+    }
+
+    .info-card {
+        padding: 1.25rem;
+    }
+}

@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>병원 상세 - 삼신할매</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="home-logged-in.css">
+    <link rel="stylesheet" href="my-stage.css">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- 방문자 추적 스크립트 -->
+    <script src="visitor-tracking.js"></script>
+</head>
+<body class="gov-portal">
+    <!-- 상단 유틸리티 바 -->
+    <div class="utility-bar">
+        <div class="utility-container">
+            <div class="utility-left">
+                <span class="utility-text">임신·출산 지원 통합 안내 서비스</span>
+            </div>
+            <div class="utility-right" id="utilityRight">
+                <!-- 로그인 상태에 따라 JS로 동적 생성 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 메인 헤더 -->
+    <header class="gov-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <div class="logo-text">
+                        <h1>삼신할매</h1>
+                        <span class="logo-sub">임신출산 지원 포털</span>
+                    </div>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-item">홈</a>
+                <a href="my-stage.html" class="nav-item">지금 내 단계</a>
+                <a href="cycle-calendar.html" class="nav-item">할매의 기록장</a>
+                <a href="guide.html" class="nav-item">선택 가이드</a>
+                <a href="community.html" class="nav-item">할매의 사랑방</a>
+            </nav>
+            <div class="header-search">
+                <input type="text" placeholder="병원 검색">
+                <button class="search-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                    </svg>
+                </button>
+            </div>
+            <!-- 모바일 로그인 버튼 -->
+            <div class="mobile-auth-btn" id="mobileAuthBtn">
+                <button onclick="openModal('loginModal')">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="gov-main">
+        <div class="gov-container">
+            <!-- 상단 배너 -->
+            <section class="stage-banner">
+                <div class="banner-left">
+                    <p class="greeting-time">병원 상세</p>
+                    <h1 class="greeting-name" id="hospitalName">병원명</h1>
+                </div>
+                <a href="hospitals.html" class="write-post-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    목록으로
+                </a>
+            </section>
+
+            <!-- 병원 상세 내용 -->
+            <div class="policy-detail-layout">
+                <!-- 좌측: 병원 상세 정보 -->
+                <div class="policy-detail-main">
+                    <!-- 병원 요약 카드 -->
+                    <div class="card-section policy-summary-card">
+                        <div class="card-header">
+                            <h2 class="card-title">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                </svg>
+                                병원 요약
+                            </h2>
+                            <div class="badge-container" id="badgeContainer">
+                                <span class="status-badge status-available" id="statusBadge">진료중</span>
+                            </div>
+                        </div>
+                        <div class="summary-content">
+                            <div class="summary-row">
+                                <span class="summary-label">진료 과목</span>
+                                <span class="summary-value" id="specialtyContent">산부인과</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">주소</span>
+                                <span class="summary-value" id="addressContent">-</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">전화번호</span>
+                                <span class="summary-value" id="phoneContent">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 핵심 정보 -->
+                    <div class="card-section">
+                        <div class="card-header">
+                            <h2 class="card-title">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 16v-4M12 8h.01"/>
+                                </svg>
+                                핵심 정보
+                            </h2>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-item">
+                                <h3 class="info-title">진료 과목</h3>
+                                <p class="info-text" id="specialtyDetail">산부인과</p>
+                            </div>
+                            <div class="info-item">
+                                <h3 class="info-title">주소</h3>
+                                <p class="info-text" id="addressDetail">-</p>
+                            </div>
+                            <div class="info-item">
+                                <h3 class="info-title">전화번호</h3>
+                                <p class="info-text" id="phoneDetail">-</p>
+                            </div>
+                            <div class="info-item">
+                                <h3 class="info-title" id="testInfoTitle">검사 가능 항목</h3>
+                                <p class="info-text" id="testInfoDetail">-</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 검사 가능 여부 카드 -->
+                    <div class="card-section">
+                        <div class="card-header">
+                            <h2 class="card-title">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                                    <rect x="9" y="3" width="6" height="4" rx="1"/>
+                                    <path d="m9 14 2 2 4-4"/>
+                                </svg>
+                                검사 가능 여부
+                            </h2>
+                        </div>
+                        <div class="test-availability-grid" id="testAvailabilityGrid">
+                            <!-- JS로 동적 생성 -->
+                        </div>
+                    </div>
+
+                    <!-- 병원 특징 -->
+                    <div class="card-section">
+                        <div class="card-header">
+                            <h2 class="card-title">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="9 11 12 14 22 4"/>
+                                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                                </svg>
+                                병원 특징
+                            </h2>
+                        </div>
+                        <ul class="checklist-content" id="featureItems">
+                            <li>전문 의료진의 세심한 진료</li>
+                            <li>최신 의료 장비 완비</li>
+                            <li>편리한 접근성</li>
+                        </ul>
+                    </div>
+
+                    <!-- 추천 이유 -->
+                    <div class="card-section">
+                        <button class="toggle-section-btn" onclick="toggleRecommendation()">
+                            <span id="toggleText">추천 이유 보기</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="toggleIcon">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </button>
+                        <div class="original-content" id="recommendationContent" style="display: none;">
+                            <p id="recommendationText">현재 단계에 적합한 전문 진료를 제공하는 병원입니다.</p>
+                        </div>
+                    </div>
+
+                    <!-- 지도 버튼 -->
+                    <div class="apply-button-container">
+                        <button class="apply-btn" id="mapBtn" onclick="openMap()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            카카오맵에서 위치 보기
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 우측: 관련 정보 -->
+                <aside class="policy-detail-sidebar">
+                    <!-- 주변 병원 -->
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <h4>주변 추천 병원</h4>
+                        </div>
+                        <div class="related-policies-list" id="nearbyHospitals">
+                            <!-- JavaScript로 동적 생성 -->
+                        </div>
+                    </div>
+
+                    <!-- 관련 지원금 -->
+                    <div class="sidebar-card">
+                        <div class="sidebar-header">
+                            <h4>관련 지원금</h4>
+                            <a href="policies.html" class="sidebar-more">전체보기</a>
+                        </div>
+                        <div class="hospital-list-compact" id="relatedPolicies">
+                            <!-- JavaScript로 동적 생성 -->
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="gov-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-info">
+                    <h3>삼신할매</h3>
+                    <p>임신 준비부터 출산까지, 당신의 든든한 가이드</p>
+                    <p class="footer-contact">문의: 114samsin@gmail.com | 운영시간: 평일 09:00~18:00</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-link-group">
+                        <h4>서비스</h4>
+                        <a href="policies.html">지원금 찾기</a>
+                        <a href="hospitals.html">병원 찾기</a>
+                        <a href="guide.html">선택 가이드</a>
+                    </div>
+                    <div class="footer-link-group">
+                        <h4>할매의 사랑방</h4>
+                        <a href="community.html">게시판</a>
+                        <a href="news.html">소식</a>
+                    </div>
+                    <div class="footer-link-group">
+                        <h4>관련 사이트</h4>
+                        <a href="https://gov.kr" target="_blank">정부24</a>
+                        <a href="https://www.bokjiro.go.kr" target="_blank">복지로</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 삼신할매. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">이용약관</a>
+                    <a href="#">개인정보처리방침</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 모바일 하단 네비게이션 -->
+    <nav class="mobile-nav">
+        <a href="index.html" class="mobile-nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            </svg>
+            <span>홈</span>
+        </a>
+        <a href="my-stage.html" class="mobile-nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                <rect x="9" y="3" width="6" height="4" rx="1"/>
+                <path d="m9 14 2 2 4-4"/>
+            </svg>
+            <span>내 단계</span>
+        </a>
+        <a href="cycle-calendar.html" class="mobile-nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span>기록장</span>
+        </a>
+        <a href="guide.html" class="mobile-nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span>가이드</span>
+        </a>
+        <a href="community.html" class="mobile-nav-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span>사랑방</span>
+        </a>
+    </nav>
+
+    <!-- 스크립트 -->
+    <script src="modal.js"></script>
+    <script src="signup-modal.js"></script>
+    <script type="module" src="firebase-config.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script src="hospital-data.js"></script>
+    <script src="emergency-hospital-data.js"></script>
+    <script src="policy-data.js"></script>
+    <script>
+        // URL에서 병원 이름 가져오기
+        const urlParams = new URLSearchParams(window.location.search);
+        const hospitalNameParam = decodeURIComponent(urlParams.get('name') || '');
+
+        // 전역 변수
+        let currentHospital = null;
+
+        // 유틸리티 바 업데이트
+        function updateUtilityBar() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const utilityRight = document.getElementById('utilityRight');
+            if (!utilityRight) return;
+
+            if (isLoggedIn) {
+                utilityRight.innerHTML = `
+                    <a href="favorites.html" class="utility-link">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                        관심 지원금
+                    </a>
+                    <span class="utility-divider">|</span>
+                    <a href="mypage.html" class="utility-link">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        내 정보
+                    </a>
+                    <span class="utility-divider">|</span>
+                    <button class="utility-link" onclick="logout()">로그아웃</button>
+                `;
+            } else {
+                utilityRight.innerHTML = `
+                    <button class="utility-link" onclick="openModal('loginModal')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                        로그인
+                    </button>
+                    <span class="utility-divider">|</span>
+                    <button class="utility-link" onclick="openModal('signupModal')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                        회원가입
+                    </button>
+                `;
+            }
+        }
+
+        // 로그아웃
+        function logout() {
+            localStorage.removeItem('user');
+            localStorage.removeItem('isLoggedIn');
+            alert('로그아웃되었습니다.');
+            window.location.href = 'index.html';
+        }
+
+        // 병원 데이터 로드
+        function loadHospitalDetail() {
+            // 새로운 hospitalData 구조 지원
+            let hospitalsArray = [];
+            if (typeof hospitalData !== 'undefined' && hospitalData.prePregnancyHospitals) {
+                hospitalsArray = hospitalData.prePregnancyHospitals;
+            } else if (typeof hospitals !== 'undefined') {
+                hospitalsArray = hospitals;
+            }
+
+            // 응급의료기관 데이터 추가
+            if (typeof emergencyHospitalData !== 'undefined' && emergencyHospitalData.hospitals) {
+                hospitalsArray = [...hospitalsArray, ...emergencyHospitalData.hospitals];
+            }
+
+            console.log('[Hospital Detail] 검색 중...');
+            console.log('[Hospital Detail] hospitalNameParam:', hospitalNameParam);
+            console.log('[Hospital Detail] Total hospitals:', hospitalsArray.length);
+
+            if (!hospitalNameParam || hospitalsArray.length === 0) {
+                console.error('[Hospital Detail] Error: hospitalName empty or no data');
+                displayErrorState();
+                return;
+            }
+
+            const hospital = hospitalsArray.find(h => h.name === hospitalNameParam);
+            console.log('[Hospital Detail] Found hospital:', hospital ? hospital.name : 'NOT FOUND');
+
+            if (!hospital) {
+                console.error('[Hospital Detail] Hospital not found');
+                displayErrorState();
+                return;
+            }
+
+            currentHospital = hospital;
+
+            // 병원명
+            const hospitalName = hospital.name || '병원명';
+            const specialty = hospital.type || hospital.keyword || '산부인과';
+            const isEmergency = hospital.source === 'emergency-api' || hospital.type === '응급의료기관';
+
+            document.getElementById('hospitalName').textContent = hospitalName;
+            document.title = `${hospitalName} - 삼신할매`;
+
+            // 상태 배지 처리
+            const isParticipant = !isEmergency && (!hospital.source || hospital.source === 'excel');
+            const isInfertilityDesignated = hospital.infertilityDesignated;
+
+            if (isEmergency) {
+                document.getElementById('statusBadge').textContent = '응급의료기관';
+                document.getElementById('statusBadge').className = 'status-badge status-emergency';
+            } else if (isParticipant) {
+                document.getElementById('statusBadge').textContent = '임신사전검사';
+                document.getElementById('statusBadge').className = 'status-badge status-program';
+            } else if (isInfertilityDesignated) {
+                document.getElementById('statusBadge').textContent = '난임지정';
+                document.getElementById('statusBadge').className = 'status-badge status-infertility';
+            } else {
+                document.getElementById('statusBadge').textContent = specialty;
+                document.getElementById('statusBadge').className = 'status-badge';
+            }
+
+            // 응급의료기관 유형 배지 추가
+            if (isEmergency && hospital.emergencyType) {
+                const badgeContainer = document.getElementById('badgeContainer');
+                const emergencyTypeBadge = document.createElement('span');
+                emergencyTypeBadge.className = 'status-badge status-emergency-type';
+                emergencyTypeBadge.textContent = hospital.emergencyType;
+                badgeContainer.appendChild(emergencyTypeBadge);
+            }
+
+            // 난임시술 지정기관이면 추가 배지 표시
+            if (isInfertilityDesignated && isParticipant) {
+                const badgeContainer = document.getElementById('badgeContainer');
+                const infertilityBadge = document.createElement('span');
+                infertilityBadge.className = 'status-badge status-infertility';
+                infertilityBadge.textContent = '난임지정';
+                badgeContainer.appendChild(infertilityBadge);
+            }
+
+            // 요약 정보
+            const address = hospital.address || hospital.road || '-';
+            const phone = hospital.phone || '-';
+            const fullAddress = `${hospital.region || ''} ${hospital.district || ''} ${address}`.trim();
+
+            document.getElementById('specialtyContent').textContent = specialty;
+            document.getElementById('addressContent').textContent = fullAddress.substring(0, 40) + (fullAddress.length > 40 ? '...' : '');
+            document.getElementById('phoneContent').textContent = phone;
+
+            // 핵심 정보
+            document.getElementById('specialtyDetail').textContent = specialty;
+            document.getElementById('addressDetail').textContent = fullAddress;
+            document.getElementById('phoneDetail').textContent = phone;
+
+            // 검사 가능 여부 표시
+            const testInfo = [];
+            if (isParticipant) {
+                if (hospital.femaleTest) testInfo.push('여성검사 가능');
+                if (hospital.maleTest) testInfo.push('남성검사 가능');
+                if (hospital.spermTest) testInfo.push('정자정밀형태검사 가능');
+                if (isInfertilityDesignated) testInfo.push('난임시술 가능');
+            } else if (isEmergency) {
+                if (hospital.hasObgyn) testInfo.push('산부인과 진료');
+                if (hospital.hasPediatrics) testInfo.push('소아청소년과 진료');
+            }
+
+            const testInfoEl = document.getElementById('testInfoDetail');
+            if (testInfoEl) {
+                if (isParticipant) {
+                    testInfoEl.textContent = testInfo.length > 0 ? testInfo.join(' / ') : '검사 정보 없음';
+                } else if (isEmergency) {
+                    document.getElementById('testInfoTitle').textContent = '진료과목';
+                    testInfoEl.textContent = testInfo.length > 0 ? testInfo.join(' / ') : hospital.departments || '정보 없음';
+                } else {
+                    testInfoEl.parentElement.style.display = 'none';
+                }
+            }
+
+            // 검사 가능 여부 그리드
+            const testGrid = document.getElementById('testAvailabilityGrid');
+            const testGridSection = testGrid ? testGrid.closest('.card-section') : null;
+            if (testGridSection) {
+                if (isParticipant) {
+                    const checkIcon = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
+                    const xIcon = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
+                    const hospitalIcon = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>';
+                    testGrid.innerHTML = `
+                        <div class="test-item ${hospital.femaleTest ? 'available' : 'unavailable'}">
+                            <div class="test-icon">${hospital.femaleTest ? checkIcon : xIcon}</div>
+                            <div class="test-info">
+                                <h4>여성검사</h4>
+                                <p>${hospital.femaleTest ? '검사 가능' : '검사 불가'}</p>
+                            </div>
+                        </div>
+                        <div class="test-item ${hospital.maleTest ? 'available' : 'unavailable'}">
+                            <div class="test-icon">${hospital.maleTest ? checkIcon : xIcon}</div>
+                            <div class="test-info">
+                                <h4>남성검사</h4>
+                                <p>${hospital.maleTest ? '검사 가능' : '검사 불가'}</p>
+                            </div>
+                        </div>
+                        <div class="test-item ${hospital.spermTest ? 'available' : 'unavailable'}">
+                            <div class="test-icon">${hospital.spermTest ? checkIcon : xIcon}</div>
+                            <div class="test-info">
+                                <h4>정자정밀형태검사</h4>
+                                <p>${hospital.spermTest ? '검사 가능' : '검사 불가'}</p>
+                            </div>
+                        </div>
+                        <div class="test-item ${isInfertilityDesignated ? 'available' : 'unavailable'}">
+                            <div class="test-icon">${isInfertilityDesignated ? hospitalIcon : xIcon}</div>
+                            <div class="test-info">
+                                <h4>난임시술</h4>
+                                <p>${isInfertilityDesignated ? '시술 가능' : '시술 불가'}</p>
+                            </div>
+                        </div>
+                    `;
+                } else if (isEmergency) {
+                    // 응급의료기관은 진료과목 표시
+                    testGridSection.querySelector('.card-title').innerHTML = `
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                        응급 진료과목
+                    `;
+                    const stethoscopeIcon = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>';
+                    const babyIcon = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></svg>';
+                    const xIcon = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
+                    testGrid.innerHTML = `
+                        <div class="test-item ${hospital.hasObgyn ? 'available' : 'unavailable'}">
+                            <div class="test-icon">${hospital.hasObgyn ? stethoscopeIcon : xIcon}</div>
+                            <div class="test-info">
+                                <h4>산부인과</h4>
+                                <p>${hospital.hasObgyn ? '진료 가능' : '진료 불가'}</p>
+                            </div>
+                        </div>
+                        <div class="test-item ${hospital.hasPediatrics ? 'available' : 'unavailable'}">
+                            <div class="test-icon">${hospital.hasPediatrics ? babyIcon : xIcon}</div>
+                            <div class="test-info">
+                                <h4>소아청소년과</h4>
+                                <p>${hospital.hasPediatrics ? '진료 가능' : '진료 불가'}</p>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    testGridSection.style.display = 'none';
+                }
+            }
+
+            // 특징 (검사 가능 여부 포함) - 유형에 따라 다르게 표시
+            const features = [];
+            if (isEmergency) {
+                features.push('응급의료기관 지정 병원');
+                if (hospital.hasObgyn) features.push('산부인과 응급진료 가능');
+                if (hospital.hasPediatrics) features.push('소아청소년과 응급진료 가능');
+                if (hospital.emergencyPhone) features.push(`응급실: ${hospital.emergencyPhone}`);
+                features.push('24시간 응급환자 진료');
+            } else if (isParticipant) {
+                if (hospital.femaleTest) features.push('여성 임신사전건강관리 검사 가능');
+                if (hospital.maleTest) features.push('남성 임신사전건강관리 검사 가능');
+                if (hospital.spermTest) features.push('정자정밀형태검사(Strict Morphology) 가능');
+                features.push('임신사전건강관리 지원사업 참여 의료기관');
+            }
+            features.push('전문 의료진의 세심한 진료');
+
+            document.getElementById('featureItems').innerHTML = features
+                .map(item => `<li>${item}</li>`)
+                .join('');
+
+            // 추천 이유 - 유형에 따라 다르게 표시
+            const testDesc = testInfo.length > 0 ? `이 병원에서는 ${testInfo.join(', ')}합니다.` : '';
+            if (isEmergency) {
+                const deptList = [];
+                if (hospital.hasObgyn) deptList.push('산부인과');
+                if (hospital.hasPediatrics) deptList.push('소아청소년과');
+                document.getElementById('recommendationText').textContent =
+                    `${hospitalName}은(는) ${hospital.region || ''} ${hospital.district || ''}에 위치한 ${hospital.emergencyType || '응급의료기관'}입니다. ${deptList.length > 0 ? deptList.join(', ') + ' 응급진료가 가능합니다.' : ''} 야간 및 휴일에도 응급환자 진료가 가능합니다.`;
+            } else if (isParticipant) {
+                document.getElementById('recommendationText').textContent =
+                    `${hospitalName}은(는) 임신사전건강관리 지원사업 참여 의료기관입니다. ${testDesc} 임신을 계획하시는 분들께 필요한 사전 건강검진을 받으실 수 있습니다.`;
+            } else {
+                document.getElementById('recommendationText').textContent =
+                    `${hospitalName}은(는) ${hospital.region || ''} ${hospital.district || ''}에 위치한 ${specialty}입니다. 전문 의료진이 진료합니다.`;
+            }
+
+            // 관련 병원 및 지원금 로드
+            loadNearbyHospitals(hospital, hospitalsArray);
+            loadRelatedPolicies(hospital);
+        }
+
+        // 주변 병원 로드
+        function loadNearbyHospitals(currentHospital, allHospitals) {
+            if (!allHospitals || allHospitals.length === 0) return;
+
+            const currentRegion = currentHospital.region || '';
+            const currentDistrict = currentHospital.district || '';
+
+            const related = allHospitals
+                .filter(h => {
+                    if (h.name === currentHospital.name) return false;
+                    // 같은 지역(시도) 또는 같은 구/군의 병원 찾기
+                    return h.region === currentRegion || h.district === currentDistrict;
+                })
+                .slice(0, 3);
+
+            const container = document.getElementById('nearbyHospitals');
+            if (related.length === 0) {
+                container.innerHTML = '<p class="empty-msg">주변 추천 병원이 없습니다.</p>';
+                return;
+            }
+
+            container.innerHTML = related.map((h) => {
+                return `
+                    <a href="hospital-detail.html?name=${encodeURIComponent(h.name)}" class="related-policy-item">
+                        <h4>${h.name}</h4>
+                        <span class="status-tag status-available">${h.type || '의원'}</span>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        // 관련 지원금 로드
+        function loadRelatedPolicies(hospital) {
+            const container = document.getElementById('relatedPolicies');
+            if (!container) return;
+
+            const policies = typeof policyData !== 'undefined' ? policyData : [];
+            if (policies.length === 0) {
+                container.innerHTML = '<p class="empty-msg">지원금 정보를 불러오는 중입니다.</p>';
+                return;
+            }
+
+            // 간단하게 3개만 표시
+            const displayPolicies = policies.slice(0, 3);
+
+            container.innerHTML = displayPolicies.map(policy => {
+                const encodedName = encodeURIComponent(policy.name);
+                const desc = policy.description?.substring(0, 40) || '지원금 설명';
+                return `
+                    <a href="policy-detail.html?id=${encodedName}" class="hospital-compact-item">
+                        <h5>${policy.name}</h5>
+                        <p>${desc}...</p>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        // 지역 추출
+        function extractRegion(address) {
+            if (!address) return '';
+            const parts = address.split(' ');
+            if (parts.length >= 2) {
+                return `${parts[0]} ${parts[1]}`;
+            }
+            return parts[0] || '';
+        }
+
+        // 에러 상태 표시
+        function displayErrorState() {
+            document.querySelector('.policy-detail-main').innerHTML = `
+                <div class="error-state">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    <h2>병원을 찾을 수 없습니다</h2>
+                    <p>다른 병원을 확인해보세요.</p>
+                    <a href="hospitals.html" class="error-btn">병원 목록으로</a>
+                </div>
+            `;
+        }
+
+        // 카카오맵 열기 (장소 상세 페이지)
+        async function openMap() {
+            if (!currentHospital) return;
+
+            const name = currentHospital.name;
+            const region = currentHospital.region || '';
+            const district = currentHospital.district || '';
+
+            // 검색어 구성: 병원명 + 지역
+            const searchQuery = `${name} ${region} ${district}`.trim();
+
+            // 카카오 로컬 API로 장소 ID 검색
+            const KAKAO_REST_API_KEY = '45ca098fc0904be3b4f79a6019c0da0f';
+
+            try {
+                const response = await fetch(
+                    `https://dapi.kakao.com/v2/local/search/keyword.json?query=${encodeURIComponent(searchQuery)}&category_group_code=HP8`,
+                    {
+                        headers: {
+                            'Authorization': `KakaoAK ${KAKAO_REST_API_KEY}`
+                        }
+                    }
+                );
+
+                const data = await response.json();
+
+                if (data.documents && data.documents.length > 0) {
+                    // 첫 번째 결과의 place ID 사용
+                    const placeId = data.documents[0].id;
+                    const placeUrl = `https://place.map.kakao.com/${placeId}`;
+                    window.open(placeUrl, '_blank');
+                } else {
+                    // 검색 결과가 없으면 기존 검색 페이지로 이동
+                    const url = `https://map.kakao.com/?q=${encodeURIComponent(searchQuery)}`;
+                    window.open(url, '_blank');
+                }
+            } catch (error) {
+                console.error('카카오맵 검색 오류:', error);
+                // 오류 시 기존 검색 페이지로 이동
+                const url = `https://map.kakao.com/?q=${encodeURIComponent(searchQuery)}`;
+                window.open(url, '_blank');
+            }
+        }
+
+        // 추천 이유 토글
+        function toggleRecommendation() {
+            const content = document.getElementById('recommendationContent');
+            const text = document.getElementById('toggleText');
+            const icon = document.getElementById('toggleIcon');
+
+            if (content.style.display === 'none') {
+                content.style.display = 'block';
+                text.textContent = '추천 이유 닫기';
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.style.display = 'none';
+                text.textContent = '추천 이유 보기';
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // 초기화
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('[Hospital Detail] Page loaded');
+            console.log('[Hospital Detail] Hospital name param:', hospitalNameParam);
+            console.log('[Hospital Detail] hospitalData available:', typeof hospitalData !== 'undefined', hospitalData?.prePregnancyHospitals?.length || 0);
+            updateUtilityBar();
+            loadHospitalDetail();
+        });
+    </script>
+
+    <style>
+        /* 지원금 상세 레이아웃 */
+        .policy-detail-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .policy-detail-main {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* 지원금 요약 카드 */
+        .policy-summary-card .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge-container {
+            display: flex;
+            gap: 0.375rem;
+            align-items: center;
+        }
+
+        .status-badge {
+            padding: 0.375rem 0.875rem;
+            border-radius: 20px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+        }
+
+        .status-badge.status-available {
+            background: #D1FAE5;
+            color: #10B981;
+        }
+
+        .status-badge.status-check {
+            background: #FEF3C7;
+            color: #F59E0B;
+        }
+
+        .status-badge.status-urgent {
+            background: #FEE2E2;
+            color: #EF4444;
+        }
+
+        .status-badge.status-program {
+            background: linear-gradient(135deg, #DBEAFE, #E0E7FF);
+            color: #4F46E5;
+            font-size: 0.75rem;
+            padding: 0.375rem 0.75rem;
+        }
+
+        .status-badge.status-infertility {
+            background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+            color: #B45309;
+            font-size: 0.75rem;
+            padding: 0.375rem 0.75rem;
+        }
+
+        .status-badge.status-emergency {
+            background: linear-gradient(135deg, #FEE2E2, #FECACA);
+            color: #DC2626;
+            font-size: 0.75rem;
+            padding: 0.375rem 0.75rem;
+        }
+
+        .status-badge.status-emergency-type {
+            background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+            color: #B45309;
+            font-size: 0.6875rem;
+            padding: 0.25rem 0.5rem;
+        }
+
+        /* 검사 가능 여부 그리드 */
+        .test-availability-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            padding: 1.5rem;
+        }
+
+        .test-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .test-item.available {
+            background: linear-gradient(135deg, #D1FAE5, #A7F3D0);
+            border: 1px solid #10B981;
+        }
+
+        .test-item.unavailable {
+            background: #F3F4F6;
+            border: 1px solid #E5E7EB;
+        }
+
+        .test-icon {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .test-info h4 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gov-text);
+            margin: 0 0 0.25rem 0;
+        }
+
+        .test-info p {
+            font-size: 0.75rem;
+            color: var(--gov-text-secondary);
+            margin: 0;
+        }
+
+        .test-item.available .test-info h4 {
+            color: #065F46;
+        }
+
+        .test-item.available .test-info p {
+            color: #047857;
+        }
+
+        @media (max-width: 768px) {
+            .test-availability-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .test-availability-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .summary-content {
+            padding: 1.5rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--gov-border);
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gov-text-secondary);
+        }
+
+        .summary-value {
+            font-size: 0.875rem;
+            color: var(--gov-text);
+            text-align: right;
+            max-width: 60%;
+        }
+
+        /* 핵심 정보 */
+        .info-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            padding: 1.25rem;
+            background: var(--gov-bg);
+            border-radius: 8px;
+            border-left: 4px solid var(--gov-accent);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .info-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gov-text);
+            margin: 0;
+            white-space: nowrap;
+            flex-shrink: 0;
+            min-width: 100px;
+        }
+
+        .info-text {
+            font-size: 0.9375rem;
+            color: var(--gov-text-secondary);
+            line-height: 1.6;
+            margin: 0;
+            flex: 1;
+        }
+
+        /* 체크리스트 */
+        .checklist-content {
+            list-style: none;
+            margin: 0;
+            padding: 1.5rem;
+        }
+
+        .checklist-content li {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: var(--gov-bg);
+            border-radius: 6px;
+            position: relative;
+            padding-left: 3rem;
+            font-size: 0.9375rem;
+            color: var(--gov-text);
+        }
+
+        .checklist-content li::before {
+            content: '✓';
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            background: var(--gov-accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* 원문 토글 */
+        .toggle-section-btn {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: white;
+            border: 1px solid var(--gov-border);
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--gov-text);
+            transition: all 0.2s;
+        }
+
+        .toggle-section-btn:hover {
+            background: var(--gov-bg);
+            border-color: var(--gov-accent);
+        }
+
+        .toggle-section-btn svg {
+            transition: transform 0.3s;
+        }
+
+        .original-content {
+            padding: 1.5rem;
+            background: var(--gov-bg);
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .original-content p {
+            font-size: 0.9375rem;
+            line-height: 1.8;
+            color: var(--gov-text-secondary);
+            margin: 0;
+            white-space: pre-wrap;
+        }
+
+        /* 신청 버튼 */
+        .apply-button-container {
+            margin-top: 1rem;
+        }
+
+        .apply-btn {
+            width: 100%;
+            padding: 1.25rem 2rem;
+            background: linear-gradient(135deg, var(--gov-primary) 0%, var(--gov-accent) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.125rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .apply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        /* 사이드바 */
+        .policy-detail-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .related-policies-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            padding: 1rem;
+        }
+
+        .related-policy-item {
+            padding: 1rem;
+            background: var(--gov-bg);
+            border: 1px solid var(--gov-border);
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .related-policy-item:hover {
+            border-color: var(--gov-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+        }
+
+        .related-policy-item h4 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gov-text);
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .related-policy-item .status-tag {
+            align-self: flex-start;
+        }
+
+        .hospital-list-compact {
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .hospital-compact-item {
+            display: block;
+            padding: 0.875rem;
+            background: var(--gov-bg);
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .hospital-compact-item:hover {
+            background: #F3F4F6;
+            transform: translateX(4px);
+        }
+
+        .hospital-compact-item h5 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gov-text);
+            margin: 0 0 0.375rem 0;
+        }
+
+        .hospital-compact-item p {
+            font-size: 0.75rem;
+            color: var(--gov-text-muted);
+            margin: 0;
+        }
+
+        /* 에러 상태 */
+        .error-state {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .error-state svg {
+            color: var(--gov-text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .error-state h2 {
+            font-size: 1.5rem;
+            color: var(--gov-text);
+            margin: 0 0 0.5rem 0;
+        }
+
+        .error-state p {
+            color: var(--gov-text-secondary);
+            margin: 0 0 2rem 0;
+        }
+
+        .error-btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--gov-accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .error-btn:hover {
+            background: var(--gov-primary);
+            transform: translateY(-2px);
+        }
+
+        .empty-msg {
+            padding: 2rem;
+            text-align: center;
+            color: var(--gov-text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* 반응형 */
+        @media (max-width: 1024px) {
+            .policy-detail-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .summary-row {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .summary-value {
+                max-width: 100%;
+                text-align: left;
+            }
+
+            .info-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .info-title {
+                min-width: auto;
+            }
+        }
+    </style>
+</body>
+</html>
